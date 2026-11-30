@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -240,6 +240,50 @@ type ServicesGridProps = {
   servicesList?: SanityService[];
 };
 
+function ServiceCardTitle({ title }: { title: string }) {
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const [isTruncated, setIsTruncated] = useState(false);
+
+  useEffect(() => {
+    const el = titleRef.current;
+    if (!el) return;
+
+    const checkTruncation = () => {
+      setIsTruncated(el.scrollHeight > el.clientHeight + 1);
+    };
+
+    checkTruncation();
+    const observer = new ResizeObserver(checkTruncation);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [title]);
+
+  return (
+    <div className="relative mt-4 flex-1 w-full">
+      <h4
+        ref={titleRef}
+        title={isTruncated ? title : undefined}
+        className="font-display text-sm font-bold text-foreground transition-colors group-hover:text-primary line-clamp-2"
+      >
+        {title}
+      </h4>
+
+      {isTruncated && (
+        <div
+          role="tooltip"
+          className="pointer-events-none absolute left-1/2 bottom-full z-30 mb-2.5 w-max max-w-[230px] -translate-x-1/2 rounded-xl bg-primary-dark px-3 py-2 text-center text-xs font-semibold leading-snug text-white opacity-0 shadow-lg transition-all duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
+        >
+          {title}
+          <span
+            aria-hidden="true"
+            className="absolute left-1/2 top-full -translate-x-1/2 border-4 border-transparent border-t-primary-dark"
+          />
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function ServicesGrid({ data, servicesList }: ServicesGridProps) {
   const [activeCategory, setActiveCategory] = useState<CategoryKey | "all">("all");
 
@@ -280,8 +324,8 @@ export default function ServicesGrid({ data, servicesList }: ServicesGridProps) 
         const customIconUrl = customIconObj?.asset?.url
           ? customIconObj.asset.url
           : customIconObj?.asset
-          ? getImageUrl(s.customIcon!)
-          : null;
+            ? getImageUrl(s.customIcon!)
+            : null;
         const href =
           s.customUrl ||
           (isItService
@@ -307,10 +351,10 @@ export default function ServicesGrid({ data, servicesList }: ServicesGridProps) 
       const catKey: CategoryKey = cat.title.includes("Shipping")
         ? "shipping"
         : cat.title.includes("Packing")
-        ? "packing"
-        : cat.title.includes("Printing")
-        ? "printing"
-        : "business";
+          ? "packing"
+          : cat.title.includes("Printing")
+            ? "printing"
+            : "business";
       for (const item of cat.items) {
         const staticMatch = SERVICES.find((s) => s.slug === item.slug);
         fallbackItems.push({
@@ -383,20 +427,18 @@ export default function ServicesGrid({ data, servicesList }: ServicesGridProps) 
             role="tab"
             aria-selected={activeCategory === "all"}
             onClick={() => setActiveCategory("all")}
-            className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold transition-all duration-200 cursor-pointer ${
-              activeCategory === "all"
-                ? "border-primary bg-primary text-white shadow-sm"
-                : "border-border bg-surface-muted/60 text-secondary hover:border-accent/50 hover:bg-surface hover:text-primary"
-            }`}
+            className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold transition-all duration-200 cursor-pointer ${activeCategory === "all"
+              ? "border-primary bg-primary text-white shadow-sm"
+              : "border-border bg-surface-muted/60 text-secondary hover:border-accent/50 hover:bg-surface hover:text-primary"
+              }`}
           >
             <Layers className="h-3.5 w-3.5" aria-hidden="true" />
             <span>All Services</span>
             <span
-              className={`rounded-full px-1.5 py-0.5 text-[10px] font-extrabold ${
-                activeCategory === "all"
-                  ? "bg-white/20 text-white"
-                  : "bg-primary-soft text-primary"
-              }`}
+              className={`rounded-full px-1.5 py-0.5 text-[10px] font-extrabold ${activeCategory === "all"
+                ? "bg-white/20 text-white"
+                : "bg-primary-soft text-primary"
+                }`}
             >
               {displayServices.length}
             </span>
@@ -412,20 +454,18 @@ export default function ServicesGrid({ data, servicesList }: ServicesGridProps) 
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveCategory(cat.key)}
-                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold transition-all duration-200 cursor-pointer ${
-                  isActive
-                    ? "border-accent bg-accent text-white shadow-sm"
-                    : "border-border bg-surface-muted/60 text-secondary hover:border-accent/50 hover:bg-surface hover:text-primary"
-                }`}
+                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold transition-all duration-200 cursor-pointer ${isActive
+                  ? "border-accent bg-accent text-white shadow-sm"
+                  : "border-border bg-surface-muted/60 text-secondary hover:border-accent/50 hover:bg-surface hover:text-primary"
+                  }`}
               >
                 <CatIcon className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{cat.shortLabel}</span>
                 <span
-                  className={`rounded-full px-1.5 py-0.5 text-[10px] font-extrabold ${
-                    isActive
-                      ? "bg-white/20 text-white"
-                      : "bg-primary-soft text-primary"
-                  }`}
+                  className={`rounded-full px-1.5 py-0.5 text-[10px] font-extrabold ${isActive
+                    ? "bg-white/20 text-white"
+                    : "bg-primary-soft text-primary"
+                    }`}
                 >
                   {cat.items.length}
                 </span>
@@ -450,59 +490,50 @@ export default function ServicesGrid({ data, servicesList }: ServicesGridProps) 
               )}
 
               {/* Circular Service Badges Grid */}
-                <ul className="grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-                  {group.items.map((service) => {
-                    const Icon = service.icon;
-                    return (
-                      <li key={service.id}>
-                        <Link
-                          href={service.href}
-                          className="group relative flex h-full flex-col items-center justify-between overflow-hidden rounded-2xl border border-border bg-surface p-5 text-center shadow-[var(--shadow-card)] transition-all duration-200 hover:border-accent/50 hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-0.5"
-                        >
-                          {/* Circular Icon Container */}
-                          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary-soft text-primary transition-colors duration-200 group-hover:bg-accent group-hover:text-white sm:h-18 sm:w-18 overflow-hidden">
-                            {service.customIconUrl ? (
-                              <Image
-                                src={service.customIconUrl}
-                                alt={service.label}
-                                width={32}
-                                height={32}
-                                className="h-8 w-8 object-contain transition-all duration-200 group-hover:scale-105 group-hover:brightness-0 group-hover:invert"
-                              />
-                            ) : (
-                              <Icon
-                                className="h-7 w-7 transition-transform duration-200 group-hover:scale-105 sm:h-8 sm:w-8"
-                                strokeWidth={1.75}
-                                aria-hidden="true"
-                              />
-                            )}
-                          </div>
+              <ul className="grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+                {group.items.map((service) => {
+                  const Icon = service.icon;
+                  return (
+                    <li key={service.id}>
+                      <Link
+                        href={service.href}
+                        className="group relative flex h-full flex-col items-center justify-between rounded-2xl border border-border bg-surface p-5 text-center shadow-[var(--shadow-card)] transition-all duration-200 hover:border-accent/50 hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-0.5"
+                      >
+                        {/* Circular Icon Container */}
+                        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary-soft text-primary transition-colors duration-200 group-hover:bg-accent group-hover:text-white sm:h-18 sm:w-18 overflow-hidden">
+                          {service.customIconUrl ? (
+                            <Image
+                              src={service.customIconUrl}
+                              alt={service.label}
+                              width={32}
+                              height={32}
+                              className="h-8 w-8 object-contain transition-all duration-200 group-hover:scale-105 group-hover:brightness-0 group-hover:invert"
+                            />
+                          ) : (
+                            <Icon
+                              className="h-7 w-7 transition-transform duration-200 group-hover:scale-105 sm:h-8 sm:w-8"
+                              strokeWidth={1.75}
+                              aria-hidden="true"
+                            />
+                          )}
+                        </div>
 
-                          {/* Content */}
-                          <div className="mt-4 flex-1">
-                            <h4 className="font-display text-sm font-bold text-foreground transition-colors group-hover:text-primary">
-                              {service.label}
-                            </h4>
-                            {service.description && (
-                              <p className="mt-1.5 hidden text-xs leading-relaxed text-muted sm:line-clamp-2">
-                                {service.description}
-                              </p>
-                            )}
-                          </div>
+                        {/* Content */}
+                        <ServiceCardTitle title={service.label} />
 
-                          {/* Arrow Indicator */}
-                          <div className="mt-3 flex items-center justify-center">
-                            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-surface-muted text-muted transition-colors duration-200 group-hover:bg-accent group-hover:text-white">
-                              <ArrowUpRight
-                                className="h-3 w-3"
-                                aria-hidden="true"
-                              />
-                            </span>
-                          </div>
-                        </Link>
-                      </li>
-                    );
-                  })}
+                        {/* Arrow Indicator */}
+                        <div className="mt-3 flex items-center justify-center">
+                          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-surface-muted text-muted transition-colors duration-200 group-hover:bg-accent group-hover:text-white">
+                            <ArrowUpRight
+                              className="h-3 w-3"
+                              aria-hidden="true"
+                            />
+                          </span>
+                        </div>
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}
