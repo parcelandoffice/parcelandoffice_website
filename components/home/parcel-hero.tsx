@@ -20,7 +20,7 @@ const HERO_SLIDES: HeroSlide[] = [
   {
     image: "/images/slider2.jpg",
     badge: "UPS Authorized Shipping Outlet",
-    title: "Get 3 Months Free* Mailboxes",
+    title: "Shipping, Packing, Printing & Business Services in Odenton, MD",
     subtitle: "Choose secure mail and package deliveries at your neighborhood The UPS Store® location. Get started today.",
     ctaLabel: "GET OFFER*",
     ctaUrl: "/#services",
@@ -122,13 +122,28 @@ export default function ParcelHero({ slides }: { slides?: HeroSlide[] }) {
 
                 {/* Bottom Left: Title, Subtitle & CTA Overlay Card (Optional, preserves >80% image visibility) */}
                 {/* Bottom Left: Title, Subtitle & CTA Overlay Card (Themed, preserves >80% image visibility) */}
-                {(slide.title || slide.subtitle || (slide.ctaLabel && slide.ctaUrl)) && (
+                {(index === 0 || slide.title || slide.subtitle || (slide.ctaLabel && slide.ctaUrl)) && (
                   <div className="absolute bottom-6 left-5 sm:bottom-8 sm:left-8 lg:bottom-10 lg:left-10 z-10 max-w-[85%] sm:max-w-md lg:max-w-[440px] pointer-events-auto">
                     <div className="rounded-2xl border border-border/80 border-l-4 border-l-accent bg-surface/95 backdrop-blur-md p-5 sm:p-6 lg:p-7 shadow-[var(--shadow-card-hover)]">
-                      {slide.title && (
-                        <h2 className="font-display text-xl sm:text-2xl lg:text-[28px] font-extrabold text-primary-dark tracking-tight leading-tight">
-                          {slide.title}
-                        </h2>
+                      {index === 0 ? (
+                        <>
+                          {slide.title &&
+                            slide.title !==
+                              "Shipping, Packing, Printing & Business Services in Odenton, MD" && (
+                              <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-accent">
+                                {slide.title}
+                              </p>
+                            )}
+                          <h1 className="font-display text-xl sm:text-2xl lg:text-[28px] font-extrabold text-primary-dark tracking-tight leading-tight">
+                            Shipping, Packing, Printing &amp; Business Services in Odenton, MD
+                          </h1>
+                        </>
+                      ) : (
+                        slide.title && (
+                          <h2 className="font-display text-xl sm:text-2xl lg:text-[28px] font-extrabold text-primary-dark tracking-tight leading-tight">
+                            {slide.title}
+                          </h2>
+                        )
                       )}
 
                       {slide.subtitle && (
