@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getPageSeoData } from "@/lib/apis";
+import { getSiteUrl } from "@/lib/constants";
 import type { PageSeoData, PageSeoKey } from "@/lib/types";
 
 const PAGE_SEO_FIELD_MAP: Record<
@@ -56,7 +57,7 @@ export async function getPageMetadata(page: PageSeoKey): Promise<Metadata> {
     title: seo?.metaTitle || defaults.title,
     description: seo?.metaDescription || defaults.description,
     alternates: {
-      canonical: `${process.env.SITE_URL}${PAGE_CANONICAL_PATHS[page]}`,
+      canonical: `${getSiteUrl()}${PAGE_CANONICAL_PATHS[page]}`,
     },
   };
 }

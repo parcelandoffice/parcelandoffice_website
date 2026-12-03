@@ -107,7 +107,7 @@ export default async function Home() {
 
       {/* 9. Final Call to Action Banner */}
       {homeData?.showFinalCta !== false && (
-        <FinalCta data={homeData} />
+        <FinalCta data={homeData} primaryHref="/contact-us" />
       )}
 
       {/* 10. Contact & Inquiry Section */}

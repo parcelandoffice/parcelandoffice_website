@@ -1,5 +1,6 @@
 import BlogDetail from "@/components/blog/BlogDetail";
 import { getPostBySlug, getRelatedPostsByCategory } from "@/lib/apis";
+import { getSiteUrl } from "@/lib/constants";
 import { Blog, SanityPost } from "@/lib/types";
 import type { Metadata } from "next";
 
@@ -23,7 +24,7 @@ export async function generateMetadata({
         title: post.metaTitle || `${post.title} | Parcel & Office Solutions`,
         description: post.metaDescription || post.short_description,
         alternates: {
-            canonical: `${process.env.SITE_URL}/blog/${slug}`,
+            canonical: `${getSiteUrl()}/blog/${slug}`,
         },
     };
 }

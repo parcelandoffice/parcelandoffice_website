@@ -8,10 +8,10 @@ export const DEFAULT_OFFSET = 0;
 
 export function getSiteUrl(): string {
   if (process.env.SITE_URL) {
-    return process.env.SITE_URL.replace(/\/$/, "");
+    return process.env.SITE_URL.trim().replace(/\/+$/, "");
   }
   if (process.env.VERCEL_URL) {
-    return `https://${process.env.VERCEL_URL}`;
+    return `https://${process.env.VERCEL_URL.trim().replace(/\/+$/, "")}`;
   }
   return "http://localhost:3000";
 }

@@ -2,6 +2,7 @@ import {
   getAllDigitalMarketingSlugs,
   getItServiceBySlug
 } from "@/lib/apis";
+import { getSiteUrl } from "@/lib/constants";
 import { BUSINESS, SITE_NAME } from "@/lib/site-data";
 import FinalCta from "@components/home/final-cta";
 import DigitalFaq from "@components/digital-marketing/digital-faq";
@@ -39,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
-  const siteUrl = process.env.SITE_URL || "https://parcelandoffice.com";
+  const siteUrl = getSiteUrl();
   const pageUrl = `${siteUrl}/${cleanSlug}-usa`;
 
   return {
@@ -89,7 +90,7 @@ export default async function DigitalMarketingServiceUsaPage({ params }: Props) 
     notFound();
   }
 
-  const siteUrl = process.env.SITE_URL || "https://parcelandoffice.com";
+  const siteUrl = getSiteUrl();
   const canonicalUrl = `${siteUrl}/${service.slug.replace(/-usa$/, "")}-usa`;
 
   const jsonLd = {

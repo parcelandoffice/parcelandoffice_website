@@ -134,8 +134,8 @@ export default function ContactCta({
   const pageAddressIconUrl = contactPageData?.addressCardIcon?.asset?.url
     ? contactPageData.addressCardIcon.asset.url
     : contactPageData?.addressCardIcon?.asset
-    ? getImageUrl(contactPageData.addressCardIcon)
-    : null;
+      ? getImageUrl(contactPageData.addressCardIcon)
+      : null;
   const pageAddressTitle = contactPageData?.addressCardTitle || "Store Address";
   const pageAddressLine1 = contactPageData?.addressLine1 || BUSINESS.addressLines[0];
   const pageAddressLine2 = contactPageData?.addressLine2 || BUSINESS.addressLines[1];
@@ -143,16 +143,16 @@ export default function ContactCta({
   const pageAddressCta = contactPageData?.addressCtaLabel || "Get Directions";
   const pageMapHref = contactPageData?.addressLine1
     ? `https://maps.google.com/?q=${encodeURIComponent(
-        [pageAddressLine1, pageAddressLine3].filter(Boolean).join(", "),
-      )}`
+      [pageAddressLine1, pageAddressLine3].filter(Boolean).join(", "),
+    )}`
     : BUSINESS.mapHref;
 
   const pagePhoneEmailTag = contactPageData?.phoneEmailCardTag || "PHONE & EMAIL";
   const pagePhoneEmailIconUrl = contactPageData?.phoneEmailCardIcon?.asset?.url
     ? contactPageData.phoneEmailCardIcon.asset.url
     : contactPageData?.phoneEmailCardIcon?.asset
-    ? getImageUrl(contactPageData.phoneEmailCardIcon)
-    : null;
+      ? getImageUrl(contactPageData.phoneEmailCardIcon)
+      : null;
   const pagePhoneEmailSubtitle = contactPageData?.phoneEmailCardSubtitle || "Call or Email";
   const pagePhone = contactPageData?.phone || BUSINESS.phone;
   const pagePhoneHref = contactPageData?.phone
@@ -164,18 +164,18 @@ export default function ContactCta({
   const pageHoursIconUrl = contactPageData?.hoursCardIcon?.asset?.url
     ? contactPageData.hoursCardIcon.asset.url
     : contactPageData?.hoursCardIcon?.asset
-    ? getImageUrl(contactPageData.hoursCardIcon)
-    : null;
+      ? getImageUrl(contactPageData.hoursCardIcon)
+      : null;
   const pageOpenTodayLabel = contactPageData?.openTodayLabel || "Open Today";
   const pageClosedTodayLabel = contactPageData?.closedTodayLabel || "Closed Today";
   const pageScheduleRows =
     contactPageData?.scheduleRows && contactPageData.scheduleRows.length > 0
       ? contactPageData.scheduleRows
       : [
-          { day: "Mon \u2013 Fri:", hours: "9:30 AM \u2013 6:30 PM" },
-          { day: "Saturday:", hours: "10:00 AM \u2013 3:30 PM" },
-          { day: "Sunday:", hours: "Closed" },
-        ];
+        { day: "Mon \u2013 Fri:", hours: "9:30 AM \u2013 6:30 PM" },
+        { day: "Saturday:", hours: "10:00 AM \u2013 3:30 PM" },
+        { day: "Sunday:", hours: "Closed" },
+      ];
 
   const pageMapTag = contactPageData?.mapCardTag || "Store Location";
   const pageMapCta = contactPageData?.mapCtaLabel || "Open in Google Maps";
@@ -772,15 +772,6 @@ export default function ContactCta({
                     <span className="text-xs font-extrabold uppercase tracking-wider text-accent">
                       {pageMapTag}
                     </span>
-                    <a
-                      href={pageMapHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:text-accent transition-colors"
-                    >
-                      <span>{pageMapCta}</span>
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
                   </div>
 
                   <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
