@@ -6,7 +6,7 @@ import {
   getSiteSettings,
   getTotalPostsCount,
 } from "@/lib/apis";
-import { BLOGS_PER_PAGE } from "@/lib/constants";
+import { BLOGS_PER_PAGE, getSiteUrl } from "@/lib/constants";
 import { getPageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 
@@ -23,7 +23,7 @@ export async function generateMetadata({
   const category = resolved?.category?.trim();
   const rawPage = parseInt(resolved?.page || "1", 10);
   const page = Number.isInteger(rawPage) && rawPage > 0 ? rawPage : 1;
-  const siteUrl = process.env.SITE_URL || "https://parcelandoffice-website.vercel.app";
+  const siteUrl = getSiteUrl();
 
   if (category && category !== "All") {
     const pageSuffix = page > 1 ? ` - Page ${page}` : "";
@@ -61,7 +61,7 @@ const BlogPage = async ({ searchParams }: BlogPageProps) => {
   const activeCategory = resolvedSearchParams?.category?.trim() || "All";
   const limit = BLOGS_PER_PAGE;
   const offset = (currentPage - 1) * limit;
-  const siteUrl = process.env.SITE_URL || "https://parcelandoffice-website.vercel.app";
+  const siteUrl = getSiteUrl();
 
   // Server-side parallel data fetching
   const [categories, blogs, totalBlogs, metadata, siteSettings] = await Promise.all([

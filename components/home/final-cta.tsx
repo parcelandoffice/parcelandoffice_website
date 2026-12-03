@@ -35,7 +35,7 @@ export default function FinalCta({
     data?.finalCtaDescription ||
     "From FedEx, UPS, DHL, and USPS shipping to professional packing, document printing, notary, and private mailboxes—our friendly team is here to take care of it all under one roof.";
   const primaryText = customPrimaryText || data?.finalCtaPrimaryText || "Explore All Services";
-  const primaryHref = customPrimaryHref || "/#services";
+  const primaryHref = customPrimaryHref || "/contact-us";
   const secondaryText = customSecondaryText;
   const secondaryHref = customSecondaryHref;
 
