@@ -1,6 +1,16 @@
 import BlogDetail from "@/components/blog/BlogDetail";
-import { getPostBySlug, getRelatedPostsByCategory } from "@/lib/apis";
+import JsonLdScript from "@/components/common/json-ld-script";
+import {
+  getPageSchemas,
+  getPostBySlug,
+  getRelatedPostsByCategory,
+} from "@/lib/apis";
 import { getSiteUrl } from "@/lib/constants";
+import { urlFor } from "@/lib/sanity-image-builder";
+import {
+  createSchemaTemplateContext,
+  resolveSchemaTemplate,
+} from "@/lib/schema-template";
 import { Blog, SanityPost } from "@/lib/types";
 import type { Metadata } from "next";
 
@@ -31,7 +41,10 @@ export async function generateMetadata({
 
 const BlogDetailPage = async ({ params }: PageProps) => {
     const { slug } = await params;
-    const blogDetail = await getPostBySlug(slug);
+    const [blogDetail, pageSchemas] = await Promise.all([
+        getPostBySlug(slug),
+        getPageSchemas().catch(() => null),
+    ]);
     const categoryIdentifier =
         blogDetail?.categories?.[0]?.title ||
         blogDetail?.categories?.[0]?._id ||
@@ -40,7 +53,40 @@ const BlogDetailPage = async ({ params }: PageProps) => {
         ? await getRelatedPostsByCategory(categoryIdentifier, blogDetail._id, 3)
         : [];
 
-    return <BlogDetail blogDetail={blogDetail as SanityPost} relatedBlogs={relatedBlogs} />;
+    const blogImageUrl = blogDetail?.mainImage
+        ? urlFor(blogDetail.mainImage).url()
+        : undefined;
+    const schemaContext = blogDetail
+        ? createSchemaTemplateContext(`/blog/${slug}`, {
+              pageTitle: blogDetail.title,
+              metaTitle: blogDetail.metaTitle,
+              metaDescription: blogDetail.metaDescription,
+              pageDescription: blogDetail.short_description,
+              publishedAt: blogDetail.publishedAt,
+              modifiedAt: blogDetail._updatedAt || blogDetail.publishedAt,
+              blogTitle: blogDetail.title,
+              blogDescription: blogDetail.short_description,
+              blogImageUrl,
+              authorName: blogDetail.author?.name,
+          })
+        : null;
+    const pageSchema = schemaContext
+        ? resolveSchemaTemplate(pageSchemas?.pageSchemaTemplate, schemaContext)
+        : null;
+    const blogSchema = schemaContext
+        ? resolveSchemaTemplate(pageSchemas?.blogSchemaTemplate, schemaContext)
+        : null;
+
+    return (
+        <>
+            <JsonLdScript schema={pageSchema} id="webpage-schema" />
+            <JsonLdScript schema={blogSchema} id="blog-schema" />
+            <BlogDetail
+                blogDetail={blogDetail as SanityPost}
+                relatedBlogs={relatedBlogs}
+            />
+        </>
+    );
 };
 
 export default BlogDetailPage;

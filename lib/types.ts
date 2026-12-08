@@ -16,6 +16,14 @@ export type PageSeoData = {
   contactPageSeo?: PageSeoFields;
 };
 
+export type PageSchemasData = {
+  globalSchema?: string | null;
+  homeLocalBusinessSchema?: string | null;
+  homeWebsiteSchema?: string | null;
+  pageSchemaTemplate?: string | null;
+  blogSchemaTemplate?: string | null;
+};
+
 export type CoreValueItem = {
   title: string;
   description: string;
@@ -566,6 +574,7 @@ export type BlogCategoryItem = {
 
 export type SanityPost = {
   _id: string;
+  _updatedAt?: string;
   title: string;
   slug: string;
   publishedAt: string;

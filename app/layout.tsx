@@ -1,9 +1,10 @@
 import { getSiteUrl } from "@/lib/constants";
 import { SITE_NAME } from "@/lib/site-data";
+import JsonLdScript from "@components/common/json-ld-script";
 import WhatsAppFloat from "@components/common/whatsapp-float";
 import Footer from "@components/layout/footer";
 import Header from "@components/layout/header";
-import { getItServices, getSiteSettings } from "@/lib/apis";
+import { getItServices, getPageSchemas, getSiteSettings } from "@/lib/apis";
 import { resolveLogo } from "@/lib/logo";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Outfit } from "next/font/google";
@@ -48,9 +49,10 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [itServices, siteSettings] = await Promise.all([
+  const [itServices, siteSettings, pageSchemas] = await Promise.all([
     getItServices(),
     getSiteSettings().catch(() => null),
+    getPageSchemas().catch(() => null),
   ]);
   const brandLogo = await resolveLogo(
     siteSettings?.logoInverted || siteSettings?.logo,
@@ -62,6 +64,7 @@ export default async function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${outfit.variable} h-full antialiased`}
     >
       <head>
+        <JsonLdScript schema={pageSchemas?.globalSchema} id="global-schema" />
         <meta name="google-site-verification" content="LjN0bMBdK17wU_T6Yr3YoXRKmVn4nZrKKLwC551_3hg" />
         <script
           type="text/javascript"

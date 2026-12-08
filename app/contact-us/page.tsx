@@ -1,4 +1,10 @@
 import ContactCtaSection from "@/components/home/contact-cta-section";
+import JsonLdScript from "@/components/common/json-ld-script";
+import { getPageSchemas, getPageSeoData } from "@/lib/apis";
+import {
+  createSchemaTemplateContext,
+  resolveSchemaTemplate,
+} from "@/lib/schema-template";
 import { BUSINESS, SITE_NAME, STORE_HOURS } from "@/lib/site-data";
 import { getPageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
@@ -55,9 +61,29 @@ const contactPageJsonLd = {
   },
 };
 
-export default function ContactUs() {
+export default async function ContactUs() {
+  const [pageSchemas, pageSeo] = await Promise.all([
+    getPageSchemas().catch(() => null),
+    getPageSeoData().catch(() => null),
+  ]);
+
+  const pageSchema = resolveSchemaTemplate(
+    pageSchemas?.pageSchemaTemplate,
+    createSchemaTemplateContext("/contact-us", {
+      pageTitle:
+        pageSeo?.contactPageSeo?.metaTitle ||
+        `Contact Us | ${SITE_NAME} - Odenton, MD`,
+      metaTitle: pageSeo?.contactPageSeo?.metaTitle,
+      metaDescription: pageSeo?.contactPageSeo?.metaDescription,
+      pageDescription:
+        pageSeo?.contactPageSeo?.metaDescription ||
+        `Get in touch with ${SITE_NAME} in Odenton, MD. FedEx, UPS, DHL & USPS shipping, faxing, notary public, professional packing, and printing.`,
+    }),
+  );
+
   return (
     <>
+      <JsonLdScript schema={pageSchema} id="webpage-schema" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(contactPageJsonLd) }}

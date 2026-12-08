@@ -10,6 +10,7 @@ import type {
   ContactCtaData,
   FooterData,
   HomePageData,
+  PageSchemasData,
   PageSeoData,
   PostAuthor,
   SanityPost,
@@ -85,6 +86,7 @@ const postsQuery = `
 const postBySlugQuery = `
   *[_type == "post" && slug.current == $slug][0] {
     _id,
+    _updatedAt,
     title,
     "slug": slug.current,
     publishedAt,
@@ -493,6 +495,26 @@ export async function getPageSeoData(): Promise<PageSeoData | null> {
       }
     }
   `);
+}
+
+export async function getPageSchemas(): Promise<PageSchemasData> {
+  const schemas = await fetchFromSanity<PageSchemasData>(`
+    *[_type == "schemas"][0]{
+      globalSchema,
+      homeLocalBusinessSchema,
+      homeWebsiteSchema,
+      pageSchemaTemplate,
+      blogSchemaTemplate
+    }
+  `);
+
+  return {
+    globalSchema: schemas?.globalSchema ?? null,
+    homeLocalBusinessSchema: schemas?.homeLocalBusinessSchema ?? null,
+    homeWebsiteSchema: schemas?.homeWebsiteSchema ?? null,
+    pageSchemaTemplate: schemas?.pageSchemaTemplate ?? null,
+    blogSchemaTemplate: schemas?.blogSchemaTemplate ?? null,
+  };
 }
 
 export async function getAboutPageData(): Promise<AboutPageData | null> {

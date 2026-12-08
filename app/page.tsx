@@ -40,19 +40,57 @@ const localBusinessJsonLd = {
   })),
 };
 
-import { getHomePageData, getServices } from "@/lib/apis";
+import {
+  getHomePageData,
+  getPageSchemas,
+  getPageSeoData,
+  getServices,
+} from "@/lib/apis";
+import {
+  createSchemaTemplateContext,
+  resolveSchemaTemplate,
+} from "@/lib/schema-template";
+import JsonLdScript from "@components/common/json-ld-script";
 
 export default async function Home() {
-  const [homeData, services] = await Promise.all([
+  const [homeData, services, pageSchemas, pageSeo] = await Promise.all([
     getHomePageData().catch(() => null),
     getServices().catch(() => []),
+    getPageSchemas().catch(() => null),
+    getPageSeoData().catch(() => null),
   ]);
+
+  const pageSchema = resolveSchemaTemplate(
+    pageSchemas?.pageSchemaTemplate,
+    createSchemaTemplateContext("/", {
+      pageTitle:
+        pageSeo?.homePageSeo?.metaTitle ||
+        `${SITE_NAME} | FedEx, UPS, DHL & USPS Shipping in Odenton, MD`,
+      metaTitle: pageSeo?.homePageSeo?.metaTitle,
+      metaDescription: pageSeo?.homePageSeo?.metaDescription,
+      pageDescription:
+        pageSeo?.homePageSeo?.metaDescription ||
+        "Ship, pack, print and track with Parcel & Office Solutions in Odenton, MD. FedEx, UPS, DHL & USPS shipping, professional packing, notary, mailbox rental, passport photos and more.",
+    }),
+  );
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+      <JsonLdScript schema={pageSchema} id="webpage-schema" />
+      {pageSchemas?.homeLocalBusinessSchema ? (
+        <JsonLdScript
+          schema={pageSchemas.homeLocalBusinessSchema}
+          id="home-local-business-schema"
+        />
+      ) : (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+        />
+      )}
+      <JsonLdScript
+        schema={pageSchemas?.homeWebsiteSchema}
+        id="home-website-schema"
       />
       {/* 1. Container-width sliding banners below navigation */}
       {homeData?.showHero !== false && (
