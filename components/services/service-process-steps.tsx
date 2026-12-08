@@ -253,7 +253,7 @@ export default async function ServiceProcessSteps({
       {/* Helpful Hint Callout Below Stepper */}
       <div className="mt-8 flex items-center justify-center gap-2 text-xs font-semibold text-muted text-center">
         <Sparkles className="h-3.5 w-3.5 text-accent" />
-        <span>No carrier account required — walk in, ship, and get on with your day!</span>
+        {/* <span>No carrier account required — walk in, ship, and get on with your day!</span> */}
       </div>
     </section>
   );

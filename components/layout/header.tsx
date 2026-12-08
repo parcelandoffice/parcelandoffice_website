@@ -65,6 +65,7 @@ export interface HeaderNavLabels {
   about?: string;
   blogs?: string;
   contact?: string;
+  tracking?: string;
   trackParcel?: string;
 }
 
@@ -81,6 +82,7 @@ export default function Header({ itServices = [], logo, navLabels }: HeaderProps
   const aboutLabel = navLabels?.about || "About Us";
   const blogsLabel = navLabels?.blogs || "Blogs";
   const contactLabel = navLabels?.contact || "Contact Us";
+  const trackingLabel = navLabels?.tracking || "Tracking";
   const trackParcelLabel = navLabels?.trackParcel || "Track Your Parcel";
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -132,6 +134,7 @@ export default function Header({ itServices = [], logo, navLabels }: HeaderProps
     itServicesList.some((item) => item.href === pathname);
   const isAboutActive = pathname === "/about-us" || pathname.startsWith("/about-us");
   const isBlogActive = pathname === "/blog" || pathname.startsWith("/blog");
+  const isTrackingActive = pathname === "/tracking" || pathname.startsWith("/tracking");
   const isContactActive = pathname === "/contact-us";
 
   useEffect(() => {
@@ -441,7 +444,19 @@ export default function Header({ itServices = [], logo, navLabels }: HeaderProps
                   <span>{blogsLabel}</span>
                 </Link>
 
-                {/* 6. Contact Us */}
+                {/* 6. Tracking */}
+                <Link
+                  href="/tracking"
+                  onClick={closeAll}
+                  className={`inline-flex items-center rounded-lg px-3 py-2 text-sm font-semibold transition-all duration-200 ${isTrackingActive
+                    ? "bg-accent text-white font-bold shadow-xs"
+                    : "text-white/80 hover:bg-white/10 hover:text-white"
+                    }`}
+                >
+                  <span>{trackingLabel}</span>
+                </Link>
+
+                {/* 7. Contact Us */}
                 <Link
                   href="/contact-us"
                   onClick={closeAll}
@@ -456,8 +471,8 @@ export default function Header({ itServices = [], logo, navLabels }: HeaderProps
 
               {/* Sole Right CTA: Track Your Parcel */}
               <Link
-                href="/#tracking"
-                onClick={scrollToTracking}
+                href="/tracking"
+                onClick={closeAll}
                 aria-label={trackParcelLabel}
                 className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-accent/25 bg-accent px-2.5 py-1.5 sm:px-4 sm:py-2 text-xs font-bold text-on-dark transition-all duration-200 hover:bg-accent-dark shadow-xs shrink-0"
               >
@@ -515,8 +530,8 @@ export default function Header({ itServices = [], logo, navLabels }: HeaderProps
             {/* Mobile CTAs */}
             <div className="pb-3 border-b border-white/10 mb-2">
               <Link
-                href="/#tracking"
-                onClick={scrollToTracking}
+                href="/tracking"
+                onClick={closeAll}
                 className="flex items-center justify-center gap-2 rounded-full border border-accent/25 bg-accent px-4 py-2.5 text-xs font-bold text-white shadow-xs w-full"
               >
                 <Search className="h-3.5 w-3.5 text-white" aria-hidden="true" />
@@ -694,7 +709,24 @@ export default function Header({ itServices = [], logo, navLabels }: HeaderProps
               )}
             </Link>
 
-            {/* 6. Contact Us */}
+            {/* 6. Tracking */}
+            <Link
+              href="/tracking"
+              onClick={closeAll}
+              className={`flex items-center justify-between rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors ${isTrackingActive
+                ? "bg-accent text-white font-bold shadow-xs"
+                : "text-white/90 hover:bg-white/10 hover:text-white"
+                }`}
+            >
+              <span>{trackingLabel}</span>
+              {isTrackingActive && (
+                <span className="rounded bg-white/20 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
+                  Active
+                </span>
+              )}
+            </Link>
+
+            {/* 7. Contact Us */}
             <Link
               href="/contact-us"
               onClick={closeAll}

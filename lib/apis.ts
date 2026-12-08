@@ -1435,6 +1435,7 @@ export async function getSiteSettings(): Promise<any | null> {
       navAboutLabel,
       navBlogsLabel,
       navContactLabel,
+      navTrackingLabel,
       navTrackParcelLabel,
       blogHeroEyebrow,
       blogHeroTitle,

@@ -99,6 +99,7 @@ export default async function RootLayout({
             about: siteSettings?.navAboutLabel,
             blogs: siteSettings?.navBlogsLabel,
             contact: siteSettings?.navContactLabel,
+            tracking: siteSettings?.navTrackingLabel,
             trackParcel: siteSettings?.navTrackParcelLabel,
           }}
         />
