@@ -97,9 +97,9 @@ export default function WelcomeSection({ data }: { data?: HomePageData | null })
         ))}
 
         <ul className="mt-7 grid gap-3 sm:grid-cols-2">
-          {highlights.map(({ text, customIconUrl, fallbackIcon: Icon }) => (
+          {highlights.map(({ text, customIconUrl, fallbackIcon: Icon }, idx) => (
             <li
-              key={text}
+              key={`${text}-${idx}`}
               className="flex items-start gap-3 rounded-xl border border-border bg-surface p-3.5 text-sm font-medium text-secondary transition-all duration-300 hover:border-primary/40 hover:shadow-[var(--shadow-card)]"
             >
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary overflow-hidden">
@@ -123,9 +123,9 @@ export default function WelcomeSection({ data }: { data?: HomePageData | null })
 
       <RevealCss direction="left">
         <ul className="grid grid-cols-2 gap-4 sm:gap-5">
-          {stats.map((stat) => (
+          {stats.map((stat, idx) => (
             <li
-              key={stat.label}
+              key={`${stat.label}-${idx}`}
               className="group relative overflow-hidden rounded-2xl border border-border bg-surface p-6 shadow-[var(--shadow-card)] transition-all duration-200 hover:border-accent/40 hover:shadow-[var(--shadow-card-hover)] sm:p-8"
             >
               <span className="block h-1 w-10 rounded-full bg-primary mb-4 transition-colors duration-200 group-hover:bg-accent" />

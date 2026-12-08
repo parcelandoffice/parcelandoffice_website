@@ -255,9 +255,9 @@ export default function Header({ itServices = [], logo, navLabels }: HeaderProps
                         {SERVICES_MENU_CATEGORIES.map((category) => (
                           <div key={category.title} className="flex flex-col">
                             <div className="flex items-center justify-between border-b border-border/80 pb-2 mb-2.5">
-                              <h4 className="text-xs font-extrabold uppercase tracking-wider text-primary">
+                              <span className="text-xs font-extrabold uppercase tracking-wider text-primary">
                                 {category.title}
-                              </h4>
+                              </span>
                             </div>
                             <div className="flex flex-col gap-1">
                               {category.items.map((item) => {

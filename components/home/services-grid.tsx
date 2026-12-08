@@ -491,10 +491,10 @@ export default function ServicesGrid({ data, servicesList }: ServicesGridProps) 
 
               {/* Circular Service Badges Grid */}
               <ul className="grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-                {group.items.map((service) => {
+                {group.items.map((service, idx) => {
                   const Icon = service.icon;
                   return (
-                    <li key={service.id}>
+                    <li key={`${service.id}-${idx}`}>
                       <Link
                         href={service.href}
                         className="group relative flex h-full flex-col items-center justify-between rounded-2xl border border-border bg-surface p-5 text-center shadow-[var(--shadow-card)] transition-all duration-200 hover:border-accent/50 hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-0.5"

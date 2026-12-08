@@ -74,7 +74,7 @@ export default function ServiceDestinationsSection({
       ? service.destinationsList.map((d, i) => ({
           name: d.region || d.name || `Region ${i + 1}`,
           image: d.imageUrl || d.image || "/images/world_map.jpg",
-          badge: d.speed || d.badge || "Express",
+          badge: d.speed || d.badge || undefined,
           popularDestinations: d.popularDestinations || (d.subtitle ? [d.subtitle] : []),
           description: d.description || "",
         }))
@@ -121,11 +121,13 @@ export default function ServiceDestinationsSection({
                 className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
               />
               {/* Badge overlay on top of image */}
-              <div className="absolute top-3 right-3 z-10">
-                <span className="inline-flex items-center rounded-full bg-primary-dark/85 backdrop-blur-xs px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white shadow-xs border border-white/15">
-                  {region.badge}
-                </span>
-              </div>
+              {region.badge && (
+                <div className="absolute top-3 right-3 z-10">
+                  <span className="inline-flex items-center rounded-full bg-primary-dark/85 backdrop-blur-xs px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white shadow-xs border border-white/15">
+                    {region.badge}
+                  </span>
+                </div>
+              )}
             </div>
 
             {/* Content */}

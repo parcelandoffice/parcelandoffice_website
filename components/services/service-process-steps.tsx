@@ -126,10 +126,7 @@ export default async function ServiceProcessSteps({
           step: step.step || `0${idx + 1}`,
           title: step.title,
           description: step.description,
-          badge:
-            step.badge && !step.badge.toLowerCase().startsWith("step")
-              ? step.badge
-              : defaultBadge,
+          badge: step.badge || undefined,
           icon: DEFAULT_ICONS[idx % DEFAULT_ICONS.length],
           iconUrl: step.iconUrl,
         };
@@ -192,9 +189,11 @@ export default async function ServiceProcessSteps({
                     role="tooltip"
                     className="hidden sm:block absolute bottom-[calc(100%+14px)] left-1/2 -translate-x-1/2 w-68 p-4 rounded-2xl bg-[#0B1B33] text-white shadow-[0_12px_36px_rgba(0,0,0,0.4)] border border-white/5 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 sm:group-hover:opacity-100 sm:group-hover:visible sm:group-hover:translate-y-0 transition-all duration-200 z-40 pointer-events-none text-center"
                   >
-                    <span className="block text-[11px] font-black uppercase tracking-wider text-accent mb-1.5">
-                      {step.badge}
-                    </span>
+                    {step.badge && (
+                      <span className="block text-[11px] font-black uppercase tracking-wider text-accent mb-1.5">
+                        {step.badge}
+                      </span>
+                    )}
                     <p className="text-xs text-white/95 leading-relaxed font-medium">
                       {step.description}
                     </p>
@@ -250,11 +249,6 @@ export default async function ServiceProcessSteps({
         </div>
       </div>
 
-      {/* Helpful Hint Callout Below Stepper */}
-      <div className="mt-8 flex items-center justify-center gap-2 text-xs font-semibold text-muted text-center">
-        <Sparkles className="h-3.5 w-3.5 text-accent" />
-        {/* <span>No carrier account required — walk in, ship, and get on with your day!</span> */}
-      </div>
     </section>
   );
 }

@@ -152,7 +152,7 @@ export default function WhyChooseUs({
 
                   return (
                     <div
-                      key={item.title}
+                      key={`${item.title}-${index}`}
                       className={`group flex items-start gap-3.5 rounded-2xl border border-border bg-surface p-5 transition-all duration-200 hover:border-accent/50 hover:shadow-[var(--shadow-card-hover)] ${isLastOdd ? "sm:col-span-2" : ""
                         }`}
                     >

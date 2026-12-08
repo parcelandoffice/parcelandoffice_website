@@ -75,7 +75,7 @@ export default function HowItWorks({ data }: { data?: HomePageData | null }) {
           {steps.map((step, index) => {
             const Icon = step.fallbackIcon;
             return (
-              <RevealCss as="li" key={step.title} delay={index * 0.1}>
+              <RevealCss as="li" key={`${step.title}-${index}`} delay={index * 0.1}>
                 <div className="relative flex flex-col items-center text-center p-6 rounded-2xl border border-border bg-surface-muted/50 hover:bg-surface-muted transition-colors">
                   <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-primary text-on-primary shadow-xs">
                     {step.customIconUrl ? (

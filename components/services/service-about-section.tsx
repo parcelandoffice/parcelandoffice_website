@@ -148,9 +148,11 @@ export default function ServiceAboutSection({
                     </p>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-border/60 flex items-center justify-between text-[11px] font-bold text-primary group-hover:text-accent transition-colors">
-                    <span>{hl.footerText || "Available In-Store"}</span>
-                  </div>
+                  {hl.footerText && (
+                    <div className="mt-4 pt-3 border-t border-border/60 flex items-center justify-between text-[11px] font-bold text-primary group-hover:text-accent transition-colors">
+                      <span>{hl.footerText}</span>
+                    </div>
+                  )}
                 </div>
               );
             })}

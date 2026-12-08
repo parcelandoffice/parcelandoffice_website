@@ -169,7 +169,7 @@ export default function Testimonials({
                 : "grid-cols-1"
             }`}
           >
-            {visible.map((testimonial) => {
+            {visible.map((testimonial, idx) => {
               const initials = testimonial.name
                 ? testimonial.name
                     .split(" ")
@@ -184,7 +184,7 @@ export default function Testimonials({
 
               return (
                 <article
-                  key={testimonial._id}
+                  key={`${testimonial._id || testimonial.name}-${idx}`}
                   className="group relative flex h-full flex-col justify-between rounded-3xl border border-border/80 bg-surface p-7 sm:p-8 shadow-[var(--shadow-card)] transition-all duration-300 hover:border-accent hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-1"
                 >
                   <div>

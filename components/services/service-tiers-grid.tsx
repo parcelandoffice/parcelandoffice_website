@@ -61,14 +61,18 @@ export default function ServiceTiersGrid({ service }: { service: ServiceDetail }
             <div>
               {/* Header Badges & Icon */}
               <div className="flex items-center justify-between gap-2">
-                <span
-                  className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-normal uppercase tracking-wider ${tier.featured
-                    ? "bg-accent text-white shadow-2xs"
-                    : "bg-primary-soft text-primary border border-primary/10"
-                    }`}
-                >
-                  {tier.badge}
-                </span>
+                {tier.badge ? (
+                  <span
+                    className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-normal uppercase tracking-wider ${tier.featured
+                      ? "bg-accent text-white shadow-2xs"
+                      : "bg-primary-soft text-primary border border-primary/10"
+                      }`}
+                  >
+                    {tier.badge}
+                  </span>
+                ) : (
+                  <span />
+                )}
 
                 {service.category === "Printing & Document Services" && (
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary transition-colors duration-200 group-hover:bg-accent group-hover:text-white hover:bg-accent hover:text-white shadow-2xs">
