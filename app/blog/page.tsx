@@ -1,13 +1,19 @@
 import BlogListing from "@/components/blog/BlogList";
+import JsonLdScript from "@/components/common/json-ld-script";
 import {
   getBlogCategories,
   getMetadata,
+  getPageSchemas,
   getPosts,
   getSiteSettings,
   getTotalPostsCount,
 } from "@/lib/apis";
 import { BLOGS_PER_PAGE, getSiteUrl } from "@/lib/constants";
 import { getPageMetadata } from "@/lib/metadata";
+import {
+  createSchemaTemplateContext,
+  resolveSchemaTemplate,
+} from "@/lib/schema-template";
 import type { Metadata } from "next";
 
 export const revalidate = 180;
@@ -64,13 +70,28 @@ const BlogPage = async ({ searchParams }: BlogPageProps) => {
   const siteUrl = getSiteUrl();
 
   // Server-side parallel data fetching
-  const [categories, blogs, totalBlogs, metadata, siteSettings] = await Promise.all([
+  const [categories, blogs, totalBlogs, metadata, siteSettings, pageSchemas] = await Promise.all([
     getBlogCategories(),
     getPosts({ limit, offset, category: activeCategory }),
     getTotalPostsCount(activeCategory),
     getMetadata().catch(() => null),
     getSiteSettings().catch(() => null),
+    getPageSchemas().catch(() => null),
   ]);
+
+  const pageSchema = resolveSchemaTemplate(
+    pageSchemas?.pageSchemaTemplate,
+    createSchemaTemplateContext("/blog", {
+      pageTitle:
+        siteSettings?.blogHeroTitle ||
+        metadata?.blogHeroTitle ||
+        "Blog & Shipping Insights | Parcel and Office",
+      pageDescription:
+        siteSettings?.blogHeroDescription ||
+        metadata?.blogHeroDescription ||
+        "Read the latest tips on courier drop-offs, sustainable packaging, private mailbox rentals, and small business fulfillment from Parcel and Office.",
+    }),
+  );
 
   const totalPages = Math.max(1, Math.ceil(totalBlogs / limit));
 
@@ -106,6 +127,7 @@ const BlogPage = async ({ searchParams }: BlogPageProps) => {
 
   return (
     <div className="bg-background">
+      <JsonLdScript schema={pageSchema} id="blog-listing-schema" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsJsonLd) }}

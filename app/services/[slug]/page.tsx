@@ -3,7 +3,13 @@ import {
   getDigitalMarketingServiceBySlug,
   getShippingMailingServiceBySlug,
   getAllShippingMailingSlugs,
+  getPageSchemas,
 } from "@/lib/apis";
+import {
+  createSchemaTemplateContext,
+  resolveSchemaTemplate,
+} from "@/lib/schema-template";
+import JsonLdScript from "@components/common/json-ld-script";
 import { BUSINESS, SERVICES, SERVICES_MENU_CATEGORIES, SITE_NAME } from "@/lib/site-data";
 import { ServiceTemplateDispatcher } from "@components/services/templates";
 import type { Metadata } from "next";
@@ -72,7 +78,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ServiceDetailPage({ params }: Props) {
   const { slug } = await params;
-  const service = (await getShippingMailingServiceBySlug(slug)) || getServiceDetail(slug);
+  const [serviceFromSanity, pageSchemas] = await Promise.all([
+    getShippingMailingServiceBySlug(slug),
+    getPageSchemas().catch(() => null),
+  ]);
+  const service = serviceFromSanity || getServiceDetail(slug);
 
   if (!service) {
     const itService = await getDigitalMarketingServiceBySlug(slug);
@@ -106,8 +116,17 @@ export default async function ServiceDetailPage({ params }: Props) {
     },
   };
 
+  const pageSchema = resolveSchemaTemplate(
+    pageSchemas?.pageSchemaTemplate,
+    createSchemaTemplateContext(`/services/${slug}`, {
+      pageTitle: `${service.title} | ${SITE_NAME}`,
+      pageDescription: service.subheadline || service.introParagraphs[0],
+    }),
+  );
+
   return (
     <>
+      <JsonLdScript schema={pageSchema} id="webpage-schema" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

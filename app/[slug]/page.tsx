@@ -1,8 +1,14 @@
 import {
   getAllDigitalMarketingSlugs,
-  getItServiceBySlug
+  getItServiceBySlug,
+  getPageSchemas,
 } from "@/lib/apis";
 import { getSiteUrl } from "@/lib/constants";
+import {
+  createSchemaTemplateContext,
+  resolveSchemaTemplate,
+} from "@/lib/schema-template";
+import JsonLdScript from "@components/common/json-ld-script";
 import { BUSINESS, SITE_NAME } from "@/lib/site-data";
 import FinalCta from "@components/home/final-cta";
 import DigitalFaq from "@components/digital-marketing/digital-faq";
@@ -84,14 +90,25 @@ export default async function DigitalMarketingServiceUsaPage({ params }: Props) 
     }
   }
 
-  const service = await getItServiceBySlug(slug);
+  const [service, pageSchemas] = await Promise.all([
+    getItServiceBySlug(slug),
+    getPageSchemas().catch(() => null),
+  ]);
 
   if (!service) {
     notFound();
   }
 
+  const canonicalSlug = `${service.slug.replace(/-usa$/, "")}-usa`;
   const siteUrl = getSiteUrl();
-  const canonicalUrl = `${siteUrl}/${service.slug.replace(/-usa$/, "")}-usa`;
+  const canonicalUrl = `${siteUrl}/${canonicalSlug}`;
+  const pageSchema = resolveSchemaTemplate(
+    pageSchemas?.pageSchemaTemplate,
+    createSchemaTemplateContext(`/${canonicalSlug}`, {
+      pageTitle: `${service.title} | ${SITE_NAME}`,
+      pageDescription: service.hero.description,
+    }),
+  );
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -120,6 +137,7 @@ export default async function DigitalMarketingServiceUsaPage({ params }: Props) 
 
   return (
     <>
+      <JsonLdScript schema={pageSchema} id="webpage-schema" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
