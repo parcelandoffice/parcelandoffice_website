@@ -13,6 +13,12 @@ export type ServiceDetail = {
   heroImage: string;
   heroBadge: string;
   showHero?: boolean;
+  showOverview?: boolean;
+  overviewEyebrow?: string;
+  overviewHeading?: string;
+  overviewParagraphs?: string[];
+  overviewImage?: string;
+  overviewImageAlt?: string;
   heroCardBadge?: string;
   heroCardTitle?: string;
   heroCardDescription?: string;
@@ -43,7 +49,7 @@ export type ServiceDetail = {
   servicesCtaHref?: string;
   servicesList: {
     name: string;
-    badge: string;
+    badge?: string;
     description: string;
     speed: string;
     featured?: boolean;

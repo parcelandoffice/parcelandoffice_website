@@ -1612,6 +1612,7 @@ export async function getShippingMailingServiceBySlug(
         ...,
         customIcon{asset->{url}},
         heroImage{asset->{url}},
+        overviewImage{..., asset->{url}},
         cutoffCards[]{
           ...,
           iconImage{asset->{url}}
@@ -1804,6 +1805,17 @@ function mapSanityToShippingMailingService(
     quickPerks: doc.quickPerks?.length ? doc.quickPerks : baseFallback?.quickPerks,
     ctaQuoteLabel: doc.ctaQuoteLabel || baseFallback?.ctaQuoteLabel,
     showHero: doc.showHero ?? baseFallback?.showHero ?? true,
+    showOverview: doc.showOverview ?? true,
+    overviewEyebrow: doc.overviewEyebrow || undefined,
+    overviewHeading: doc.overviewHeading || undefined,
+    overviewParagraphs: doc.overviewParagraph
+      ? String(doc.overviewParagraph)
+          .split(/\n\s*\n/)
+          .map((p: string) => p.trim())
+          .filter(Boolean)
+      : undefined,
+    overviewImage: resolveSanityUrl(doc.overviewImage),
+    overviewImageAlt: doc.overviewImage?.alt || undefined,
     showAbout: doc.showAbout ?? baseFallback?.showAbout ?? true,
     aboutLabel: doc.aboutLabel || baseFallback?.aboutLabel,
     aboutTitle: doc.aboutTitle || baseFallback?.aboutTitle,

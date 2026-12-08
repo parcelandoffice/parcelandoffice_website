@@ -1,6 +1,7 @@
 import React from "react";
 import type { ServiceDetail } from "@/lib/service-details";
 import ServiceHero from "@components/services/service-hero";
+import ServiceOverviewSection from "@components/services/service-overview-section";
 import ServiceCutoffTracking from "@components/services/service-cutoff-tracking";
 import ServiceAboutSection from "@components/services/service-about-section";
 import ServiceTiersGrid from "@components/services/service-tiers-grid";
@@ -21,6 +22,11 @@ export default function ShippingMailingTemplate({
     <>
       {/* 1. Hero Showcase Section */}
       {service.showHero !== false && <ServiceHero service={service} />}
+
+      {/* 2. Service Overview Section */}
+      {service.showOverview !== false && (
+        <ServiceOverviewSection service={service} />
+      )}
 
       {/* 2. Main Full-Width Content Container */}
       <div className="bg-surface py-10 sm:py-14 lg:py-16">
