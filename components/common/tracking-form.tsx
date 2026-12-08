@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight, Search } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useId, useState, type FormEvent } from "react";
 import { TRACKING_CARRIERS } from "@/lib/site-data";
 import { CarrierLogo } from "@components/common/carrier-logos";
@@ -12,6 +13,7 @@ export default function TrackingForm({
 }: {
   variant?: "hero" | "section";
 }) {
+  const router = useRouter();
   const inputId = useId();
   const [carrier, setCarrier] = useState<Carrier>("fedex");
   const [number, setNumber] = useState("");
@@ -23,18 +25,16 @@ export default function TrackingForm({
     event.preventDefault();
     const trimmed = number.trim();
 
-    if (trimmed.length < 6) {
-      setError("Please enter a valid tracking number.");
-      return;
-    }
-
     setError("");
-    const selected = TRACKING_CARRIERS.find((item) => item.id === carrier)!;
-    window.open(
-      `${selected.url}${encodeURIComponent(trimmed)}`,
-      "_blank",
-      "noopener,noreferrer",
-    );
+    const params = new URLSearchParams();
+    if (trimmed) {
+      params.set("number", trimmed);
+    }
+    if (carrier) {
+      params.set("carrier", carrier);
+    }
+    const query = params.toString();
+    router.push(query ? `/tracking?${query}` : "/tracking");
   };
 
   return (

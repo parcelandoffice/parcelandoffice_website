@@ -52,7 +52,7 @@ export default function DigitalCta({ service }: DigitalCtaProps) {
           {/* Action CTAs */}
           <div className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-4">
             <Link
-              href={finalCta.ctaHref}
+              href="/contact-us"
               className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-accent px-8 py-3.5 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-white shadow-md transition-all duration-200 hover:bg-accent-light hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
             >
               <span>{finalCta.ctaText}</span>

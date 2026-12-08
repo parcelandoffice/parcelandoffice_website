@@ -86,14 +86,6 @@ export default function DigitalProcess({ service }: DigitalProcessProps) {
                     {stepItem.description}
                   </p>
                 </div>
-
-                {/* Bottom Step Status Indicator */}
-                <div className="mt-6 pt-4 border-t border-border/60 flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                  <span className="text-[11px] font-bold text-muted uppercase tracking-wider">
-                    Stage {stepItem.step}
-                  </span>
-                </div>
               </div>
             );
           })}

@@ -12,7 +12,7 @@ export default function ServiceCustomerAssistance({
       title={service?.finalCtaTitle}
       description={service?.finalCtaDescription}
       primaryText={service?.finalCtaButtonLabel}
-      primaryHref={service?.finalCtaButtonHref}
+      primaryHref="/contact-us"
     />
   );
 }

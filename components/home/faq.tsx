@@ -96,7 +96,7 @@ export default function Faq({
 
             return (
               <div
-                key={faq.question}
+                key={`${faq.question}-${idx}`}
                 className={`overflow-hidden rounded-2xl border transition-all duration-300 ${
                   isOpen
                     ? "border-primary/40 bg-surface shadow-[var(--shadow-card)]"

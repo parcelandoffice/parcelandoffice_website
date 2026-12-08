@@ -105,9 +105,11 @@ export default function ShippableItemsGrid({ service }: { service: ServiceDetail
                     {cat.categoryName}
                   </h3>
                 </div>
-                <span className="rounded-full bg-surface-muted px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-muted-light border border-border/60">
-                  {cat.badge || "Eligible"}
-                </span>
+                {cat.badge && (
+                  <span className="rounded-full bg-surface-muted px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-muted-light border border-border/60">
+                    {cat.badge}
+                  </span>
+                )}
               </div>
 
               <ul className="mt-4 space-y-2.5 text-xs sm:text-[13px] text-secondary font-medium">

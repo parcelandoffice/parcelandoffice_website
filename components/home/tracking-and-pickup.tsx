@@ -188,8 +188,8 @@ export default function TrackingAndPickup({ data }: TrackingAndPickupProps) {
 
               {/* Carrier Schedule List with Delivery Partner Logos */}
               <div className="mt-4 space-y-3.5">
-                {pickups.map((pickup) => (
-                  <div key={pickup.carrier} className="pt-3.5 first:pt-0">
+                {pickups.map((pickup, pickupIdx) => (
+                  <div key={`${pickup.carrier}-${pickupIdx}`} className="pt-3.5 first:pt-0">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2.5">
                         {/* Delivery Partner Logo Badge */}
@@ -240,9 +240,9 @@ export default function TrackingAndPickup({ data }: TrackingAndPickupProps) {
 
                     {/* Pickup Cutoff Slots Styled with Theme Primary and Highlight Colors */}
                     <div className="mt-2.5 grid grid-cols-2 gap-2">
-                      {pickup.slots.map((slot) => (
+                      {pickup.slots.map((slot, slotIdx) => (
                         <div
-                          key={slot.label}
+                          key={`${slot.label}-${slotIdx}`}
                           className="group/slot rounded-xl border border-border/80 bg-surface-muted/50 p-2 sm:p-2.5 text-center transition-all duration-200 hover:border-accent hover:bg-accent-soft/30 hover:shadow-2xs"
                         >
                           <span className="flex items-center justify-center gap-1 text-[11px] font-semibold text-muted">

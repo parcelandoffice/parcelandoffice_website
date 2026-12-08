@@ -1435,6 +1435,7 @@ export async function getSiteSettings(): Promise<any | null> {
       navAboutLabel,
       navBlogsLabel,
       navContactLabel,
+      navTrackingLabel,
       navTrackParcelLabel,
       blogHeroEyebrow,
       blogHeroTitle,
@@ -1670,8 +1671,8 @@ function mapSanityToShippingMailingService(
         description: hl.description || baseFallback?.keyHighlights?.[idx]?.description || "",
         icon: baseFallback?.keyHighlights?.[idx]?.icon || "check",
         iconUrl: resolveSanityUrl(hl.iconImage),
-        badge: hl.badge || baseFallback?.keyHighlights?.[idx]?.badge,
-        footerText: hl.footerText || baseFallback?.keyHighlights?.[idx]?.footerText,
+        badge: hl.badge || undefined,
+        footerText: hl.footerText || undefined,
       }))
     : (baseFallback?.keyHighlights || []);
 
@@ -1681,7 +1682,7 @@ function mapSanityToShippingMailingService(
         .filter((tier: any) => tier != null)
         .map((tier: any, idx: number) => ({
           name: tier?.name || baseFallback?.servicesList?.[idx]?.name || "",
-          badge: tier?.badge || baseFallback?.servicesList?.[idx]?.badge || "Option",
+          badge: tier?.badge || undefined,
           description: tier?.description || baseFallback?.servicesList?.[idx]?.description || "",
           speed: tier?.speed || baseFallback?.servicesList?.[idx]?.speed || "Fast Delivery",
           featured: tier?.featured ?? baseFallback?.servicesList?.[idx]?.featured ?? false,
@@ -1696,7 +1697,7 @@ function mapSanityToShippingMailingService(
         .filter((cat: any) => cat != null)
         .map((cat: any, idx: number) => ({
           categoryName: cat?.categoryName || baseFallback?.shippableCategories?.[idx]?.categoryName || "",
-          badge: cat?.badge || baseFallback?.shippableCategories?.[idx]?.badge,
+          badge: cat?.badge || undefined,
           icon: baseFallback?.shippableCategories?.[idx]?.icon || "package",
           iconUrl: resolveSanityUrl(cat?.iconImage),
           items: Array.isArray(cat?.items) && cat.items.length > 0
@@ -1717,7 +1718,7 @@ function mapSanityToShippingMailingService(
           description: d?.description || "",
           image: resolveSanityUrl(d?.image) || "/images/world_map.jpg",
           imageUrl: resolveSanityUrl(d?.image),
-          badge: d?.speed || d?.badge || "Express",
+          badge: d?.speed || d?.badge || undefined,
           popularDestinations: d?.popularDestinations || [],
         }))
     : (baseFallback?.destinationsList || undefined);
@@ -1744,7 +1745,7 @@ function mapSanityToShippingMailingService(
           step: step?.step || `0${idx + 1}`,
           title: step?.title || "",
           description: step?.description || "",
-          badge: step?.badge || baseFallback?.processSteps?.[idx]?.badge,
+          badge: step?.badge || undefined,
           iconUrl: resolveSanityUrl(step?.iconImage),
         }))
     : (baseFallback?.processSteps || undefined);

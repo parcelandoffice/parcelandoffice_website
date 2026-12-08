@@ -844,8 +844,8 @@ export default function ContactCta({
           </p>
 
           <ul className="mt-8 space-y-4">
-            {contactDetails.map((detail) => (
-              <li key={detail.label}>
+            {contactDetails.map((detail, idx) => (
+              <li key={`${detail.label}-${idx}`}>
                 <a
                   href={detail.href}
                   className="group flex items-center gap-4 rounded-2xl border border-border bg-surface p-4 transition-all duration-200 hover:border-accent/50 hover:shadow-[var(--shadow-card-hover)]"
