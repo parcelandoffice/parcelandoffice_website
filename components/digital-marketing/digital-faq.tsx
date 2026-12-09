@@ -62,11 +62,10 @@ export default function DigitalFaq({ service }: DigitalFaqProps) {
             return (
               <div
                 key={idx}
-                className={`overflow-hidden rounded-2xl border transition-all duration-300 ${
-                  isOpen
+                className={`overflow-hidden rounded-2xl border transition-all duration-300 ${isOpen
                     ? "border-primary/40 bg-surface shadow-[var(--shadow-card)]"
                     : "border-border/80 bg-surface hover:border-accent/40"
-                }`}
+                  }`}
               >
                 <button
                   type="button"
@@ -78,11 +77,10 @@ export default function DigitalFaq({ service }: DigitalFaqProps) {
                 >
                   <div className="flex items-center gap-3.5">
                     <span
-                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-black transition-colors ${
-                        isOpen
+                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-black transition-colors ${isOpen
                           ? "bg-accent text-white"
                           : "bg-primary-soft text-primary"
-                      }`}
+                        }`}
                     >
                       Q
                     </span>
@@ -92,9 +90,8 @@ export default function DigitalFaq({ service }: DigitalFaqProps) {
                   </div>
 
                   <ChevronDown
-                    className={`h-5 w-5 shrink-0 text-muted transition-transform duration-300 ${
-                      isOpen ? "rotate-180 text-accent" : ""
-                    }`}
+                    className={`h-5 w-5 shrink-0 text-muted transition-transform duration-300 ${isOpen ? "rotate-180 text-accent" : ""
+                      }`}
                     aria-hidden="true"
                   />
                 </button>
@@ -103,9 +100,8 @@ export default function DigitalFaq({ service }: DigitalFaqProps) {
                   id={answerId}
                   role="region"
                   aria-labelledby={questionId}
-                  className={`grid transition-all duration-300 ease-in-out ${
-                    isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-                  }`}
+                  className={`grid transition-all duration-300 ease-in-out ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                    }`}
                 >
                   <div className="overflow-hidden">
                     <div className="border-t border-border/60 px-6 pt-4 pb-6 text-sm sm:text-base leading-relaxed text-muted font-normal pl-16">

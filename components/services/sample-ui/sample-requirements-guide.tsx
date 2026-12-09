@@ -20,10 +20,10 @@ export default function SampleRequirementsGuide({
     service.checklistItems ||
     (service.requirementsItems
       ? service.requirementsItems.map((r) => ({
-          title: typeof r === "string" ? r : r.title,
-          description: typeof r === "string" ? "" : r.description,
-          required: true,
-        }))
+        title: typeof r === "string" ? r : r.title,
+        description: typeof r === "string" ? "" : r.description,
+        required: true,
+      }))
       : null);
 
   if (!items || items.length === 0) return null;

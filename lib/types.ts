@@ -470,6 +470,7 @@ export type ContactPageData = {
   phoneEmailCardTag?: string;
   phoneEmailCardSubtitle?: string;
   phone?: string;
+  fax?: string;
   email?: string;
   hoursCardIcon?: SanityImageSource & { asset?: { url?: string } };
   hoursCardTag?: string;

@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone, Printer } from "lucide-react";
 import Link from "next/link";
 import { Logo } from "@components/common/logo";
 import FooterQuickLinks from "@components/navigation/footer-quick-links";
@@ -39,6 +39,7 @@ export default async function Footer({ logo }: { logo?: ResolvedLogo | null }) {
     ? `tel:${phone.replace(/[^+\d]/g, "")}`
     : BUSINESS.phoneHref;
 
+  const fax = contactPageData?.fax?.trim() || BUSINESS.fax;
   const email = contactPageData?.email?.trim() || BUSINESS.email;
 
   const storeLocationTitle =
@@ -102,6 +103,12 @@ export default async function Footer({ logo }: { logo?: ResolvedLogo | null }) {
                   {phone}
                 </a>
               </li>
+              {fax && (
+                <li className="flex gap-3">
+                  <Printer className="h-5 w-5 shrink-0 text-primary-light" aria-hidden="true" />
+                  <span>FX: {fax}</span>
+                </li>
+              )}
               <li className="flex gap-3">
                 <Mail className="h-5 w-5 shrink-0 text-primary-light" aria-hidden="true" />
                 <a
