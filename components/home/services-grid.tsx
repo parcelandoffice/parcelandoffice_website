@@ -288,8 +288,6 @@ export default function ServicesGrid({ data, servicesList }: ServicesGridProps) 
   const [activeCategory, setActiveCategory] = useState<CategoryKey | "all">("all");
 
   const title = data?.servicesTitle || "Our Services";
-  const ctaText = data?.servicesCtaText || "Inquire About Custom Services";
-  const ctaUrl = data?.servicesCtaUrl || "/contact-us";
 
   const displayServices = useMemo<DisplayServiceItem[]>(() => {
     const combined: SanityService[] = [];
@@ -405,14 +403,6 @@ export default function ServicesGrid({ data, servicesList }: ServicesGridProps) 
                 </h2>
               </div>
             </div>
-
-            <Link
-              href={ctaUrl}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-primary transition-colors hover:text-accent"
-            >
-              {ctaText}
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
           </div>
         </RevealCss>
 

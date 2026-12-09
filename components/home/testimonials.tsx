@@ -8,49 +8,6 @@ import { Quote, Star } from "lucide-react";
 
 const MAX_QUOTE_LENGTH = 145;
 
-const defaultTestimonials: (HomeTestimonial & { role?: string })[] = [
-  {
-    _id: "test-1",
-    star: 5,
-    name: "Marcus Taylor",
-    role: "Odenton Local Resident",
-    description:
-      "The team at Parcel & Office Solutions makes shipping completely painless. I drop off my FedEx and UPS packages here weekly, and they always provide drop-off receipts with a smile. Having all major carriers in one spot right beside Food Lion is a huge time-saver.",
-  },
-  {
-    _id: "test-2",
-    star: 5,
-    name: "Sarah Jenkins",
-    role: "Anne Arundel County",
-    description:
-      "I needed fragile family heirlooms securely packed and shipped internationally via DHL Express. They custom-boxed everything with incredible care and helped with customs documentation. The package arrived safely and right on time!",
-  },
-  {
-    _id: "test-3",
-    star: 5,
-    name: "David Rodriguez",
-    role: "Local Business Owner",
-    description:
-      "Their private mailbox rental and notary public services have been a total game-changer for my business. Having a real street address to receive packages from FedEx, UPS, and USPS has given my company great credibility. Outstanding staff!",
-  },
-  {
-    _id: "test-4",
-    star: 5,
-    name: "Emily Watson",
-    role: "Fort Meade Community",
-    description:
-      "Super fast and convenient service. I needed several legal documents printed, scanned, and notarized on a Saturday morning. Everything was completed in under 15 minutes with complete professionalism. Highly recommend!",
-  },
-  {
-    _id: "test-5",
-    star: 5,
-    name: "Brian Miller",
-    role: "Piney Orchard Resident",
-    description:
-      "Best shipping store around. The staff patiently compared delivery speeds and rates between USPS and UPS for my urgent packages. Transparent pricing and exceptional customer care right here in our neighborhood.",
-  },
-];
-
 function truncateQuote(quote: string, maxLength: number) {
   if (quote.length <= maxLength) return quote;
 
@@ -114,9 +71,9 @@ export default function Testimonials({
   testimonialTag = "CUSTOMER TESTIMONIALS",
   testimonialTitle = "Trusted by Our Odenton Community",
   testimonialDescription = "See why residents, military families, and local businesses in Odenton and Anne Arundel County rely on Parcel & Office Solutions for seamless shipping, packing, printing, and notary services.",
-  testimonials = defaultTestimonials,
+  testimonials = [],
 }: TestimonialsProps) {
-  const items = testimonials?.length ? testimonials : defaultTestimonials;
+  const items = testimonials ?? [];
   const slidesToShow = useSlidesToShow();
   const maxIndex = Math.max(0, items.length - slidesToShow);
   const [current, setCurrent] = useState(0);
@@ -145,6 +102,8 @@ export default function Testimonials({
   const visible = showSlider
     ? items.slice(current, current + slidesToShow)
     : items;
+
+  if (items.length === 0) return null;
 
   return (
     <section
@@ -180,7 +139,8 @@ export default function Testimonials({
                 : "PO";
 
               const role =
-                (testimonial as any).role || "Verified Customer • Odenton, MD";
+                [testimonial.role, testimonial.company].filter(Boolean).join(" • ") ||
+                "Verified Customer • Odenton, MD";
 
               return (
                 <article
