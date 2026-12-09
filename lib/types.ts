@@ -151,6 +151,8 @@ export type HomeTestimonial = {
   star: number;
   description: string;
   name: string;
+  role?: string;
+  company?: string;
 };
 
 export type HeroSlideData = {
@@ -340,7 +342,6 @@ export type HomePageData = {
   showTestimonials?: boolean;
   showFaq?: boolean;
   showFinalCta?: boolean;
-  showContact?: boolean;
 
   // Hero Slider
   heroSlides?: HeroSlideData[];
@@ -392,23 +393,6 @@ export type HomePageData = {
   finalCtaPhoneUrl?: string;
   finalCtaDirectionsText?: string;
   finalCtaDirectionsUrl?: string;
-
-  // Contact Section
-  contactTag?: string;
-  contactHeading?: string;
-  contactDescription?: string;
-  contactPhoneIcon?: SanityImageSource & { asset?: { url?: string } };
-  contactPhoneLabel?: string;
-  contactPhone?: string;
-  contactPhoneSubtext?: string;
-  contactEmailIcon?: SanityImageSource & { asset?: { url?: string } };
-  contactEmailLabel?: string;
-  contactEmail?: string;
-  contactEmailSubtext?: string;
-  contactAddressIcon?: SanityImageSource & { asset?: { url?: string } };
-  contactAddressLabel?: string;
-  contactAddress?: string;
-  contactAddressSubtext?: string;
 
   // SEO
   metaTitle?: string;

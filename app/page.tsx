@@ -8,7 +8,6 @@ import WhyChooseUs from "@components/home/why-choose-us";
 import Testimonials from "@components/home/testimonials";
 import Faq from "@components/home/faq";
 import FinalCta from "@components/home/final-cta";
-import ContactCtaSection from "@components/home/contact-cta-section";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -146,11 +145,6 @@ export default async function Home() {
       {/* 9. Final Call to Action Banner */}
       {homeData?.showFinalCta !== false && (
         <FinalCta data={homeData} primaryHref="/contact-us" />
-      )}
-
-      {/* 10. Contact & Inquiry Section */}
-      {homeData?.showContact !== false && (
-        <ContactCtaSection homeData={homeData} />
       )}
     </>
   );

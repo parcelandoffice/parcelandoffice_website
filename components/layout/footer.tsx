@@ -2,10 +2,53 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import { Logo } from "@components/common/logo";
 import FooterQuickLinks from "@components/navigation/footer-quick-links";
+import { getContactPageData } from "@/lib/apis";
 import { BUSINESS, SITE_NAME } from "@/lib/site-data";
 import type { ResolvedLogo } from "@/lib/logo";
 
-export default function Footer({ logo }: { logo?: ResolvedLogo | null }) {
+export default async function Footer({ logo }: { logo?: ResolvedLogo | null }) {
+  const contactPageData = await getContactPageData().catch(() => null);
+
+  const sanityAddressLines = [
+    contactPageData?.addressLine1,
+    contactPageData?.addressLine2,
+    contactPageData?.addressLine3,
+  ]
+    .map((line) => line?.trim())
+    .filter((line): line is string => Boolean(line));
+
+  const addressLines =
+    sanityAddressLines.length > 0 ? sanityAddressLines : BUSINESS.addressLines;
+
+  const mapQuery = [
+    contactPageData?.addressLine1,
+    contactPageData?.addressLine3,
+  ]
+    .map((line) => line?.trim())
+    .filter(Boolean)
+    .join(", ");
+
+  const mapHref = mapQuery
+    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`
+    : sanityAddressLines.length > 0
+      ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(sanityAddressLines.join(", "))}`
+      : BUSINESS.mapHref;
+
+  const phone = contactPageData?.phone?.trim() || BUSINESS.phone;
+  const phoneHref = phone
+    ? `tel:${phone.replace(/[^+\d]/g, "")}`
+    : BUSINESS.phoneHref;
+
+  const email = contactPageData?.email?.trim() || BUSINESS.email;
+
+  const storeLocationTitle =
+    contactPageData?.mapCardTag?.trim() || "Store Location";
+  const embedQuery = mapQuery || addressLines.join(", ");
+  const mapEmbedUrl =
+    contactPageData?.mapEmbedUrl?.trim() ||
+    (embedQuery
+      ? `https://maps.google.com/maps?q=${encodeURIComponent(embedQuery)}&t=&z=15&ie=UTF8&iwloc=&output=embed`
+      : "https://maps.google.com/maps?q=8777+Piney+Orchard+Pkwy+Ste+B,+Odenton,+MD+21113&t=&z=15&ie=UTF8&iwloc=&output=embed");
   return (
     <footer className="relative overflow-hidden bg-secondary-dark text-on-dark">
       <div
@@ -41,12 +84,12 @@ export default function Footer({ logo }: { logo?: ResolvedLogo | null }) {
               <li className="flex gap-3">
                 <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-primary-light" aria-hidden="true" />
                 <a
-                  href={BUSINESS.mapHref}
+                  href={mapHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="transition-colors hover:text-accent-light"
                 >
-                  {BUSINESS.addressLines.map((line) => (
+                  {addressLines.map((line) => (
                     <span key={line} className="block">
                       {line}
                     </span>
@@ -55,17 +98,17 @@ export default function Footer({ logo }: { logo?: ResolvedLogo | null }) {
               </li>
               <li className="flex gap-3">
                 <Phone className="h-5 w-5 shrink-0 text-primary-light" aria-hidden="true" />
-                <a href={BUSINESS.phoneHref} className="transition-colors hover:text-accent-light">
-                  {BUSINESS.phone}
+                <a href={phoneHref} className="transition-colors hover:text-accent-light">
+                  {phone}
                 </a>
               </li>
               <li className="flex gap-3">
                 <Mail className="h-5 w-5 shrink-0 text-primary-light" aria-hidden="true" />
                 <a
-                  href={`mailto:${BUSINESS.email}`}
+                  href={`mailto:${email}`}
                   className="break-all transition-colors hover:text-accent-light"
                 >
-                  {BUSINESS.email}
+                  {email}
                 </a>
               </li>
             </ul>
@@ -74,12 +117,12 @@ export default function Footer({ logo }: { logo?: ResolvedLogo | null }) {
           <div>
             <span className="flex items-center gap-2 text-sm font-bold tracking-widest text-accent uppercase">
               <MapPin className="h-4 w-4" aria-hidden="true" />
-              Store Location
+              {storeLocationTitle}
             </span>
             <div className="mt-5 overflow-hidden rounded-xl border border-on-dark/15 shadow-sm">
               <iframe
-                title="Parcel & Office Solutions Google Map"
-                src="https://maps.google.com/maps?q=8777+Piney+Orchard+Pkwy+Ste+B,+Odenton,+MD+21113&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                title={`${SITE_NAME} Google Map`}
+                src={mapEmbedUrl}
                 width="100%"
                 height="180"
                 style={{ border: 0 }}
