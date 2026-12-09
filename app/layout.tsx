@@ -108,7 +108,7 @@ export default async function RootLayout({
         />
         <main className="flex-1 overflow-x-clip">{children}</main>
         <Footer logo={brandLogo} />
-        {/* <WhatsAppFloat /> */}
+        <WhatsAppFloat />
       </body>
     </html>
   );

@@ -49,11 +49,10 @@ export default function DigitalTestimonials({ service }: DigitalTestimonialsProp
 
         {/* Testimonials Grid */}
         <div
-          className={`mt-10 sm:mt-12 grid grid-cols-1 gap-6 sm:gap-8 ${
-            approvedTestimonials.length <= 2
-              ? "md:grid-cols-2 max-w-4xl mx-auto"
-              : "sm:grid-cols-2 lg:grid-cols-3"
-          }`}
+          className={`mt-10 sm:mt-12 grid grid-cols-1 gap-6 sm:gap-8 ${approvedTestimonials.length <= 2
+            ? "md:grid-cols-2 max-w-4xl mx-auto"
+            : "sm:grid-cols-2 lg:grid-cols-3"
+            }`}
         >
           {approvedTestimonials.map((t, idx) => (
             <div

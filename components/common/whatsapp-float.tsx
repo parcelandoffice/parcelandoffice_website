@@ -1,12 +1,18 @@
+import { getContactPageData } from "@/lib/apis";
 import { buildWhatsAppUrl } from "@/lib/helpers";
 import { BUSINESS } from "@/lib/site-data";
 
-export default function WhatsAppFloat({
+export default async function WhatsAppFloat({
   mobileNumber,
 }: {
   mobileNumber?: string;
 }) {
-  const href = buildWhatsAppUrl(mobileNumber || BUSINESS.whatsappNumber);
+  const contactPageData = mobileNumber
+    ? null
+    : await getContactPageData().catch(() => null);
+  const href = buildWhatsAppUrl(
+    mobileNumber || contactPageData?.phone?.trim() || BUSINESS.whatsappNumber,
+  );
 
   return (
     <a

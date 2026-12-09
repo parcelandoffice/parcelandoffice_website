@@ -830,9 +830,9 @@ function mapSanityToDigitalMarketingService(
       image: overviewImgUrl || baseFallback?.overview.image,
       imageAlt: (doc.overviewImage as any)?.alt || doc.overviewHeading || baseFallback?.overview.imageAlt,
       paragraphs: doc.overviewParagraph
-        ? doc.overviewParagraph
+        ? String(doc.overviewParagraph)
             .split(/\n+/)
-            .map((p) => p.trim())
+            .map((p: string) => p.trim())
             .filter(Boolean)
         : (doc.overviewParagraphs && doc.overviewParagraphs.length > 0)
           ? doc.overviewParagraphs
@@ -840,10 +840,10 @@ function mapSanityToDigitalMarketingService(
       pillarsTitle: doc.pillarsTitle || baseFallback?.overview.pillarsTitle,
       pillars: (doc.pillars && doc.pillars.length > 0)
         ? doc.pillars.map((p: any, idx: number) => ({
-            ...p,
-            icon: p.icon || baseFallback?.overview.pillars?.[idx]?.icon,
-            iconUrl: resolveIconUrl(p.iconImage),
-          }))
+          ...p,
+          icon: p.icon || baseFallback?.overview.pillars?.[idx]?.icon,
+          iconUrl: resolveIconUrl(p.iconImage),
+        }))
         : (baseFallback?.overview.pillars || []),
     },
     solutions: {
@@ -854,44 +854,44 @@ function mapSanityToDigitalMarketingService(
       ctaHref: doc.solutionsCtaHref || baseFallback?.solutions.ctaHref || `/contact-us?service=${cleanSlug}-usa`,
       items: (doc.solutionItems && doc.solutionItems.length > 0)
         ? doc.solutionItems.map((s: any, idx: number) => {
-            const matchedFallback =
-              baseFallback?.solutions.items?.find(
-                (fb) =>
-                  (s.id && fb.id === s.id) ||
-                  (s.title && fb.title.toLowerCase() === s.title.toLowerCase())
-              ) || baseFallback?.solutions.items?.[idx];
-            return {
-              id: s.id || matchedFallback?.id || `solution-${idx}`,
-              title: s.title,
-              description: s.description,
-              icon: s.icon || matchedFallback?.icon,
-              iconUrl: resolveIconUrl(s.iconImage),
-              highlights: s.highlights || matchedFallback?.highlights || [],
-            };
-          })
+          const matchedFallback =
+            baseFallback?.solutions.items?.find(
+              (fb) =>
+                (s.id && fb.id === s.id) ||
+                (s.title && fb.title.toLowerCase() === s.title.toLowerCase())
+            ) || baseFallback?.solutions.items?.[idx];
+          return {
+            id: s.id || matchedFallback?.id || `solution-${idx}`,
+            title: s.title,
+            description: s.description,
+            icon: s.icon || matchedFallback?.icon,
+            iconUrl: resolveIconUrl(s.iconImage),
+            highlights: s.highlights || matchedFallback?.highlights || [],
+          };
+        })
         : (baseFallback?.solutions.items || []),
     },
     platforms: (doc.platformsList && doc.platformsList.length > 0)
       ? {
-          eyebrow: doc.platformsEyebrow || baseFallback?.platforms?.eyebrow || "Social Media Platforms We Manage",
-          heading: doc.platformsHeading || baseFallback?.platforms?.heading || "Choose the platforms for your audience",
-          description: doc.platformsDescription || baseFallback?.platforms?.description,
-          items: doc.platformsList.map((pl: any, idx: number) => {
-            const matchedFallback =
-              baseFallback?.platforms?.items?.find(
-                (fb) => pl.name && fb.name.toLowerCase() === pl.name.toLowerCase()
-              ) || baseFallback?.platforms?.items?.[idx];
-            return {
-              name: pl.name,
-              description: pl.description,
-              platform:
-                pl.platform ||
-                matchedFallback?.platform ||
-                pl.name.toLowerCase().replace(/\s+/g, "-"),
-              iconUrl: resolveIconUrl(pl.iconImage),
-            };
-          }),
-        }
+        eyebrow: doc.platformsEyebrow || baseFallback?.platforms?.eyebrow || "Social Media Platforms We Manage",
+        heading: doc.platformsHeading || baseFallback?.platforms?.heading || "Choose the platforms for your audience",
+        description: doc.platformsDescription || baseFallback?.platforms?.description,
+        items: doc.platformsList.map((pl: any, idx: number) => {
+          const matchedFallback =
+            baseFallback?.platforms?.items?.find(
+              (fb) => pl.name && fb.name.toLowerCase() === pl.name.toLowerCase()
+            ) || baseFallback?.platforms?.items?.[idx];
+          return {
+            name: pl.name,
+            description: pl.description,
+            platform:
+              pl.platform ||
+              matchedFallback?.platform ||
+              pl.name.toLowerCase().replace(/\s+/g, "-"),
+            iconUrl: resolveIconUrl(pl.iconImage),
+          };
+        }),
+      }
       : baseFallback?.platforms,
     process: {
       eyebrow: doc.processEyebrow || baseFallback?.process?.eyebrow || "Our Process",
@@ -899,11 +899,11 @@ function mapSanityToDigitalMarketingService(
       subtitle: doc.processSubtitle || baseFallback?.process?.subtitle,
       steps: (doc.processSteps && doc.processSteps.length > 0)
         ? doc.processSteps.map((pr: any) => ({
-            step: pr.step,
-            title: pr.title,
-            description: pr.description,
-            iconUrl: resolveIconUrl(pr.iconImage),
-          }))
+          step: pr.step,
+          title: pr.title,
+          description: pr.description,
+          iconUrl: resolveIconUrl(pr.iconImage),
+        }))
         : (baseFallback?.process?.steps || []),
     },
     industries: {
@@ -912,40 +912,40 @@ function mapSanityToDigitalMarketingService(
       description: doc.industriesDescription || baseFallback?.industries?.description || "",
       items: (doc.industryItems && doc.industryItems.length > 0)
         ? doc.industryItems.map((ind: any, idx: number) => {
-            const matchedFallback =
-              baseFallback?.industries?.items?.find(
-                (fb) => ind.title && fb.title.toLowerCase() === ind.title.toLowerCase()
-              ) || baseFallback?.industries?.items?.[idx];
-            return {
-              title: ind.title,
-              description: ind.description || matchedFallback?.description || "",
-              icon: ind.icon || matchedFallback?.icon || "",
-              iconUrl: resolveIconUrl(ind.iconImage),
-            };
-          })
+          const matchedFallback =
+            baseFallback?.industries?.items?.find(
+              (fb) => ind.title && fb.title.toLowerCase() === ind.title.toLowerCase()
+            ) || baseFallback?.industries?.items?.[idx];
+          return {
+            title: ind.title,
+            description: ind.description || matchedFallback?.description || "",
+            icon: ind.icon || matchedFallback?.icon || "",
+            iconUrl: resolveIconUrl(ind.iconImage),
+          };
+        })
         : (baseFallback?.industries?.items || []),
     },
     localMarketing: (doc.localMarketingPoints && doc.localMarketingPoints.length > 0)
       ? {
-          eyebrow: doc.localMarketingEyebrow || baseFallback?.localMarketing?.eyebrow,
-          heading: doc.localMarketingHeading || baseFallback?.localMarketing?.heading || "",
-          intro: doc.localMarketingIntro || baseFallback?.localMarketing?.intro || "",
-          ctaText: doc.localMarketingCtaText || baseFallback?.localMarketing?.ctaText,
-          ctaHref: doc.localMarketingCtaHref || baseFallback?.localMarketing?.ctaHref,
-          approachTitle: doc.localMarketingApproachTitle || baseFallback?.localMarketing?.approachTitle || "Our Approach",
-          points: doc.localMarketingPoints.map((lp: any, idx: number) => {
-            const matchedFallback =
-              baseFallback?.localMarketing?.points?.find(
-                (fb) => lp.title && fb.title.toLowerCase() === lp.title.toLowerCase()
-              ) || baseFallback?.localMarketing?.points?.[idx];
-            return {
-              title: lp.title,
-              description: lp.description,
-              icon: lp.icon || matchedFallback?.icon,
-              iconUrl: resolveIconUrl(lp.iconImage),
-            };
-          }),
-        }
+        eyebrow: doc.localMarketingEyebrow || baseFallback?.localMarketing?.eyebrow,
+        heading: doc.localMarketingHeading || baseFallback?.localMarketing?.heading || "",
+        intro: doc.localMarketingIntro || baseFallback?.localMarketing?.intro || "",
+        ctaText: doc.localMarketingCtaText || baseFallback?.localMarketing?.ctaText,
+        ctaHref: doc.localMarketingCtaHref || baseFallback?.localMarketing?.ctaHref,
+        approachTitle: doc.localMarketingApproachTitle || baseFallback?.localMarketing?.approachTitle || "Our Approach",
+        points: doc.localMarketingPoints.map((lp: any, idx: number) => {
+          const matchedFallback =
+            baseFallback?.localMarketing?.points?.find(
+              (fb) => lp.title && fb.title.toLowerCase() === lp.title.toLowerCase()
+            ) || baseFallback?.localMarketing?.points?.[idx];
+          return {
+            title: lp.title,
+            description: lp.description,
+            icon: lp.icon || matchedFallback?.icon,
+            iconUrl: resolveIconUrl(lp.iconImage),
+          };
+        }),
+      }
       : baseFallback?.localMarketing,
     whyChooseUs: {
       eyebrow: doc.whyChooseEyebrow || baseFallback?.whyChooseUs?.eyebrow || "Why Choose Us",
@@ -958,10 +958,10 @@ function mapSanityToDigitalMarketingService(
       ctaHref: doc.whyChooseCtaHref || baseFallback?.whyChooseUs?.ctaHref,
       points: (doc.whyChoosePoints && doc.whyChoosePoints.length > 0)
         ? doc.whyChoosePoints.map((wc: any) => ({
-            title: wc.title,
-            description: wc.description,
-            iconUrl: resolveIconUrl(wc.iconImage),
-          }))
+          title: wc.title,
+          description: wc.description,
+          iconUrl: resolveIconUrl(wc.iconImage),
+        }))
         : (baseFallback?.whyChooseUs?.points || []),
     },
     testimonials: {
@@ -970,14 +970,14 @@ function mapSanityToDigitalMarketingService(
       description: doc.testimonialsDescription || baseFallback?.testimonials?.description,
       items: (doc.testimonialsList && doc.testimonialsList.length > 0)
         ? doc.testimonialsList.map((t: any) => ({
-            quote: t.quote,
-            clientName: t.clientName,
-            role: t.role,
-            company: t.company,
-            rating: t.rating || 5,
-            approved: true,
-            avatarUrl: resolveIconUrl(t.avatar),
-          }))
+          quote: t.quote,
+          clientName: t.clientName,
+          role: t.role,
+          company: t.company,
+          rating: t.rating || 5,
+          approved: true,
+          avatarUrl: resolveIconUrl(t.avatar),
+        }))
         : (baseFallback?.testimonials?.items || []),
     },
     faqs: {
@@ -1511,6 +1511,7 @@ export async function getContactPageData(): Promise<import("./types").ContactPag
       phoneEmailCardTag,
       phoneEmailCardSubtitle,
       phone,
+      fax,
       email,
       hoursCardIcon{ ..., asset->{ url } },
       hoursCardTag,
@@ -1676,110 +1677,110 @@ function mapSanityToShippingMailingService(
   // Highlights
   const keyHighlights = doc.keyHighlights && doc.keyHighlights.length > 0
     ? doc.keyHighlights.map((hl: any, idx: number) => ({
-        title: hl.title || baseFallback?.keyHighlights?.[idx]?.title || "",
-        description: hl.description || baseFallback?.keyHighlights?.[idx]?.description || "",
-        icon: baseFallback?.keyHighlights?.[idx]?.icon || "check",
-        iconUrl: resolveSanityUrl(hl.iconImage),
-        badge: hl.badge || undefined,
-        footerText: hl.footerText || undefined,
-      }))
+      title: hl.title || baseFallback?.keyHighlights?.[idx]?.title || "",
+      description: hl.description || baseFallback?.keyHighlights?.[idx]?.description || "",
+      icon: baseFallback?.keyHighlights?.[idx]?.icon || "check",
+      iconUrl: resolveSanityUrl(hl.iconImage),
+      badge: hl.badge || undefined,
+      footerText: hl.footerText || undefined,
+    }))
     : (baseFallback?.keyHighlights || []);
 
   // Services list
   const servicesList = doc.servicesList && doc.servicesList.length > 0
     ? doc.servicesList
-        .filter((tier: any) => tier != null)
-        .map((tier: any, idx: number) => ({
-          name: tier?.name || baseFallback?.servicesList?.[idx]?.name || "",
-          badge: tier?.badge || undefined,
-          description: tier?.description || baseFallback?.servicesList?.[idx]?.description || "",
-          speed: tier?.speed || baseFallback?.servicesList?.[idx]?.speed || "Fast Delivery",
-          featured: tier?.featured ?? baseFallback?.servicesList?.[idx]?.featured ?? false,
-          price: tier?.price || baseFallback?.servicesList?.[idx]?.price,
-          ctaLabel: tier?.ctaLabel || baseFallback?.servicesList?.[idx]?.ctaLabel,
-        }))
+      .filter((tier: any) => tier != null)
+      .map((tier: any, idx: number) => ({
+        name: tier?.name || baseFallback?.servicesList?.[idx]?.name || "",
+        badge: tier?.badge || undefined,
+        description: tier?.description || baseFallback?.servicesList?.[idx]?.description || "",
+        speed: tier?.speed || baseFallback?.servicesList?.[idx]?.speed || "Fast Delivery",
+        featured: tier?.featured ?? baseFallback?.servicesList?.[idx]?.featured ?? false,
+        price: tier?.price || baseFallback?.servicesList?.[idx]?.price,
+        ctaLabel: tier?.ctaLabel || baseFallback?.servicesList?.[idx]?.ctaLabel,
+      }))
     : (baseFallback?.servicesList || []);
 
   // Shippable categories
   const shippableCategories = doc.shippableCategories && doc.shippableCategories.length > 0
     ? doc.shippableCategories
-        .filter((cat: any) => cat != null)
-        .map((cat: any, idx: number) => ({
-          categoryName: cat?.categoryName || baseFallback?.shippableCategories?.[idx]?.categoryName || "",
-          badge: cat?.badge || undefined,
-          icon: baseFallback?.shippableCategories?.[idx]?.icon || "package",
-          iconUrl: resolveSanityUrl(cat?.iconImage),
-          items: Array.isArray(cat?.items) && cat.items.length > 0
-            ? cat.items
-            : (baseFallback?.shippableCategories?.[idx]?.items || []),
-        }))
+      .filter((cat: any) => cat != null)
+      .map((cat: any, idx: number) => ({
+        categoryName: cat?.categoryName || baseFallback?.shippableCategories?.[idx]?.categoryName || "",
+        badge: cat?.badge || undefined,
+        icon: baseFallback?.shippableCategories?.[idx]?.icon || "package",
+        iconUrl: resolveSanityUrl(cat?.iconImage),
+        items: Array.isArray(cat?.items) && cat.items.length > 0
+          ? cat.items
+          : (baseFallback?.shippableCategories?.[idx]?.items || []),
+      }))
     : (baseFallback?.shippableCategories || []);
 
   // Destinations list
   const destinationsList = doc.destinationsList && doc.destinationsList.length > 0
     ? doc.destinationsList
-        .filter((d: any) => d != null)
-        .map((d: any, idx: number) => ({
-          name: d?.region || d?.name || `Destination ${idx + 1}`,
-          region: d?.region || d?.name,
-          subtitle: d?.subtitle,
-          speed: d?.speed,
-          description: d?.description || "",
-          image: resolveSanityUrl(d?.image) || "/images/world_map.jpg",
-          imageUrl: resolveSanityUrl(d?.image),
-          badge: d?.speed || d?.badge || undefined,
-          popularDestinations: d?.popularDestinations || [],
-        }))
+      .filter((d: any) => d != null)
+      .map((d: any, idx: number) => ({
+        name: d?.region || d?.name || `Destination ${idx + 1}`,
+        region: d?.region || d?.name,
+        subtitle: d?.subtitle,
+        speed: d?.speed,
+        description: d?.description || "",
+        image: resolveSanityUrl(d?.image) || "/images/world_map.jpg",
+        imageUrl: resolveSanityUrl(d?.image),
+        badge: d?.speed || d?.badge || undefined,
+        popularDestinations: d?.popularDestinations || [],
+      }))
     : (baseFallback?.destinationsList || undefined);
 
   // Cutoff Cards
   const cutoffCards = doc.cutoffCards && doc.cutoffCards.length > 0
     ? doc.cutoffCards
-        .filter((c: any) => c != null)
-        .map((c: any) => ({
-          title: c?.title || "",
-          badge: c?.badge,
-          highlight: c?.highlight,
-          description: c?.description,
-          footerText: c?.footerText,
-          iconUrl: resolveSanityUrl(c?.iconImage),
-        }))
+      .filter((c: any) => c != null)
+      .map((c: any) => ({
+        title: c?.title || "",
+        badge: c?.badge,
+        highlight: c?.highlight,
+        description: c?.description,
+        footerText: c?.footerText,
+        iconUrl: resolveSanityUrl(c?.iconImage),
+      }))
     : (baseFallback?.cutoffCards || undefined);
 
   // Process steps
   const processSteps = doc.processSteps && doc.processSteps.length > 0
     ? doc.processSteps
-        .filter((step: any) => step != null)
-        .map((step: any, idx: number) => ({
-          step: step?.step || `0${idx + 1}`,
-          title: step?.title || "",
-          description: step?.description || "",
-          badge: step?.badge || undefined,
-          iconUrl: resolveSanityUrl(step?.iconImage),
-        }))
+      .filter((step: any) => step != null)
+      .map((step: any, idx: number) => ({
+        step: step?.step || `0${idx + 1}`,
+        title: step?.title || "",
+        description: step?.description || "",
+        badge: step?.badge || undefined,
+        iconUrl: resolveSanityUrl(step?.iconImage),
+      }))
     : (baseFallback?.processSteps || undefined);
 
   // Requirements items
   const requirementsItems = doc.requirementsItems && doc.requirementsItems.length > 0
     ? doc.requirementsItems
-        .filter((item: any) => item != null)
-        .map((item: any) => {
-          if (typeof item === "string") return item;
-          return {
-            title: item?.title || item?.text || "",
-            iconUrl: resolveSanityUrl(item?.iconImage) || item?.iconUrl,
-          };
-        })
+      .filter((item: any) => item != null)
+      .map((item: any) => {
+        if (typeof item === "string") return item;
+        return {
+          title: item?.title || item?.text || "",
+          iconUrl: resolveSanityUrl(item?.iconImage) || item?.iconUrl,
+        };
+      })
     : (baseFallback?.requirementsItems || undefined);
 
   // Why choose items
   const whyChooseItems = doc.whyChooseItems && doc.whyChooseItems.length > 0
     ? doc.whyChooseItems
-        .filter((item: any) => item != null)
-        .map((item: any) => ({
-          title: item?.title || "",
-          description: item?.description || "",
-        }))
+      .filter((item: any) => item != null)
+      .map((item: any) => ({
+        title: item?.title || "",
+        description: item?.description || "",
+      }))
     : (baseFallback?.whyChooseItems || undefined);
 
   // FAQs
