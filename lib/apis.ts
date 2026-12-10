@@ -831,14 +831,16 @@ function mapSanityToDigitalMarketingService(
       heading: doc.overviewHeading || baseFallback?.overview.heading || "Strategic Brand Growth",
       image: overviewImgUrl || baseFallback?.overview.image,
       imageAlt: (doc.overviewImage as any)?.alt || doc.overviewHeading || baseFallback?.overview.imageAlt,
-      paragraphs: doc.overviewParagraph
-        ? String(doc.overviewParagraph)
-            .split(/\n+/)
-            .map((p: string) => p.trim())
-            .filter(Boolean)
-        : (doc.overviewParagraphs && doc.overviewParagraphs.length > 0)
-          ? doc.overviewParagraphs
-          : (baseFallback?.overview.paragraphs || []),
+      paragraphs: Array.isArray(doc.overviewParagraph) && doc.overviewParagraph.length > 0
+        ? [doc.overviewParagraph]
+        : typeof doc.overviewParagraph === "string" && doc.overviewParagraph.trim()
+          ? doc.overviewParagraph
+              .split(/\n+/)
+              .map((p: string) => p.trim())
+              .filter(Boolean)
+          : (doc.overviewParagraphs && doc.overviewParagraphs.length > 0)
+            ? doc.overviewParagraphs
+            : (baseFallback?.overview.paragraphs || []),
       pillarsTitle: doc.pillarsTitle || baseFallback?.overview.pillarsTitle,
       pillars: (doc.pillars && doc.pillars.length > 0)
         ? doc.pillars.map((p: any, idx: number) => ({
@@ -1819,12 +1821,14 @@ function mapSanityToShippingMailingService(
     showOverview: doc.showOverview ?? true,
     overviewEyebrow: doc.overviewEyebrow || undefined,
     overviewHeading: doc.overviewHeading || undefined,
-    overviewParagraphs: doc.overviewParagraph
-      ? String(doc.overviewParagraph)
-          .split(/\n\s*\n/)
-          .map((p: string) => p.trim())
-          .filter(Boolean)
-      : undefined,
+    overviewParagraphs: Array.isArray(doc.overviewParagraph) && doc.overviewParagraph.length > 0
+      ? [doc.overviewParagraph]
+      : doc.overviewParagraph
+        ? String(doc.overviewParagraph)
+            .split(/\n\s*\n/)
+            .map((p: string) => p.trim())
+            .filter(Boolean)
+        : undefined,
     overviewImage: resolveSanityUrl(doc.overviewImage),
     overviewImageAlt: doc.overviewImage?.alt || undefined,
     showAbout: doc.showAbout ?? baseFallback?.showAbout ?? true,

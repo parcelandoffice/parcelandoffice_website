@@ -242,7 +242,7 @@ export type SanityService = {
   // Digital Marketing Overview
   overviewEyebrow?: string;
   overviewHeading?: string;
-  overviewParagraph?: string;
+  overviewParagraph?: string | PortableTextBlock[];
   overviewParagraphs?: string[];
   overviewImage?: SanityImageSource;
   pillarsTitle?: string;
@@ -367,7 +367,7 @@ export type HomePageData = {
   // Welcome & Story
   welcomeEyebrow?: string;
   welcomeTitle?: string;
-  welcomeParagraph?: string;
+  welcomeParagraph?: string | PortableTextBlock[];
   welcomeParagraphs?: string[];
   welcomeHighlights?: WelcomeHighlightData[];
   welcomeStats?: WelcomeStatData[];

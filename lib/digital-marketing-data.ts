@@ -1,3 +1,5 @@
+import type { PortableTextBlock } from "@portabletext/types";
+
 export interface DigitalMarketingStat {
   value: string;
   label: string;
@@ -132,7 +134,7 @@ export interface DigitalMarketingServiceData {
     heading: string;
     image?: string;
     imageAlt?: string;
-    paragraphs: string[];
+    paragraphs: (string | PortableTextBlock[])[];
     pillarsTitle?: string;
     pillars?: DigitalMarketingPillar[];
   };

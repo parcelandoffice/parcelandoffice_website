@@ -365,14 +365,14 @@ export default function Header({ itServices = [], logo, navLabels }: HeaderProps
                                 key={item.slug || item.title}
                                 href={item.href}
                                 onClick={closeAll}
-                                className={`group flex items-start justify-between gap-3 rounded-lg p-2 transition-all duration-150 ${isItemActive
+                                className={`group flex items-center justify-between gap-3 rounded-lg p-2 transition-all duration-150 ${isItemActive
                                   ? "bg-primary text-white font-bold shadow-xs"
                                   : "hover:bg-primary-soft"
                                   }`}
                               >
-                                <div className="flex items-start gap-3 min-w-0">
+                                <div className="flex items-center gap-3 min-w-0">
                                   <span
-                                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors mt-0.5 overflow-hidden ${isItemActive
+                                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors overflow-hidden ${isItemActive
                                       ? "bg-white/20 text-white"
                                       : "bg-primary-soft text-primary group-hover:bg-primary group-hover:text-white"
                                       }`}
@@ -409,7 +409,7 @@ export default function Header({ itServices = [], logo, navLabels }: HeaderProps
                                   </div>
                                 </div>
                                 {isItemActive && (
-                                  <span className="h-2 w-2 rounded-full bg-accent animate-pulse shrink-0 mt-2 mr-1" />
+                                  <span className="h-2 w-2 rounded-full bg-accent animate-pulse shrink-0 mr-1" />
                                 )}
                               </Link>
                             );

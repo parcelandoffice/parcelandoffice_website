@@ -57,11 +57,10 @@ export default function SampleServiceTiers({
             return (
               <div
                 key={tier.name}
-                className={`group relative flex flex-col justify-between rounded-2xl sm:rounded-3xl border p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${
-                  isFeatured
-                    ? "border-accent/50 bg-gradient-to-b from-surface via-surface to-accent/5 shadow-md ring-1 ring-accent/20"
-                    : "border-border/90 bg-surface hover:border-primary/40 shadow-xs"
-                }`}
+                className={`group relative flex flex-col justify-between rounded-2xl sm:rounded-3xl border p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${isFeatured
+                  ? "border-accent/50 bg-gradient-to-b from-surface via-surface to-accent/5 shadow-md ring-1 ring-accent/20"
+                  : "border-border/90 bg-surface hover:border-primary/40 shadow-xs"
+                  }`}
               >
                 {/* Featured Ribbon Badge */}
                 {isFeatured && (

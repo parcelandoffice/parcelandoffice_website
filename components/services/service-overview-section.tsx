@@ -1,7 +1,55 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import { Sparkles } from "lucide-react";
 import type { ServiceDetail } from "@/lib/service-details";
+
+export const overviewRichTextComponents: PortableTextComponents = {
+  block: {
+    normal: ({ children }) => <p className="font-normal text-muted">{children}</p>,
+    h2: ({ children }) => (
+      <h2 className="font-display mt-4 mb-2 text-xl font-bold text-primary-dark">{children}</h2>
+    ),
+    h3: ({ children }) => (
+      <h3 className="font-display mt-3 mb-1.5 text-lg font-bold text-primary-dark">{children}</h3>
+    ),
+    h4: ({ children }) => (
+      <h4 className="font-display mt-3 mb-1 text-base font-bold text-primary-dark">{children}</h4>
+    ),
+    blockquote: ({ children }) => (
+      <blockquote className="border-l-2 border-accent pl-4 italic text-muted">{children}</blockquote>
+    ),
+  },
+  list: {
+    bullet: ({ children }) => <ul className="list-disc space-y-1.5 pl-5 text-muted">{children}</ul>,
+    number: ({ children }) => <ol className="list-decimal space-y-1.5 pl-5 text-muted">{children}</ol>,
+  },
+  marks: {
+    strong: ({ children }) => <strong className="font-bold text-foreground">{children}</strong>,
+    em: ({ children }) => <em className="italic">{children}</em>,
+    underline: ({ children }) => <span className="underline">{children}</span>,
+    "strike-through": ({ children }) => <span className="line-through">{children}</span>,
+    link: ({ value, children }) => {
+      const href = value?.href || "#";
+      const isExternal = /^https?:\/\//i.test(href);
+      return isExternal ? (
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-primary underline underline-offset-2 hover:text-accent"
+        >
+          {children}
+        </a>
+      ) : (
+        <Link href={href} className="font-medium text-primary underline underline-offset-2 hover:text-accent">
+          {children}
+        </Link>
+      );
+    },
+  },
+};
 
 export default function ServiceOverviewSection({
   service,
@@ -47,11 +95,19 @@ export default function ServiceOverviewSection({
 
               {paragraphs.length > 0 && (
                 <div className="mt-5 space-y-4 text-base sm:text-lg leading-relaxed text-muted">
-                  {paragraphs.map((para, idx) => (
-                    <p key={idx} className="font-normal text-muted">
-                      {para}
-                    </p>
-                  ))}
+                  {paragraphs.map((para, idx) =>
+                    Array.isArray(para) ? (
+                      <PortableText
+                        key={idx}
+                        value={para}
+                        components={overviewRichTextComponents}
+                      />
+                    ) : (
+                      <p key={idx} className="font-normal text-muted">
+                        {para}
+                      </p>
+                    ),
+                  )}
                 </div>
               )}
             </div>
