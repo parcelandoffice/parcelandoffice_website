@@ -11,6 +11,7 @@ import {
 import { BLOGS_PER_PAGE, getSiteUrl } from "@/lib/constants";
 import { getPageMetadata } from "@/lib/metadata";
 import {
+  buildBreadcrumbJsonLd,
   createSchemaTemplateContext,
   resolveSchemaTemplate,
 } from "@/lib/schema-template";
@@ -96,34 +97,10 @@ const BlogPage = async ({ searchParams }: BlogPageProps) => {
   const totalPages = Math.max(1, Math.ceil(totalBlogs / limit));
 
   // Breadcrumbs Schema JSON-LD for Search Engines
-  const breadcrumbsJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: `${siteUrl}/`,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Blog",
-        item: `${siteUrl}/blog`,
-      },
-      ...(activeCategory !== "All"
-        ? [
-            {
-              "@type": "ListItem",
-              position: 3,
-              name: activeCategory,
-              item: `${siteUrl}/blog?category=${encodeURIComponent(activeCategory)}`,
-            },
-          ]
-        : []),
-    ],
-  };
+  const breadcrumbsJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Blog", path: "/blog" },
+  ]);
 
   return (
     <div className="bg-background">

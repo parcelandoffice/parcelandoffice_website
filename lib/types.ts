@@ -22,6 +22,7 @@ export type PageSchemasData = {
   homeWebsiteSchema?: string | null;
   pageSchemaTemplate?: string | null;
   blogSchemaTemplate?: string | null;
+  blogBreadcrumbSchemaTemplate?: string | null;
 };
 
 export type CoreValueItem = {

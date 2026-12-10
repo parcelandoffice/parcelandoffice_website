@@ -504,7 +504,8 @@ export async function getPageSchemas(): Promise<PageSchemasData> {
       homeLocalBusinessSchema,
       homeWebsiteSchema,
       pageSchemaTemplate,
-      blogSchemaTemplate
+      blogSchemaTemplate,
+      blogBreadcrumbSchemaTemplate
     }
   `);
 
@@ -514,6 +515,7 @@ export async function getPageSchemas(): Promise<PageSchemasData> {
     homeWebsiteSchema: schemas?.homeWebsiteSchema ?? null,
     pageSchemaTemplate: schemas?.pageSchemaTemplate ?? null,
     blogSchemaTemplate: schemas?.blogSchemaTemplate ?? null,
+    blogBreadcrumbSchemaTemplate: schemas?.blogBreadcrumbSchemaTemplate ?? null,
   };
 }
 
