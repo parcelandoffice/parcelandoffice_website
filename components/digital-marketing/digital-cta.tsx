@@ -45,9 +45,6 @@ export default function DigitalCta({ service }: DigitalCtaProps) {
           </h2>
 
           {/* Description */}
-          <p className="mt-4 text-base sm:text-lg text-white/85 leading-relaxed max-w-2xl mx-auto">
-            {finalCta.description}
-          </p>
 
           {/* Action CTAs */}
           <div className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-4">
