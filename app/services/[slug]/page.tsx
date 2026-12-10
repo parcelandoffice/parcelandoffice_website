@@ -6,6 +6,7 @@ import {
   getPageSchemas,
 } from "@/lib/apis";
 import {
+  buildBreadcrumbJsonLd,
   createSchemaTemplateContext,
   resolveSchemaTemplate,
 } from "@/lib/schema-template";
@@ -116,6 +117,17 @@ export default async function ServiceDetailPage({ params }: Props) {
     },
   };
 
+  const breadcrumbName =
+    service.breadcrumbTitle ||
+    service.shortTitle ||
+    service.title.split(" in ")[0];
+
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: service.category || "Services", path: "/services" },
+    { name: breadcrumbName, path: `/services/${slug}` },
+  ]);
+
   const pageSchema = resolveSchemaTemplate(
     pageSchemas?.pageSchemaTemplate,
     createSchemaTemplateContext(`/services/${slug}`, {
@@ -127,6 +139,10 @@ export default async function ServiceDetailPage({ params }: Props) {
   return (
     <>
       <JsonLdScript schema={pageSchema} id="webpage-schema" />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

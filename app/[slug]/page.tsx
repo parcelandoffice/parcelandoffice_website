@@ -5,6 +5,7 @@ import {
 } from "@/lib/apis";
 import { getSiteUrl } from "@/lib/constants";
 import {
+  buildBreadcrumbJsonLd,
   createSchemaTemplateContext,
   resolveSchemaTemplate,
 } from "@/lib/schema-template";
@@ -135,9 +136,19 @@ export default async function DigitalMarketingServiceUsaPage({ params }: Props) 
     url: canonicalUrl,
   };
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "IT & Digital Marketing Services", path: "/digital-marketing-services" },
+    { name: service.title, path: `/${canonicalSlug}` },
+  ]);
+
   return (
     <>
       <JsonLdScript schema={pageSchema} id="webpage-schema" />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

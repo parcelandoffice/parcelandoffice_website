@@ -66,7 +66,7 @@ export default function ServiceAboutSection({
     `Fast, Reliable ${service.shortTitle || service.title.split(" in ")[0]} at Competitive Rates`;
 
   const paragraphs = service.aboutDescription
-    ? service.aboutDescription.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
+    ? service.aboutDescription.split(/\n\s*\n/).map((p: string) => p.trim()).filter(Boolean)
     : service.introParagraphs;
 
   return (
@@ -101,7 +101,7 @@ export default function ServiceAboutSection({
         {/* Intro Story Paragraphs */}
         {paragraphs && paragraphs.length > 0 && (
           <div className="mt-5 space-y-3.5 text-sm sm:text-base leading-relaxed text-muted font-normal max-w-4xl mx-auto text-center">
-            {paragraphs.map((para, i) => (
+            {paragraphs.map((para: string, i: number) => (
               <p key={i}>{para}</p>
             ))}
           </div>

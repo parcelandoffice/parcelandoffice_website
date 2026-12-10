@@ -1,5 +1,7 @@
 import React from "react";
 import Image from "next/image";
+import { PortableText } from "@portabletext/react";
+import { overviewRichTextComponents } from "@/components/services/service-overview-section";
 import {
   CalendarDays,
   Palette,
@@ -80,11 +82,19 @@ export default function DigitalOverview({ service }: DigitalOverviewProps) {
 
               {/* Narrative Paragraphs */}
               <div className="mt-5 space-y-4 text-base sm:text-lg leading-relaxed text-muted">
-                {overview.paragraphs.map((para, idx) => (
-                  <p key={idx} className="font-normal text-muted">
-                    {para}
-                  </p>
-                ))}
+                {overview.paragraphs.map((para, idx) =>
+                  Array.isArray(para) ? (
+                    <PortableText
+                      key={idx}
+                      value={para}
+                      components={overviewRichTextComponents}
+                    />
+                  ) : (
+                    <p key={idx} className="font-normal text-muted">
+                      {para}
+                    </p>
+                  ),
+                )}
               </div>
             </div>
 

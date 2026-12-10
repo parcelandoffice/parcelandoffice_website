@@ -112,17 +112,17 @@ export default function ServiceRequirementsSection({
   const items =
     service.requirementsItems && service.requirementsItems.length > 0
       ? service.requirementsItems
-          .filter((item) => Boolean(item))
-          .map((item, idx) => ({
-            text: typeof item === "string" ? item : item?.title || (item as any)?.description || "",
-            icon: defaultPoints[idx % defaultPoints.length].icon,
-            iconUrl: typeof item === "object" ? item?.iconUrl : undefined,
-          }))
+        .filter((item) => Boolean(item))
+        .map((item, idx) => ({
+          text: typeof item === "string" ? item : item?.title || (item as any)?.description || "",
+          icon: defaultPoints[idx % defaultPoints.length].icon,
+          iconUrl: typeof item === "object" ? item?.iconUrl : undefined,
+        }))
       : defaultPoints.map((pt) => ({
-          text: pt.text,
-          icon: pt.icon,
-          iconUrl: undefined,
-        }));
+        text: pt.text,
+        icon: pt.icon,
+        iconUrl: undefined,
+      }));
 
   return (
     <section

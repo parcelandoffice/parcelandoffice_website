@@ -8,6 +8,7 @@ import {
 import { getSiteUrl } from "@/lib/constants";
 import { urlFor } from "@/lib/sanity-image-builder";
 import {
+  buildBreadcrumbJsonLd,
   createSchemaTemplateContext,
   resolveSchemaTemplate,
 } from "@/lib/schema-template";
@@ -76,11 +77,39 @@ const BlogDetailPage = async ({ params }: PageProps) => {
     const blogSchema = schemaContext
         ? resolveSchemaTemplate(pageSchemas?.blogSchemaTemplate, schemaContext)
         : null;
+    const blogBreadcrumbSchema = schemaContext
+        ? resolveSchemaTemplate(
+              pageSchemas?.blogBreadcrumbSchemaTemplate,
+              schemaContext,
+          )
+        : null;
+    const fallbackBreadcrumbJsonLd = blogDetail
+        ? buildBreadcrumbJsonLd([
+              { name: "Home", path: "/" },
+              { name: "Blog", path: "/blog" },
+              { name: blogDetail.title, path: `/blog/${slug}` },
+          ])
+        : null;
 
     return (
         <>
             <JsonLdScript schema={pageSchema} id="webpage-schema" />
             <JsonLdScript schema={blogSchema} id="blog-schema" />
+            {blogBreadcrumbSchema ? (
+                <JsonLdScript
+                    schema={blogBreadcrumbSchema}
+                    id="blog-breadcrumb-schema"
+                />
+            ) : (
+                fallbackBreadcrumbJsonLd && (
+                    <script
+                        type="application/ld+json"
+                        dangerouslySetInnerHTML={{
+                            __html: JSON.stringify(fallbackBreadcrumbJsonLd),
+                        }}
+                    />
+                )
+            )}
             <BlogDetail
                 blogDetail={blogDetail as SanityPost}
                 relatedBlogs={relatedBlogs}

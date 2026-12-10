@@ -72,12 +72,12 @@ export default function ServiceDestinationsSection({
   const regionsToDisplay =
     service.destinationsList && service.destinationsList.length > 0
       ? service.destinationsList.map((d, i) => ({
-          name: d.region || d.name || `Region ${i + 1}`,
-          image: d.imageUrl || d.image || "/images/world_map.jpg",
-          badge: d.speed || d.badge || undefined,
-          popularDestinations: d.popularDestinations || (d.subtitle ? [d.subtitle] : []),
-          description: d.description || "",
-        }))
+        name: d.region || d.name || `Region ${i + 1}`,
+        image: d.imageUrl || d.image || "/images/world_map.jpg",
+        badge: d.speed || d.badge || undefined,
+        popularDestinations: d.popularDestinations || (d.subtitle ? [d.subtitle] : []),
+        description: d.description || "",
+      }))
       : DESTINATION_REGIONS;
 
   return (

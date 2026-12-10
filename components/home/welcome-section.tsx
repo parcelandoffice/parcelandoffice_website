@@ -4,9 +4,89 @@ import RevealCss from "@components/ui/reveal-css";
 import SectionHeading from "@components/ui/section-heading";
 import { HOME_STATS } from "@/lib/site-data";
 import Image from "next/image";
+import Link from "next/link";
+import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import { getImageUrl } from "@/lib/helpers";
 
 import type { HomePageData } from "@/lib/types";
+
+const welcomeRichTextComponents: PortableTextComponents = {
+  block: {
+    normal: ({ children }) => (
+      <p className="mt-4 first:mt-5 leading-relaxed text-muted">{children}</p>
+    ),
+    h2: ({ children }) => (
+      <h2 className="font-display mt-5 mb-2 text-xl font-bold text-primary-dark">
+        {children}
+      </h2>
+    ),
+    h3: ({ children }) => (
+      <h3 className="font-display mt-4 mb-2 text-lg font-bold text-primary-dark">
+        {children}
+      </h3>
+    ),
+    h4: ({ children }) => (
+      <h4 className="font-display mt-3 mb-1.5 text-base font-bold text-primary-dark">
+        {children}
+      </h4>
+    ),
+    blockquote: ({ children }) => (
+      <blockquote className="mt-4 border-l-2 border-accent pl-4 italic text-muted">
+        {children}
+      </blockquote>
+    ),
+  },
+  list: {
+    bullet: ({ children }) => (
+      <ul className="mt-4 list-disc space-y-1.5 pl-5 leading-relaxed text-muted">
+        {children}
+      </ul>
+    ),
+    number: ({ children }) => (
+      <ol className="mt-4 list-decimal space-y-1.5 pl-5 leading-relaxed text-muted">
+        {children}
+      </ol>
+    ),
+  },
+  listItem: {
+    bullet: ({ children }) => <li>{children}</li>,
+    number: ({ children }) => <li>{children}</li>,
+  },
+  marks: {
+    strong: ({ children }) => (
+      <strong className="font-bold text-foreground">{children}</strong>
+    ),
+    em: ({ children }) => <em className="italic">{children}</em>,
+    underline: ({ children }) => <span className="underline">{children}</span>,
+    "strike-through": ({ children }) => (
+      <span className="line-through">{children}</span>
+    ),
+    link: ({ value, children }) => {
+      const href = value?.href || "#";
+      const isExternal = /^https?:\/\//i.test(href);
+      if (isExternal) {
+        return (
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-primary underline underline-offset-2 hover:text-accent"
+          >
+            {children}
+          </a>
+        );
+      }
+      return (
+        <Link
+          href={href}
+          className="font-medium text-primary underline underline-offset-2 hover:text-accent"
+        >
+          {children}
+        </Link>
+      );
+    },
+  },
+};
 
 const HIGHLIGHTS = [
   { icon: Boxes, text: "Pack & ship (almost) anything, anywhere in the world" },
@@ -25,8 +105,15 @@ const ICON_MAP: Record<string, any> = {
 export default function WelcomeSection({ data }: { data?: HomePageData | null }) {
   const eyebrow = data?.welcomeEyebrow || "About Us";
   const title = data?.welcomeTitle || "Parcel & Office Solutions — it's handled!";
+  const richTextBlocks =
+    Array.isArray(data?.welcomeParagraph) && data.welcomeParagraph.length > 0
+      ? data.welcomeParagraph
+      : null;
+
   const paragraphs: string[] =
-    typeof data?.welcomeParagraph === "string" && data.welcomeParagraph.trim()
+    !richTextBlocks &&
+    typeof data?.welcomeParagraph === "string" &&
+    data.welcomeParagraph.trim()
       ? data.welcomeParagraph.split("\n\n").filter(Boolean)
       : data?.welcomeParagraphs && data.welcomeParagraphs.length > 0
       ? data.welcomeParagraphs
@@ -90,11 +177,20 @@ export default function WelcomeSection({ data }: { data?: HomePageData | null })
           eyebrow={eyebrow}
           title={title}
         />
-        {paragraphs.map((p, idx) => (
-          <p key={idx} className="mt-4 first:mt-5 leading-relaxed text-muted">
-            {p}
-          </p>
-        ))}
+        {richTextBlocks ? (
+          <div>
+            <PortableText
+              value={richTextBlocks}
+              components={welcomeRichTextComponents}
+            />
+          </div>
+        ) : (
+          paragraphs.map((p, idx) => (
+            <p key={idx} className="mt-4 first:mt-5 leading-relaxed text-muted">
+              {p}
+            </p>
+          ))
+        )}
 
         <ul className="mt-7 grid gap-3 sm:grid-cols-2">
           {highlights.map(({ text, customIconUrl, fallbackIcon: Icon }, idx) => (

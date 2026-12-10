@@ -1,3 +1,4 @@
+import type { PortableTextBlock } from "@portabletext/types";
 import { SERVICES_MENU_CATEGORIES } from "./site-data";
 
 export type ServiceDetail = {
@@ -16,7 +17,7 @@ export type ServiceDetail = {
   showOverview?: boolean;
   overviewEyebrow?: string;
   overviewHeading?: string;
-  overviewParagraphs?: string[];
+  overviewParagraphs?: (string | PortableTextBlock[])[];
   overviewImage?: string;
   overviewImageAlt?: string;
   heroCardBadge?: string;
@@ -93,11 +94,11 @@ export type ServiceDetail = {
   requirementsItems?: (
     | string
     | {
-        title: string;
-        description?: string;
-        icon?: string;
-        iconUrl?: string;
-      }
+      title: string;
+      description?: string;
+      icon?: string;
+      iconUrl?: string;
+    }
   )[];
   showProcess?: boolean;
   processLabel?: string;
