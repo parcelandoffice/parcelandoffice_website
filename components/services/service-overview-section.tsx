@@ -7,7 +7,7 @@ import type { ServiceDetail } from "@/lib/service-details";
 
 export const overviewRichTextComponents: PortableTextComponents = {
   block: {
-    normal: ({ children }) => <p className="font-normal text-muted">{children}</p>,
+    normal: ({ children }) => <p className="font-sans font-normal text-muted">{children}</p>,
     h2: ({ children }) => (
       <h2 className="font-display mt-4 mb-2 text-xl font-bold text-primary-dark">{children}</h2>
     ),
@@ -30,6 +30,7 @@ export const overviewRichTextComponents: PortableTextComponents = {
     em: ({ children }) => <em className="italic">{children}</em>,
     underline: ({ children }) => <span className="underline">{children}</span>,
     "strike-through": ({ children }) => <span className="line-through">{children}</span>,
+    code: ({ children }) => <span className="font-sans">{children}</span>,
     link: ({ value, children }) => {
       const href = value?.href || "#";
       const isExternal = /^https?:\/\//i.test(href);

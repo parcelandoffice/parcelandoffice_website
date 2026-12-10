@@ -13,7 +13,7 @@ import type { HomePageData } from "@/lib/types";
 const welcomeRichTextComponents: PortableTextComponents = {
   block: {
     normal: ({ children }) => (
-      <p className="mt-4 first:mt-5 leading-relaxed text-muted">{children}</p>
+      <p className="mt-4 first:mt-5 font-sans leading-relaxed text-muted">{children}</p>
     ),
     h2: ({ children }) => (
       <h2 className="font-display mt-5 mb-2 text-xl font-bold text-primary-dark">
@@ -61,6 +61,7 @@ const welcomeRichTextComponents: PortableTextComponents = {
     "strike-through": ({ children }) => (
       <span className="line-through">{children}</span>
     ),
+    code: ({ children }) => <span className="font-sans">{children}</span>,
     link: ({ value, children }) => {
       const href = value?.href || "#";
       const isExternal = /^https?:\/\//i.test(href);
