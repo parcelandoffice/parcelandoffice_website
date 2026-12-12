@@ -10,6 +10,7 @@ import type {
   ContactCtaData,
   FooterData,
   HomePageData,
+  LegalPageData,
   PageSchemasData,
   PageSeoData,
   PostAuthor,
@@ -799,6 +800,8 @@ function mapSanityToDigitalMarketingService(
     title: doc.title || baseFallback?.title || "Digital Marketing Services",
     badge: doc.badge || baseFallback?.badge,
     shortDescription: doc.shortDescription || baseFallback?.shortDescription || "",
+    metaTitle: doc.metaTitle || undefined,
+    metaDescription: doc.metaDescription || undefined,
     iconUrl: resolveIconUrl(doc.customIcon),
     showHero: doc.showHero !== false,
     showOverview: doc.showOverview !== false,
@@ -1024,6 +1027,8 @@ export async function getDigitalMarketingServices(): Promise<SanityService[]> {
         isFeatured,
         badge,
         customUrl,
+        metaTitle,
+        metaDescription,
         showHero,
         showOverview,
         showSolutions,
@@ -1185,6 +1190,8 @@ export async function getDigitalMarketingServiceBySlug(
         isFeatured,
         badge,
         customUrl,
+        metaTitle,
+        metaDescription,
         showHero,
         showOverview,
         showSolutions,
@@ -1549,6 +1556,25 @@ export async function getContactPageData(): Promise<import("./types").ContactPag
   `);
 }
 
+export async function getLegalPageData(
+  type: "privacyPolicyPage" | "termsAndConditionsPage"
+): Promise<LegalPageData | null> {
+  return fetchFromSanity(
+    `
+      *[_type == $type][0]{
+        _id,
+        title,
+        eyebrow,
+        lastUpdated,
+        content,
+        metaTitle,
+        metaDescription
+      }
+    `,
+    { type }
+  );
+}
+
 export async function getSettings(): Promise<SettingsData | null> {
   return fetchFromSanity(`
     *[_type == "settings"][0]{
@@ -1698,7 +1724,7 @@ function mapSanityToShippingMailingService(
         name: tier?.name || baseFallback?.servicesList?.[idx]?.name || "",
         badge: tier?.badge || undefined,
         description: tier?.description || baseFallback?.servicesList?.[idx]?.description || "",
-        speed: tier?.speed || baseFallback?.servicesList?.[idx]?.speed || "Fast Delivery",
+        speed: tier?.speed?.trim() || "",
         featured: tier?.featured ?? baseFallback?.servicesList?.[idx]?.featured ?? false,
         price: tier?.price || baseFallback?.servicesList?.[idx]?.price,
         ctaLabel: tier?.ctaLabel || baseFallback?.servicesList?.[idx]?.ctaLabel,
@@ -1848,11 +1874,12 @@ function mapSanityToShippingMailingService(
     shippableItemsTitle: doc.shippableItemsTitle || baseFallback?.shippableItemsTitle || "What We Ship",
     shippableItemsSubtitle: doc.shippableItemsSubtitle || baseFallback?.shippableItemsSubtitle || "",
     shippableCategories,
-    shippableImportantNotice: doc.shippableImportantNotice || baseFallback?.shippableImportantNotice,
+    shippableImportantNotice: doc.shippableImportantNotice?.trim() || undefined,
     showDestinations: doc.showDestinations ?? (category === "Shipping & Mailing" ? (baseFallback?.showDestinations ?? true) : false),
     destinationsLabel: doc.destinationsLabel || baseFallback?.destinationsLabel,
     destinationsTitle: doc.destinationsTitle || baseFallback?.destinationsTitle,
     destinationsSubtitle: doc.destinationsSubtitle || baseFallback?.destinationsSubtitle,
+    destinationsFooterText: doc.destinationsFooterText?.trim() || undefined,
     destinationsCtaLabel: doc.destinationsCtaLabel || baseFallback?.destinationsCtaLabel,
     destinationsList,
     showRequirements: doc.showRequirements ?? baseFallback?.showRequirements ?? true,
@@ -1860,7 +1887,7 @@ function mapSanityToShippingMailingService(
     requirementsTitle: doc.requirementsTitle || baseFallback?.requirementsTitle,
     requirementsSubtitle: doc.requirementsSubtitle || baseFallback?.requirementsSubtitle,
     requirementsItems,
-    requirementsNotice: doc.requirementsNotice || baseFallback?.requirementsNotice,
+    requirementsNotice: doc.requirementsNotice?.trim() || undefined,
     showProcess: doc.showProcess ?? baseFallback?.showProcess ?? true,
     processLabel: doc.processLabel || baseFallback?.processLabel,
     processTitle: doc.processTitle || baseFallback?.processTitle,
@@ -1891,5 +1918,7 @@ function mapSanityToShippingMailingService(
     finalCtaButtonLabel: doc.finalCtaButtonLabel || baseFallback?.finalCtaButtonLabel,
     finalCtaButtonHref: baseFallback?.finalCtaButtonHref || "/#services",
     todayCutoff: baseFallback?.todayCutoff,
+    metaTitle: doc.metaTitle || undefined,
+    metaDescription: doc.metaDescription || undefined,
   };
 }

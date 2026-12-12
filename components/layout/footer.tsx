@@ -146,16 +146,27 @@ export default async function Footer({ logo }: { logo?: ResolvedLogo | null }) {
           <p>
             &copy; {new Date().getFullYear()} {SITE_NAME}. All rights reserved.
           </p>
-          <div className="flex gap-5">
-            <Link href="/" className="transition-colors hover:text-accent-light">
-              Privacy Statement
-            </Link>
-            <Link href="/" className="transition-colors hover:text-accent-light">
-              Terms of Use
-            </Link>
+            <div className="flex flex-wrap items-center justify-center gap-5">
+              <Link href="/privacy-policy" className="transition-colors hover:text-accent-light">
+                Privacy Policy
+              </Link>
+              <Link href="/terms-and-conditions" className="transition-colors hover:text-accent-light">
+                Terms &amp; Conditions
+              </Link>
+              <span>
+                Designed &amp; Developed by{" "}
+                <a
+                  href="https://ebranding.studio/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-on-dark/80 transition-colors hover:text-accent-light"
+                >
+                  eBranding Studio
+                </a>
+              </span>
+            </div>
           </div>
         </div>
-      </div>
     </footer>
   );
 }

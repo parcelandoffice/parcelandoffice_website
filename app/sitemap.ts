@@ -3,7 +3,14 @@ import { getAllPostSlugs, getAllDigitalMarketingSlugs } from "@/lib/apis";
 import { getSiteUrl } from "@/lib/constants";
 import { SERVICES } from "@/lib/site-data";
 
-const STATIC_ROUTES = ["", "/about-us", "/blog", "/contact-us"] as const;
+const STATIC_ROUTES = [
+  "",
+  "/about-us",
+  "/blog",
+  "/contact-us",
+  "/privacy-policy",
+  "/terms-and-conditions",
+] as const;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = getSiteUrl();

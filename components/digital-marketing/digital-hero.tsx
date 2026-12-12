@@ -1,7 +1,9 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { PortableText } from "@portabletext/react";
 import { ChevronRight, ArrowRight, Sparkles, TrendingUp } from "lucide-react";
+import { overviewRichTextComponents } from "@/components/services/service-overview-section";
 import type { DigitalMarketingServiceData } from "@/lib/digital-marketing-data";
 
 interface DigitalHeroProps {
@@ -124,9 +126,18 @@ export default function DigitalHero({ service }: DigitalHeroProps) {
             </h1>
 
             {/* Description Paragraph */}
-            <p className="mt-4 text-base sm:text-lg leading-relaxed text-muted font-normal max-w-2xl">
-              {hero.description}
-            </p>
+            {Array.isArray(hero.description) ? (
+              <div className="mt-4 space-y-3 text-base sm:text-lg leading-relaxed text-muted font-normal max-w-2xl">
+                <PortableText
+                  value={hero.description}
+                  components={overviewRichTextComponents}
+                />
+              </div>
+            ) : (
+              <p className="mt-4 text-base sm:text-lg leading-relaxed text-muted font-normal max-w-2xl">
+                {hero.description}
+              </p>
+            )}
 
             {/* CTAs */}
             <div className="mt-8 flex flex-wrap items-center gap-3.5 sm:gap-4">

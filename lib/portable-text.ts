@@ -2,6 +2,25 @@ import type { PortableTextBlock } from "@portabletext/types";
 
 export type { PortableTextBlock };
 
+export function portableTextToPlainText(
+    value?: string | PortableTextBlock[] | null
+): string {
+    if (!value) return "";
+    if (typeof value === "string") return value;
+    if (!Array.isArray(value)) return "";
+
+    return value
+        .map((block) => {
+            if (!block || typeof block !== "object") return "";
+            if (block._type !== "block" || !Array.isArray(block.children)) return "";
+            return block.children
+                .map((child: any) => (typeof child?.text === "string" ? child.text : ""))
+                .join("");
+        })
+        .filter(Boolean)
+        .join("\n\n");
+}
+
 export interface TocHeading {
     id: string;
     text: string;
