@@ -35,17 +35,7 @@ export default function ShippableItemsGrid({ service }: { service: ServiceDetail
         : service.category === "Business & Personal Services"
           ? "COMMON USES"
           : "WHAT WE SHIP");
-  const importantNotice =
-    service.shippableImportantNotice ||
-    (service.carrierType === "dhl" || service.slug.includes("dhl")
-      ? "Important: Restricted items, dangerous goods, food, medicines, and certain electronic products may require special approval or may not be accepted. Confirm eligibility before shipping."
-      : service.category === "Packing"
-        ? "Important: Our specialists can inspect your items in-store and recommend optimal protection and custom packing materials."
-        : service.category === "Printing & Document Services"
-          ? "Important: We accept digital files via email or in-store USB drive. For best print fidelity, 300 DPI PDF files are recommended."
-          : service.category === "Business & Personal Services"
-            ? "Important: Valid government-issued photo ID is required for notary and identity services. Please do not sign legal documents ahead of time."
-            : "Important: Certain high-value, hazardous, or restricted items may require special declared value protection or packaging compliance. Please confirm with our staff before shipping.");
+  const importantNotice = service.shippableImportantNotice?.trim() || undefined;
 
   const gridColsClass =
     service.shippableCategories.length === 2
@@ -129,9 +119,10 @@ export default function ShippableItemsGrid({ service }: { service: ServiceDetail
 
       {/* Important Regulatory & Restrictions Notice Callout */}
       {importantNotice && (
-        <div className="mt-8 flex items-start gap-3.5 rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4.5 sm:p-5 shadow-2xs">
-          <AlertTriangle className="h-5 w-5 shrink-0 text-amber-600 mt-0.5" />
+        <div className="mt-8 flex items-start gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4.5 sm:p-5 shadow-2xs">
+          <AlertTriangle className="h-5 w-5 shrink-0 text-amber-600" aria-hidden="true" />
           <p className="text-xs sm:text-[13px] leading-relaxed text-secondary font-medium">
+            <strong className="font-bold text-primary-dark">Important Notice:</strong>{" "}
             {importantNotice}
           </p>
         </div>

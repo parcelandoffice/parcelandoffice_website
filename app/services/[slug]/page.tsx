@@ -1,4 +1,5 @@
 import { getServiceDetail } from "@/lib/service-details";
+import { portableTextToPlainText } from "@/lib/portable-text";
 import {
   getDigitalMarketingServiceBySlug,
   getShippingMailingServiceBySlug,
@@ -46,9 +47,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!service) {
     const itService = await getDigitalMarketingServiceBySlug(slug);
     if (itService) {
+      const itMetaTitle = itService.metaTitle?.trim() || `${itService.title} | ${SITE_NAME}`;
+      const itMetaDescription =
+        itService.metaDescription?.trim() ||
+        portableTextToPlainText(itService.hero.description) ||
+        itService.shortDescription;
       return {
-        title: `${itService.title} | ${SITE_NAME}`,
-        description: itService.hero.description,
+        title: itMetaTitle,
+        description: itMetaDescription,
       };
     }
     return {
@@ -56,15 +62,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
+  const metaTitle = service.metaTitle?.trim() || `${service.title} | ${SITE_NAME}`;
+  const metaDescription =
+    service.metaDescription?.trim() ||
+    service.subheadline ||
+    service.introParagraphs[0];
+
   return {
-    title: `${service.title} | ${SITE_NAME}`,
-    description: service.subheadline || service.introParagraphs[0],
+    title: metaTitle,
+    description: metaDescription,
     alternates: {
       canonical: `/services/${slug}`,
     },
     openGraph: {
-      title: `${service.title} | ${SITE_NAME}`,
-      description: service.subheadline,
+      title: metaTitle,
+      description: metaDescription,
       images: [
         {
           url: service.heroImage,
@@ -131,8 +143,13 @@ export default async function ServiceDetailPage({ params }: Props) {
   const pageSchema = resolveSchemaTemplate(
     pageSchemas?.pageSchemaTemplate,
     createSchemaTemplateContext(`/services/${slug}`, {
-      pageTitle: `${service.title} | ${SITE_NAME}`,
-      pageDescription: service.subheadline || service.introParagraphs[0],
+      pageTitle: service.metaTitle?.trim() || `${service.title} | ${SITE_NAME}`,
+      metaTitle: service.metaTitle,
+      metaDescription: service.metaDescription,
+      pageDescription:
+        service.metaDescription?.trim() ||
+        service.subheadline ||
+        service.introParagraphs[0],
     }),
   );
 

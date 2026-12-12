@@ -94,12 +94,14 @@ export default function SampleServiceTiers({
                   </p>
 
                   {/* Turnaround / Speed Badge */}
-                  <div className="mt-4 flex items-center gap-2 text-xs font-semibold text-secondary">
-                    <Clock className="h-4 w-4 text-accent shrink-0" />
-                    <span>
-                      Turnaround: <strong className="text-primary-dark">{tier.speed}</strong>
-                    </span>
-                  </div>
+                  {tier.speed && (
+                    <div className="mt-4 flex items-center gap-2 text-xs font-semibold text-secondary">
+                      <Clock className="h-4 w-4 text-accent shrink-0" />
+                      <span>
+                        Turnaround: <strong className="text-primary-dark">{tier.speed}</strong>
+                      </span>
+                    </div>
+                  )}
                 </div>
 
                 {/* Footer Action */}

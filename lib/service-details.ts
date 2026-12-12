@@ -73,6 +73,7 @@ export type ServiceDetail = {
   destinationsLabel?: string;
   destinationsTitle?: string;
   destinationsSubtitle?: string;
+  destinationsFooterText?: string;
   destinationsCtaLabel?: string;
   destinationsCtaHref?: string;
   destinationsList?: {
@@ -174,6 +175,8 @@ export type ServiceDetail = {
   finalCtaDescription?: string;
   finalCtaButtonLabel?: string;
   finalCtaButtonHref?: string;
+  metaTitle?: string;
+  metaDescription?: string;
 };
 
 export const SERVICES_DETAILS: Record<string, ServiceDetail> = {

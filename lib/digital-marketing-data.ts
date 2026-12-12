@@ -103,6 +103,8 @@ export interface DigitalMarketingServiceData {
   slug: string;
   title: string;
   shortDescription: string;
+  metaTitle?: string;
+  metaDescription?: string;
   badge?: string;
   iconUrl?: string;
   showHero?: boolean;
@@ -121,7 +123,7 @@ export interface DigitalMarketingServiceData {
     title: string;
     tagline: string;
     headlineHighlight?: string;
-    description: string;
+    description: string | PortableTextBlock[];
     ctaText: string;
     ctaHref: string;
     secondaryCtaText: string;

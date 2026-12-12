@@ -4,6 +4,7 @@ import {
   getPageSchemas,
 } from "@/lib/apis";
 import { getSiteUrl } from "@/lib/constants";
+import { portableTextToPlainText } from "@/lib/portable-text";
 import {
   buildBreadcrumbJsonLd,
   createSchemaTemplateContext,
@@ -49,16 +50,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const siteUrl = getSiteUrl();
   const pageUrl = `${siteUrl}/${cleanSlug}-usa`;
+  const metaTitle = service.metaTitle?.trim() || `${service.title} | ${SITE_NAME}`;
+  const metaDescription =
+    service.metaDescription?.trim() ||
+    portableTextToPlainText(service.hero.description) ||
+    service.shortDescription;
 
   return {
-    title: `${service.title} | ${SITE_NAME}`,
-    description: service.hero.description,
+    title: metaTitle,
+    description: metaDescription,
     alternates: {
       canonical: pageUrl,
     },
     openGraph: {
-      title: `${service.title} | ${SITE_NAME}`,
-      description: service.hero.description,
+      title: metaTitle,
+      description: metaDescription,
       url: pageUrl,
       siteName: SITE_NAME,
       images: [
@@ -73,8 +79,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${service.title} | ${SITE_NAME}`,
-      description: service.hero.description,
+      title: metaTitle,
+      description: metaDescription,
       images: [service.hero.heroImage],
     },
   };
@@ -103,11 +109,17 @@ export default async function DigitalMarketingServiceUsaPage({ params }: Props) 
   const canonicalSlug = `${service.slug.replace(/-usa$/, "")}-usa`;
   const siteUrl = getSiteUrl();
   const canonicalUrl = `${siteUrl}/${canonicalSlug}`;
+  const heroDescriptionText = portableTextToPlainText(service.hero.description);
   const pageSchema = resolveSchemaTemplate(
     pageSchemas?.pageSchemaTemplate,
     createSchemaTemplateContext(`/${canonicalSlug}`, {
-      pageTitle: `${service.title} | ${SITE_NAME}`,
-      pageDescription: service.hero.description,
+      pageTitle: service.metaTitle?.trim() || `${service.title} | ${SITE_NAME}`,
+      metaTitle: service.metaTitle,
+      metaDescription: service.metaDescription,
+      pageDescription:
+        service.metaDescription?.trim() ||
+        heroDescriptionText ||
+        service.shortDescription,
     }),
   );
 
@@ -128,7 +140,7 @@ export default async function DigitalMarketingServiceUsaPage({ params }: Props) 
         addressCountry: "US",
       },
     },
-    description: service.hero.description,
+    description: heroDescriptionText,
     areaServed: {
       "@type": "AdministrativeArea",
       name: "United States",

@@ -213,6 +213,8 @@ export type SanityService = {
   isFeatured?: boolean;
   badge?: string;
   customUrl?: string;
+  metaTitle?: string;
+  metaDescription?: string;
   // Digital Marketing Section Visibility Switches
   showHero?: boolean;
   showOverview?: boolean;
@@ -230,7 +232,7 @@ export type SanityService = {
   heroEyebrow?: string;
   heroTagline?: string;
   heroHeadlineHighlight?: string;
-  heroDescription?: string;
+  heroDescription?: string | PortableTextBlock[];
   heroImage?: SanityImageSource;
   heroCtaText?: string;
   heroCtaHref?: string;
@@ -498,6 +500,16 @@ export type ContactPageData = {
   formSubmitText?: string;
   formSuccessTitle?: string;
   formSuccessMessage?: string;
+};
+
+export type LegalPageData = {
+  _id?: string;
+  title?: string;
+  eyebrow?: string;
+  lastUpdated?: string;
+  content?: PortableTextBlock[];
+  metaTitle?: string;
+  metaDescription?: string;
 };
 
 export type ContactCtaData = {

@@ -8,10 +8,8 @@ import {
   DollarSign,
   FileText,
   Info,
-  ArrowRight,
 } from "lucide-react";
 import type { ServiceDetail } from "@/lib/service-details";
-import { BUSINESS } from "@/lib/site-data";
 
 const REQUIREMENTS_POINTS = [
   {
@@ -94,15 +92,7 @@ export default function ServiceRequirementsSection({
         : service.category === "Business & Personal Services"
           ? "Essential checklist to ensure your documents can be signed and processed without delay."
           : "Prepare the essential shipment details before visiting the store.");
-  const noticeText =
-    service.requirementsNotice ||
-    (service.category === "Packing"
-      ? "Have fragile, delicate, or high-value items? Let our associates know upon arrival so we can select appropriate high-TLC cushioning."
-      : service.category === "Printing & Document Services"
-        ? "We accept PDF, DOCX, JPEG, and PNG files. For crisp results, high-resolution 300 DPI PDF files are recommended."
-        : service.category === "Business & Personal Services"
-          ? "Notaries are commissioned state officials and cannot give legal advice. Please bring valid government-issued photo identification."
-          : "Our team can help you understand the shipping information and documentation needed for your shipment. Final acceptance and customs requirements are determined by the carrier and the destination country.");
+  const noticeText = service.requirementsNotice?.trim() || undefined;
 
   const defaultPoints =
     service.category === "Business & Personal Services"
@@ -178,22 +168,14 @@ export default function ServiceRequirementsSection({
       </ul>
 
       {/* Advisory Callout */}
-      <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 rounded-2xl border border-border/80 bg-surface-muted/60 p-4 sm:p-4.5 text-xs">
-        <div className="flex items-start gap-2.5">
-          <Info className="h-4 w-4 text-accent shrink-0 mt-0.5" />
+      {noticeText && (
+        <div className="mt-6 flex items-start gap-2.5 rounded-2xl border border-border/80 bg-surface-muted/60 p-4 sm:p-4.5 text-xs">
+          <Info className="h-4 w-4 text-accent shrink-0 mt-0.5" aria-hidden="true" />
           <p className="text-muted leading-relaxed sm:text-[12.5px] font-medium">
             {noticeText}
           </p>
         </div>
-
-        <a
-          href={BUSINESS.phoneHref}
-          className="inline-flex shrink-0 items-center gap-1.5 font-bold text-primary hover:text-accent transition-colors self-start sm:self-center"
-        >
-          <span>Ask Our Specialists</span>
-          <ArrowRight className="h-3.5 w-3.5" />
-        </a>
-      </div>
+      )}
     </section>
   );
 }

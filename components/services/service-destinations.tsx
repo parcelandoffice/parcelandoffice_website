@@ -67,6 +67,9 @@ export default function ServiceDestinationsSection({
     `${service.title || "International shipping"} connects shippers with global destinations through worldwide delivery networks. Whether you're sending business paperwork, personal documents, or eligible parcels, destination availability and transit times depend on the selected service.`;
   const ctaLabel =
     service.destinationsCtaLabel || "Get an International Shipping Quote";
+  const footerText =
+    service.destinationsFooterText ||
+    "Fast, reliable courier delivery directly from our Odenton, MD counter.";
   const ctaHref = service.destinationsCtaHref || service.ctaQuoteHref || BUSINESS.phoneHref;
 
   const regionsToDisplay =
@@ -154,9 +157,7 @@ export default function ServiceDestinationsSection({
       <div className="mt-10 flex flex-col items-center justify-center text-center gap-3.5">
         <div className="flex items-center justify-center gap-2 text-xs sm:text-sm font-medium text-muted max-w-xl">
           <ShieldCheck className="h-4 w-4 text-accent shrink-0" />
-          <span>
-            Fast, reliable courier delivery directly from our Odenton, MD counter.
-          </span>
+          <span>{footerText}</span>
         </div>
 
         <a

@@ -99,12 +99,14 @@ export default function ServiceTiersGrid({ service }: { service: ServiceDetail }
             </div>
 
             {/* Speed / Delivery Window Tag & Rate Link */}
-            <div className="mt-5 pt-3.5 border-t border-border/70 flex items-center justify-between gap-2 text-xs">
-              <span className="flex items-center gap-1.5 font-bold text-secondary">
-                <CheckCircle2 className="h-3.5 w-3.5 text-success shrink-0" />
-                <span className="text-[11.5px] font-extrabold text-primary-dark">{tier.speed}</span>
-              </span>
-            </div>
+            {tier.speed && (
+              <div className="mt-5 pt-3.5 border-t border-border/70 flex items-center justify-between gap-2 text-xs">
+                <span className="flex items-center gap-1.5 font-bold text-secondary">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-success shrink-0" />
+                  <span className="text-[11.5px] font-extrabold text-primary-dark">{tier.speed}</span>
+                </span>
+              </div>
+            )}
           </div>
         ))}
       </div>
