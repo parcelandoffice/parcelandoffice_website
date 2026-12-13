@@ -84,10 +84,7 @@ export default async function Footer({ logo }: { logo?: ResolvedLogo | null }) {
             <ul className="mt-5 space-y-4 text-sm text-on-dark/70">
               <li className="flex gap-3">
                 <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-primary-light" aria-hidden="true" />
-                <a
-                  href={mapHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <span
                   className="transition-colors hover:text-accent-light"
                 >
                   {addressLines.map((line) => (
@@ -95,7 +92,7 @@ export default async function Footer({ logo }: { logo?: ResolvedLogo | null }) {
                       {line}
                     </span>
                   ))}
-                </a>
+                </span>
               </li>
               <li className="flex gap-3">
                 <Phone className="h-5 w-5 shrink-0 text-primary-light" aria-hidden="true" />
@@ -146,27 +143,27 @@ export default async function Footer({ logo }: { logo?: ResolvedLogo | null }) {
           <p>
             &copy; {new Date().getFullYear()} {SITE_NAME}. All rights reserved.
           </p>
-            <div className="flex flex-wrap items-center justify-center gap-5">
-              <Link href="/privacy-policy" className="transition-colors hover:text-accent-light">
-                Privacy Policy
-              </Link>
-              <Link href="/terms-and-conditions" className="transition-colors hover:text-accent-light">
-                Terms &amp; Conditions
-              </Link>
-              <span>
-                Designed &amp; Developed by{" "}
-                <a
-                  href="https://ebranding.studio/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-on-dark/80 transition-colors hover:text-accent-light"
-                >
-                  eBranding Studio
-                </a>
-              </span>
-            </div>
+          <div className="flex flex-wrap items-center justify-center gap-5">
+            <Link href="/privacy-policy" className="transition-colors hover:text-accent-light">
+              Privacy Policy
+            </Link>
+            <Link href="/terms-and-conditions" className="transition-colors hover:text-accent-light">
+              Terms &amp; Conditions
+            </Link>
+            <span>
+              Designed &amp; Developed by{" "}
+              <a
+                href="https://ebranding.studio/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-on-dark/80 transition-colors hover:text-accent-light"
+              >
+                eBranding Studio
+              </a>
+            </span>
           </div>
         </div>
+      </div>
     </footer>
   );
 }
