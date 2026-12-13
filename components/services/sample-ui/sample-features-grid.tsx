@@ -36,11 +36,9 @@ export default function SampleFeaturesGrid({
 }: {
   service: ServiceDetail;
 }) {
-  const label = service.shippableItemsLabel || "SERVICE CAPABILITIES";
-  const title = service.shippableItemsTitle || "What We Handle & Prepare";
-  const subtitle =
-    service.shippableItemsSubtitle ||
-    "Everything you need handled professionally right here at our Odenton center.";
+  const label = service.shippableItemsLabel || "";
+  const title = service.shippableItemsTitle || "";
+  const subtitle = service.shippableItemsSubtitle;
   const notice = service.shippableImportantNotice;
 
   if (!service.shippableCategories || service.shippableCategories.length === 0) {

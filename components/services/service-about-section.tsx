@@ -60,10 +60,8 @@ export default function ServiceAboutSection({
   service: ServiceDetail;
 }) {
   const isDHL = service.carrierType === "dhl" || service.slug.includes("dhl");
-  const aboutLabel = service.aboutLabel || "ABOUT OUR SERVICE";
-  const aboutTitle =
-    service.aboutTitle ||
-    `Fast, Reliable ${service.shortTitle || service.title.split(" in ")[0]} at Competitive Rates`;
+  const aboutLabel = service.aboutLabel || "";
+  const aboutTitle = service.aboutTitle || "";
 
   const paragraphs = service.aboutDescription
     ? service.aboutDescription.split(/\n\s*\n/).map((p: string) => p.trim()).filter(Boolean)
@@ -84,18 +82,22 @@ export default function ServiceAboutSection({
         {/* Section Header */}
         <div className="mx-auto max-w-3xl text-center">
           {/* Section Label Badge */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1 text-xs font-black uppercase tracking-wider text-accent shadow-2xs">
-            <Sparkles className="h-3.5 w-3.5 text-accent-dark" aria-hidden="true" />
-            <span>{aboutLabel}</span>
-          </div>
+          {aboutLabel && (
+            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1 text-xs font-black uppercase tracking-wider text-accent shadow-2xs">
+              <Sparkles className="h-3.5 w-3.5 text-accent-dark" aria-hidden="true" />
+              <span>{aboutLabel}</span>
+            </div>
+          )}
 
           {/* Section Heading (H2) */}
-          <h2
-            id="about-service-heading"
-            className="font-display mt-3 text-2xl font-black tracking-tight text-primary-dark sm:text-3xl lg:text-4xl"
-          >
-            {aboutTitle}
-          </h2>
+          {aboutTitle && (
+            <h2
+              id="about-service-heading"
+              className="font-display mt-3 text-2xl font-black tracking-tight text-primary-dark sm:text-3xl lg:text-4xl"
+            >
+              {aboutTitle}
+            </h2>
+          )}
         </div>
 
         {/* Intro Story Paragraphs */}

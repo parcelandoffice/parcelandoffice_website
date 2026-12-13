@@ -99,21 +99,9 @@ export default async function ServiceProcessSteps({
   service: ServiceDetail;
 }) {
   const isDHL = service.carrierType === "dhl" || service.slug.includes("dhl");
-  const sectionLabel = service.processLabel || "HOW IT WORKS";
-  const sectionTitle =
-    service.processTitle ||
-    (isDHL
-      ? "Ship With DHL in Four Simple Steps"
-      : service.category === "Packing"
-        ? "Get Your Package Ready in Four Simple Steps"
-        : service.category === "Printing & Document Services"
-          ? "Easy Order Workflow Process"
-          : service.category === "Business & Personal Services"
-            ? "Fast and Simple in Four Easy Steps"
-            : "Four Simple Steps to Complete Your Service");
-  const sectionSubtitle =
-    service.processSubtitle ||
-    "Fast, transparent, and hassle-free assistance from our Odenton counter beside Food Lion.";
+  const sectionLabel = service.processLabel || "";
+  const sectionTitle = service.processTitle || "";
+  const sectionSubtitle = service.processSubtitle;
 
   const baseSteps: ProcessStep[] =
     service.processSteps && service.processSteps.length > 0
@@ -147,21 +135,27 @@ export default async function ServiceProcessSteps({
     >
       {/* Header */}
       <div className="mx-auto max-w-3xl text-center">
-        <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1 text-xs font-black uppercase tracking-wider text-accent shadow-2xs">
-          <Sparkles className="h-3.5 w-3.5 text-accent-dark" aria-hidden="true" />
-          <span>{sectionLabel}</span>
-        </div>
+        {sectionLabel && (
+          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1 text-xs font-black uppercase tracking-wider text-accent shadow-2xs">
+            <Sparkles className="h-3.5 w-3.5 text-accent-dark" aria-hidden="true" />
+            <span>{sectionLabel}</span>
+          </div>
+        )}
 
-        <h2
-          id="shipping-process-heading"
-          className="font-display mt-3 text-2xl font-black tracking-tight text-primary-dark sm:text-3xl lg:text-4xl"
-        >
-          {sectionTitle}
-        </h2>
+        {sectionTitle && (
+          <h2
+            id="shipping-process-heading"
+            className="font-display mt-3 text-2xl font-black tracking-tight text-primary-dark sm:text-3xl lg:text-4xl"
+          >
+            {sectionTitle}
+          </h2>
+        )}
 
-        <p className="mt-2 text-sm sm:text-base leading-relaxed text-muted font-medium">
-          {sectionSubtitle}
-        </p>
+        {sectionSubtitle && (
+          <p className="mt-2 text-sm sm:text-base leading-relaxed text-muted font-medium">
+            {sectionSubtitle}
+          </p>
+        )}
       </div>
 
       {/* Linked 4-Step Interactive Stepper */}

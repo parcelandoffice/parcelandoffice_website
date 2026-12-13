@@ -5,26 +5,8 @@ import { BUSINESS } from "@/lib/site-data";
 
 export default function ServiceTiersGrid({ service }: { service: ServiceDetail }) {
   const isDHL = service.carrierType === "dhl" || service.slug.includes("dhl");
-  const sectionLabel =
-    service.servicesOfferedLabel ||
-    (service.category === "Shipping & Mailing"
-      ? "COMPREHENSIVE CARRIER SOLUTIONS"
-      : service.category === "Packing"
-        ? "COMPREHENSIVE PACKING SOLUTIONS"
-        : service.category === "Printing & Document Services"
-          ? "PRINTING CAPABILITIES"
-          : "COMPREHENSIVE SERVICES");
-  const ctaLabel =
-    service.servicesCtaLabel ||
-    (isDHL
-      ? "Explore DHL Shipping Options"
-      : service.category === "Packing"
-        ? "Explore Packing Options"
-        : service.category === "Printing & Document Services"
-          ? "Explore Printing Options"
-          : service.category === "Business & Personal Services"
-            ? "Explore All Options"
-            : "Explore Options");
+  const sectionLabel = service.servicesOfferedLabel || "";
+  const ctaLabel = service.servicesCtaLabel || "";
   const ctaHref = `/contact-us?service=${service.slug}`;
 
   return (
@@ -34,10 +16,12 @@ export default function ServiceTiersGrid({ service }: { service: ServiceDetail }
     >
       {/* Header */}
       <div className="mx-auto max-w-3xl text-center">
-        <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1 text-xs font-black uppercase tracking-wider text-accent shadow-2xs">
-          <Zap className="h-3.5 w-3.5 text-accent-dark" aria-hidden="true" />
-          <span>{sectionLabel}</span>
-        </div>
+        {sectionLabel && (
+          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1 text-xs font-black uppercase tracking-wider text-accent shadow-2xs">
+            <Zap className="h-3.5 w-3.5 text-accent-dark" aria-hidden="true" />
+            <span>{sectionLabel}</span>
+          </div>
+        )}
 
         <h2
           id="service-tiers-heading"
@@ -46,9 +30,11 @@ export default function ServiceTiersGrid({ service }: { service: ServiceDetail }
           {service.servicesOfferedTitle}
         </h2>
 
-        <p className="mt-2 text-sm sm:text-base leading-relaxed text-muted font-medium">
-          {service.servicesOfferedSubtitle}
-        </p>
+        {service.servicesOfferedSubtitle && (
+          <p className="mt-2 text-sm sm:text-base leading-relaxed text-muted font-medium">
+            {service.servicesOfferedSubtitle}
+          </p>
+        )}
       </div>
 
       {/* Grid of Service Tiers */}
@@ -112,15 +98,17 @@ export default function ServiceTiersGrid({ service }: { service: ServiceDetail }
       </div>
 
       {/* Centered Section CTA Button */}
-      <div className="mt-8 sm:mt-10 flex justify-center">
-        <a
-          href={ctaHref}
-          className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-primary px-8 py-3 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-white shadow-xs transition-all duration-200 hover:bg-primary-dark hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
-        >
-          <span>{ctaLabel}</span>
-          <ArrowRight className="h-4 w-4 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-0.5" />
-        </a>
-      </div>
+      {ctaLabel && (
+        <div className="mt-8 sm:mt-10 flex justify-center">
+          <a
+            href={ctaHref}
+            className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-primary px-8 py-3 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-white shadow-xs transition-all duration-200 hover:bg-primary-dark hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+          >
+            <span>{ctaLabel}</span>
+            <ArrowRight className="h-4 w-4 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-0.5" />
+          </a>
+        </div>
+      )}
     </section>
   );
 }

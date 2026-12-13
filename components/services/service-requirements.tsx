@@ -63,35 +63,9 @@ export default function ServiceRequirementsSection({
   service: ServiceDetail;
 }) {
   const isDHL = service.carrierType === "dhl" || service.slug.includes("dhl");
-  const sectionLabel =
-    service.requirementsLabel ||
-    (service.category === "Packing"
-      ? "PACKING PREPARATION"
-      : service.category === "Printing & Document Services"
-        ? "FILE PREPARATION"
-        : service.category === "Business & Personal Services"
-          ? "WHAT TO BRING"
-          : "SHIPMENT PREPARATION");
-  const sectionTitle =
-    service.requirementsTitle ||
-    (isDHL
-      ? "What You Need Before Shipping With DHL"
-      : service.category === "Packing"
-        ? "What You Need Before Packing & Shipping"
-        : service.category === "Printing & Document Services"
-          ? "Printing Options, File Preparation & Requirements"
-          : service.category === "Business & Personal Services"
-            ? "What You Need Before Your Visit"
-            : "What You Need Before Your Visit");
-  const sectionSubtitle =
-    service.requirementsSubtitle ||
-    (service.category === "Packing"
-      ? "Helpful guidelines to make your packing and shipping visit as smooth as possible."
-      : service.category === "Printing & Document Services"
-        ? "Essential preparation details to ensure crisp, accurate print and document output."
-        : service.category === "Business & Personal Services"
-          ? "Essential checklist to ensure your documents can be signed and processed without delay."
-          : "Prepare the essential shipment details before visiting the store.");
+  const sectionLabel = service.requirementsLabel || "";
+  const sectionTitle = service.requirementsTitle || "";
+  const sectionSubtitle = service.requirementsSubtitle;
   const noticeText = service.requirementsNotice?.trim() || undefined;
 
   const defaultPoints =
@@ -121,21 +95,27 @@ export default function ServiceRequirementsSection({
     >
       {/* Header */}
       <div className="mx-auto max-w-3xl text-center">
-        <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1 text-xs font-black uppercase tracking-wider text-accent shadow-2xs">
-          <ClipboardCheck className="h-3.5 w-3.5 text-accent-dark" aria-hidden="true" />
-          <span>{sectionLabel}</span>
-        </div>
+        {sectionLabel && (
+          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1 text-xs font-black uppercase tracking-wider text-accent shadow-2xs">
+            <ClipboardCheck className="h-3.5 w-3.5 text-accent-dark" aria-hidden="true" />
+            <span>{sectionLabel}</span>
+          </div>
+        )}
 
-        <h2
-          id="shipping-requirements-heading"
-          className="font-display mt-3 text-2xl font-black tracking-tight text-primary-dark sm:text-3xl lg:text-4xl"
-        >
-          {sectionTitle}
-        </h2>
+        {sectionTitle && (
+          <h2
+            id="shipping-requirements-heading"
+            className="font-display mt-3 text-2xl font-black tracking-tight text-primary-dark sm:text-3xl lg:text-4xl"
+          >
+            {sectionTitle}
+          </h2>
+        )}
 
-        <p className="mt-2 text-sm sm:text-base leading-relaxed text-muted font-medium">
-          {sectionSubtitle}
-        </p>
+        {sectionSubtitle && (
+          <p className="mt-2 text-sm sm:text-base leading-relaxed text-muted font-medium">
+            {sectionSubtitle}
+          </p>
+        )}
       </div>
 
       {/* Attractive Bullet Points List (No Cards) */}

@@ -20,9 +20,7 @@ export default function DigitalFaq({ service }: DigitalFaqProps) {
 
   const eyebrow = faqs.eyebrow || "Help & Answers";
   const heading = faqs.heading || "Frequently Asked Questions";
-  const description =
-    faqs.description ||
-    "Got questions about our services? Here is what you need to know:";
+  const description = faqs.description;
 
   return (
     <section

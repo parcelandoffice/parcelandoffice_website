@@ -65,11 +65,11 @@ export default function ServiceOverviewSection({
 
   if (!hasContent) return null;
 
-  const eyebrow = service.overviewEyebrow || "WHAT WE DO";
-  const heading = service.overviewHeading || service.title;
+  const eyebrow = service.overviewEyebrow || "";
+  const heading = service.overviewHeading || "";
   const paragraphs = service.overviewParagraphs || [];
   const overviewImage = service.overviewImage || service.heroImage;
-  const imageAlt = service.overviewImageAlt || heading || service.title;
+  const imageAlt = service.overviewImageAlt || heading || service.title || "";
 
   return (
     <section
@@ -82,17 +82,21 @@ export default function ServiceOverviewSection({
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
             {/* Left Column: Copy */}
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1 text-xs font-black uppercase tracking-wider text-accent shadow-2xs">
-                <Sparkles className="h-3.5 w-3.5 text-accent-dark" aria-hidden="true" />
-                <span>{eyebrow}</span>
-              </div>
+              {eyebrow && (
+                <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1 text-xs font-black uppercase tracking-wider text-accent shadow-2xs">
+                  <Sparkles className="h-3.5 w-3.5 text-accent-dark" aria-hidden="true" />
+                  <span>{eyebrow}</span>
+                </div>
+              )}
 
-              <h2
-                id="service-overview-heading"
-                className="font-display mt-3 text-2xl font-black tracking-tight text-primary-dark sm:text-3xl lg:text-4xl"
-              >
-                {heading}
-              </h2>
+              {heading && (
+                <h2
+                  id="service-overview-heading"
+                  className="font-display mt-3 text-2xl font-black tracking-tight text-primary-dark sm:text-3xl lg:text-4xl"
+                >
+                  {heading}
+                </h2>
+              )}
 
               {paragraphs.length > 0 && (
                 <div className="mt-5 space-y-4 text-base sm:text-lg leading-relaxed text-muted">

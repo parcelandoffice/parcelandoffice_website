@@ -39,17 +39,9 @@ const ICON_MAP: Record<string, LucideIcon> = {
 export default function ServiceWhyChoose({ service }: { service: ServiceDetail }) {
   const isDhl = service.carrierType === "dhl" || service.slug === "dhl-shipping";
 
-  const label = service.whyChooseLabel || "WHY CHOOSE US";
-  const title =
-    service.whyChooseTitle ||
-    (isDhl
-      ? "Convenient International Shipping Support in Odenton, MD"
-      : `Why Choose Parcel & Office Solutions for ${service.shortTitle || service.title}`);
-  const subtitle =
-    service.whyChooseSubtitle ||
-    (isDhl
-      ? "Why Choose Parcel & Office Solutions for DHL Shipping?"
-      : "Convenient shipping, verified tracking, and neighborhood customer care right here in Anne Arundel County.");
+  const label = service.whyChooseLabel || "";
+  const title = service.whyChooseTitle || "";
+  const subtitle = service.whyChooseSubtitle;
 
   const defaultItems: {
     title: string;
@@ -93,17 +85,21 @@ export default function ServiceWhyChoose({ service }: { service: ServiceDetail }
     >
       {/* Header */}
       <div className="mx-auto max-w-3xl text-center">
-        <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1 text-xs font-black uppercase tracking-wider text-accent shadow-2xs">
-          <Award className="h-3.5 w-3.5 text-accent-dark" aria-hidden="true" />
-          <span>{label}</span>
-        </div>
+        {label && (
+          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1 text-xs font-black uppercase tracking-wider text-accent shadow-2xs">
+            <Award className="h-3.5 w-3.5 text-accent-dark" aria-hidden="true" />
+            <span>{label}</span>
+          </div>
+        )}
 
-        <h2
-          id="why-choose-heading"
-          className="font-display mt-3 text-2xl font-black tracking-tight text-primary-dark sm:text-3xl lg:text-4xl"
-        >
-          {title}
-        </h2>
+        {title && (
+          <h2
+            id="why-choose-heading"
+            className="font-display mt-3 text-2xl font-black tracking-tight text-primary-dark sm:text-3xl lg:text-4xl"
+          >
+            {title}
+          </h2>
+        )}
 
         {subtitle && (
           <p className="mt-2 text-sm sm:text-base leading-relaxed text-muted font-medium">

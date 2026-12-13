@@ -59,17 +59,11 @@ export default function ServiceDestinationsSection({
 }: {
   service: ServiceDetail;
 }) {
-  const sectionLabel = service.destinationsLabel || "GLOBAL SHIPPING";
-  const sectionTitle =
-    service.destinationsTitle || "Send Documents and Packages Around the World";
-  const sectionSubtitle =
-    service.destinationsSubtitle ||
-    `${service.title || "International shipping"} connects shippers with global destinations through worldwide delivery networks. Whether you're sending business paperwork, personal documents, or eligible parcels, destination availability and transit times depend on the selected service.`;
-  const ctaLabel =
-    service.destinationsCtaLabel || "Get an International Shipping Quote";
-  const footerText =
-    service.destinationsFooterText ||
-    "Fast, reliable courier delivery directly from our Odenton, MD counter.";
+  const sectionLabel = service.destinationsLabel || "";
+  const sectionTitle = service.destinationsTitle || "";
+  const sectionSubtitle = service.destinationsSubtitle;
+  const ctaLabel = service.destinationsCtaLabel || "";
+  const footerText = service.destinationsFooterText || "";
   const ctaHref = service.destinationsCtaHref || service.ctaQuoteHref || BUSINESS.phoneHref;
 
   const regionsToDisplay =
@@ -90,21 +84,27 @@ export default function ServiceDestinationsSection({
     >
       {/* Header */}
       <div className="mx-auto max-w-3xl text-center">
-        <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1 text-xs font-black uppercase tracking-wider text-accent shadow-2xs">
-          <Globe className="h-3.5 w-3.5 text-accent-dark" aria-hidden="true" />
-          <span>{sectionLabel}</span>
-        </div>
+        {sectionLabel && (
+          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1 text-xs font-black uppercase tracking-wider text-accent shadow-2xs">
+            <Globe className="h-3.5 w-3.5 text-accent-dark" aria-hidden="true" />
+            <span>{sectionLabel}</span>
+          </div>
+        )}
 
-        <h2
-          id="global-destinations-heading"
-          className="font-display mt-3 text-2xl font-black tracking-tight text-primary-dark sm:text-3xl lg:text-4xl"
-        >
-          {sectionTitle}
-        </h2>
+        {sectionTitle && (
+          <h2
+            id="global-destinations-heading"
+            className="font-display mt-3 text-2xl font-black tracking-tight text-primary-dark sm:text-3xl lg:text-4xl"
+          >
+            {sectionTitle}
+          </h2>
+        )}
 
-        <p className="mt-2 text-sm sm:text-base leading-relaxed text-muted font-medium">
-          {sectionSubtitle}
-        </p>
+        {sectionSubtitle && (
+          <p className="mt-2 text-sm sm:text-base leading-relaxed text-muted font-medium">
+            {sectionSubtitle}
+          </p>
+        )}
       </div>
 
       {/* 4 Continent / Region Cards */}
@@ -154,21 +154,27 @@ export default function ServiceDestinationsSection({
       </div>
 
       {/* Centered CTA Section */}
-      <div className="mt-10 flex flex-col items-center justify-center text-center gap-3.5">
-        <div className="flex items-center justify-center gap-2 text-xs sm:text-sm font-medium text-muted max-w-xl">
-          <ShieldCheck className="h-4 w-4 text-accent shrink-0" />
-          <span>{footerText}</span>
-        </div>
+      {(footerText || ctaLabel) && (
+        <div className="mt-10 flex flex-col items-center justify-center text-center gap-3.5">
+          {footerText && (
+            <div className="flex items-center justify-center gap-2 text-xs sm:text-sm font-medium text-muted max-w-xl">
+              <ShieldCheck className="h-4 w-4 text-accent shrink-0" />
+              <span>{footerText}</span>
+            </div>
+          )}
 
-        <a
-          href={ctaHref}
-          className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-primary px-7 py-3 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-white shadow-xs transition-all duration-200 hover:bg-primary-dark hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
-        >
-          <Phone className="h-4 w-4 transition-transform group-hover:scale-110" />
-          <span>{ctaLabel}</span>
-          <ArrowRight className="h-4 w-4 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-0.5" />
-        </a>
-      </div>
+          {ctaLabel && (
+            <a
+              href={ctaHref}
+              className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-primary px-7 py-3 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-white shadow-xs transition-all duration-200 hover:bg-primary-dark hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+            >
+              <Phone className="h-4 w-4 transition-transform group-hover:scale-110" />
+              <span>{ctaLabel}</span>
+              <ArrowRight className="h-4 w-4 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-0.5" />
+            </a>
+          )}
+        </div>
+      )}
     </section>
   );
 }
