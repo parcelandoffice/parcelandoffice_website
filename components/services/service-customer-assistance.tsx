@@ -8,10 +8,10 @@ export default function ServiceCustomerAssistance({
 }) {
   return (
     <FinalCta
-      eyebrow={service?.finalCtaTag}
-      title={service?.finalCtaTitle}
-      description={service?.finalCtaDescription}
-      primaryText={service?.finalCtaButtonLabel}
+      eyebrow={service?.finalCtaTag || ""}
+      title={service?.finalCtaTitle || ""}
+      description={service?.finalCtaDescription || ""}
+      primaryText={service?.finalCtaButtonLabel || ""}
       primaryHref="/contact-us"
     />
   );

@@ -10,11 +10,10 @@ export default function SampleRequirementsGuide({
   const title =
     service.checklistTitle ||
     service.requirementsTitle ||
-    "What You Need to Bring / Prepare";
+    "";
   const subtitle =
     service.checklistSubtitle ||
-    service.requirementsSubtitle ||
-    "Please review these prerequisites before your visit to ensure a fast, seamless service.";
+    service.requirementsSubtitle;
 
   const items =
     service.checklistItems ||

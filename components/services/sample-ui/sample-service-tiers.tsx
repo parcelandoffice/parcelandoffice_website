@@ -9,12 +9,10 @@ export default function SampleServiceTiers({
 }: {
   service: ServiceDetail;
 }) {
-  const label = service.servicesOfferedLabel || "SERVICES OFFERED";
-  const title = service.servicesOfferedTitle || "Available Service Options";
-  const subtitle =
-    service.servicesOfferedSubtitle ||
-    "Choose the solution that best matches your personal or business requirements.";
-  const ctaLabel = service.servicesCtaLabel || "Inquire About This Service";
+  const label = service.servicesOfferedLabel || "";
+  const title = service.servicesOfferedTitle || "";
+  const subtitle = service.servicesOfferedSubtitle;
+  const ctaLabel = service.servicesCtaLabel || "";
   const ctaHref = service.servicesCtaHref || BUSINESS.phoneHref;
 
   if (!service.servicesList || service.servicesList.length === 0) return null;

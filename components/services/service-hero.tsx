@@ -1,19 +1,16 @@
-import React from "react";
-import Image from "next/image";
-import Link from "next/link";
+import type { ServiceDetail } from "@/lib/service-details";
+import { CarrierLogo } from "@components/common/carrier-logos";
 import {
+  ArrowRight,
+  Award,
   ChevronRight,
-  ShieldCheck,
   Clock,
   PackageCheck,
-  Award,
-  Phone,
-  ArrowRight,
-  Sparkles,
+  ShieldCheck,
+  Sparkles
 } from "lucide-react";
-import { CarrierLogo } from "@components/common/carrier-logos";
-import type { ServiceDetail } from "@/lib/service-details";
-import { BUSINESS } from "@/lib/site-data";
+import Image from "next/image";
+import Link from "next/link";
 
 export default function ServiceHero({ service }: { service: ServiceDetail }) {
   const isDHL = service.carrierType === "dhl" || service.slug.includes("dhl");
@@ -27,21 +24,9 @@ export default function ServiceHero({ service }: { service: ServiceDetail }) {
     service.shortTitle ||
     service.title.split(" in ")[0];
 
-  const cutoffTime =
-    service.todayCutoff?.expressTime ||
-    (isDHL ? "5:30 PM" : isFedEx ? "6:00 PM" : isUPS ? "5:30 PM" : "Confirmed Daily Cutoff");
+  const cutoffTime = service.todayCutoff?.expressTime || "";
 
-  const quoteLabel =
-    service.ctaQuoteLabel ||
-    (isDHL
-      ? "Get a DHL Shipping Quote"
-      : isFedEx
-        ? "Get a FedEx Shipping Quote"
-        : isUPS
-          ? "Get a UPS Shipping Quote"
-          : isCarrier
-            ? "Get a Shipping Quote"
-            : `Get a Quote`);
+  const quoteLabel = service.ctaQuoteLabel || "";
 
   const quoteHref = "/contact-us";
 
@@ -131,9 +116,11 @@ export default function ServiceHero({ service }: { service: ServiceDetail }) {
               ) : (
                 <Award className="h-3.5 w-3.5 text-accent" />
               )}
-              <span className="text-[11px] font-black uppercase tracking-wider text-primary-dark">
-                {service.eyebrow}
-              </span>
+              {service.eyebrow && (
+                <span className="text-[11px] font-black uppercase tracking-wider text-primary-dark">
+                  {service.eyebrow}
+                </span>
+              )}
             </div>
 
             {/* H1 Heading */}
@@ -142,9 +129,11 @@ export default function ServiceHero({ service }: { service: ServiceDetail }) {
             </h1>
 
             {/* Subheading */}
-            <p className="mt-3.5 text-base sm:text-lg font-medium text-muted leading-relaxed max-w-2xl">
-              {service.subheadline}
-            </p>
+            {service.subheadline && (
+              <p className="mt-3.5 text-base sm:text-lg font-medium text-muted leading-relaxed max-w-2xl">
+                {service.subheadline}
+              </p>
+            )}
 
             {/* Quick Information Badges */}
             <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs font-semibold text-secondary">
@@ -167,17 +156,19 @@ export default function ServiceHero({ service }: { service: ServiceDetail }) {
                 ))
               ) : isCarrier ? (
                 <>
-                  <div className="inline-flex items-center gap-2 rounded-xl border border-border/90 bg-surface px-3 py-1.5 shadow-2xs hover:border-accent/40 transition-colors">
-                    <span className="relative flex h-2 w-2" aria-hidden="true">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75"></span>
-                      <span className="relative inline-flex h-2 w-2 rounded-full bg-accent"></span>
-                    </span>
-                    <Clock className="h-3.5 w-3.5 text-accent shrink-0" aria-hidden="true" />
-                    <span>
-                      Today&apos;s Express Cutoff:{" "}
-                      <strong className="font-black text-primary-dark">{cutoffTime}</strong>
-                    </span>
-                  </div>
+                  {cutoffTime && (
+                    <div className="inline-flex items-center gap-2 rounded-xl border border-border/90 bg-surface px-3 py-1.5 shadow-2xs hover:border-accent/40 transition-colors">
+                      <span className="relative flex h-2 w-2" aria-hidden="true">
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75"></span>
+                        <span className="relative inline-flex h-2 w-2 rounded-full bg-accent"></span>
+                      </span>
+                      <Clock className="h-3.5 w-3.5 text-accent shrink-0" aria-hidden="true" />
+                      <span>
+                        Today&apos;s Express Cutoff:{" "}
+                        <strong className="font-black text-primary-dark">{cutoffTime}</strong>
+                      </span>
+                    </div>
+                  )}
 
                   <div className="inline-flex items-center gap-2 rounded-xl border border-border/90 bg-surface px-3 py-1.5 shadow-2xs hover:border-success/40 transition-colors">
                     <PackageCheck className="h-3.5 w-3.5 text-success shrink-0" aria-hidden="true" />
@@ -208,36 +199,38 @@ export default function ServiceHero({ service }: { service: ServiceDetail }) {
             </div>
 
             {/* CTA Button */}
-            <div className="mt-6 flex flex-wrap items-center gap-3.5 sm:gap-4">
-              <Link
-                href={quoteHref}
-                id="hero-primary-cta"
-                className="group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-white shadow-xs transition-all duration-200 hover:bg-primary-dark hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
-              >
-                <span>{quoteLabel}</span>
-                <ArrowRight className="h-4 w-4 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-0.5" />
-              </Link>
-            </div>
+            {quoteLabel && (
+              <div className="mt-6 flex flex-wrap items-center gap-3.5 sm:gap-4">
+                <Link
+                  href={quoteHref}
+                  id="hero-primary-cta"
+                  className="group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-white shadow-xs transition-all duration-200 hover:bg-primary-dark hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+                >
+                  <span>{quoteLabel}</span>
+                  <ArrowRight className="h-4 w-4 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-0.5" />
+                </Link>
+              </div>
+            )}
           </div>
 
           {/* Right Column: Hero Visual Showcase Card */}
-          <div className="lg:col-span-5 xl:col-span-5">
-            <div className="relative overflow-hidden rounded-3xl border border-border/90 bg-surface shadow-[var(--shadow-card-hover)] transition-all duration-300">
-              <div className="relative aspect-[4/3] w-full sm:aspect-[16/11]">
-                <Image
-                  src={service.heroImage}
-                  alt={service.headline}
-                  fill
-                  priority
-                  sizes="(min-width: 1280px) 520px, (min-width: 1024px) 440px, 100vw"
-                  className="object-cover object-center"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/85 via-primary-dark/25 to-transparent" />
-
-
+          {service.heroImage && (
+            <div className="lg:col-span-5 xl:col-span-5">
+              <div className="relative overflow-hidden rounded-3xl border border-border/90 bg-surface shadow-[var(--shadow-card-hover)] transition-all duration-300">
+                <div className="relative aspect-[4/3] w-full sm:aspect-[16/11]">
+                  <Image
+                    src={service.heroImage}
+                    alt={service.headline || service.title}
+                    fill
+                    priority
+                    sizes="(min-width: 1280px) 520px, (min-width: 1024px) 440px, 100vw"
+                    className="object-cover object-center"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/85 via-primary-dark/25 to-transparent" />
+                </div>
               </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
     </section>

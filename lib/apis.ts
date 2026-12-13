@@ -856,7 +856,7 @@ function mapSanityToDigitalMarketingService(
     solutions: {
       eyebrow: doc.solutionsEyebrow || baseFallback?.solutions.eyebrow || "Our Solutions",
       heading: doc.solutionsHeading || baseFallback?.solutions.heading || "Engineered for Results",
-      description: doc.solutionsDescription || baseFallback?.solutions.description,
+      description: doc.solutionsDescription?.trim() || undefined,
       ctaText: doc.solutionsCtaText || baseFallback?.solutions.ctaText || "REQUEST A CUSTOM PROPOSAL",
       ctaHref: doc.solutionsCtaHref || baseFallback?.solutions.ctaHref || `/contact-us?service=${cleanSlug}-usa`,
       items: (doc.solutionItems && doc.solutionItems.length > 0)
@@ -882,7 +882,7 @@ function mapSanityToDigitalMarketingService(
       ? {
         eyebrow: doc.platformsEyebrow || baseFallback?.platforms?.eyebrow || "Social Media Platforms We Manage",
         heading: doc.platformsHeading || baseFallback?.platforms?.heading || "Choose the platforms for your audience",
-        description: doc.platformsDescription || baseFallback?.platforms?.description,
+        description: doc.platformsDescription?.trim() || undefined,
         items: doc.platformsList.map((pl: any, idx: number) => {
           const matchedFallback =
             baseFallback?.platforms?.items?.find(
@@ -903,7 +903,7 @@ function mapSanityToDigitalMarketingService(
     process: {
       eyebrow: doc.processEyebrow || baseFallback?.process?.eyebrow || "Our Process",
       heading: doc.processHeading || baseFallback?.process?.heading || "How We Drive Results",
-      subtitle: doc.processSubtitle || baseFallback?.process?.subtitle,
+      subtitle: doc.processSubtitle?.trim() || undefined,
       steps: (doc.processSteps && doc.processSteps.length > 0)
         ? doc.processSteps.map((pr: any) => ({
           step: pr.step,
@@ -916,7 +916,7 @@ function mapSanityToDigitalMarketingService(
     industries: {
       eyebrow: doc.industriesEyebrow || baseFallback?.industries?.eyebrow || "Industries We Serve",
       heading: doc.industriesHeading || baseFallback?.industries?.heading || "Tailored Industry Expertise",
-      description: doc.industriesDescription || baseFallback?.industries?.description || "",
+      description: doc.industriesDescription?.trim() || "",
       items: (doc.industryItems && doc.industryItems.length > 0)
         ? doc.industryItems.map((ind: any, idx: number) => {
           const matchedFallback =
@@ -958,9 +958,9 @@ function mapSanityToDigitalMarketingService(
       eyebrow: doc.whyChooseEyebrow || baseFallback?.whyChooseUs?.eyebrow || "Why Choose Us",
       heading: doc.whyChooseHeading || baseFallback?.whyChooseUs?.heading || "The Trusted Choice",
       subtitle:
-        doc.whyChooseDescription ||
-        doc.whyChooseSubtitle ||
-        baseFallback?.whyChooseUs?.subtitle,
+        doc.whyChooseDescription?.trim() ||
+        doc.whyChooseSubtitle?.trim() ||
+        undefined,
       ctaText: doc.whyChooseCtaText || baseFallback?.whyChooseUs?.ctaText,
       ctaHref: doc.whyChooseCtaHref || baseFallback?.whyChooseUs?.ctaHref,
       points: (doc.whyChoosePoints && doc.whyChoosePoints.length > 0)
@@ -974,7 +974,7 @@ function mapSanityToDigitalMarketingService(
     testimonials: {
       eyebrow: doc.testimonialsEyebrow || baseFallback?.testimonials?.eyebrow || "Client Testimonials",
       heading: doc.testimonialsHeading || baseFallback?.testimonials?.heading || "What Our Clients Say",
-      description: doc.testimonialsDescription || baseFallback?.testimonials?.description,
+      description: doc.testimonialsDescription?.trim() || undefined,
       items: (doc.testimonialsList && doc.testimonialsList.length > 0)
         ? doc.testimonialsList.map((t: any) => ({
           quote: t.quote,
@@ -990,7 +990,7 @@ function mapSanityToDigitalMarketingService(
     faqs: {
       eyebrow: doc.faqsEyebrow || baseFallback?.faqs?.eyebrow || "FAQs",
       heading: doc.faqsHeading || baseFallback?.faqs?.heading || "Frequently Asked Questions",
-      description: doc.faqsDescription || baseFallback?.faqs?.description,
+      description: doc.faqsDescription?.trim() || undefined,
       items: (doc.faqsList && doc.faqsList.length > 0)
         ? doc.faqsList
         : (baseFallback?.faqs?.items || []),
@@ -1685,7 +1685,7 @@ export async function getShippingMailingServiceBySlug(
       return fallback || null;
     }
 
-    return mapSanityToShippingMailingService(doc, fallback);
+    return mapSanityToShippingMailingService(doc);
   } catch (error) {
     console.error(`Error fetching service for "${slug}":`, error);
     return fallback || null;
@@ -1693,66 +1693,61 @@ export async function getShippingMailingServiceBySlug(
 }
 export const getServiceBySlug = getShippingMailingServiceBySlug;
 
-function mapSanityToShippingMailingService(
-  doc: any,
-  baseFallback?: ServiceDetail
-): ServiceDetail {
-  const cleanSlug = doc.slug?.current || baseFallback?.slug || "";
+function mapSanityToShippingMailingService(doc: any): ServiceDetail {
+  const cleanSlug = doc.slug?.current || "";
 
   // Paragraphs
   const introParagraphs = doc.aboutDescription
     ? doc.aboutDescription.split(/\n\s*\n/).map((p: string) => p.trim()).filter(Boolean)
-    : (doc.introParagraphs && doc.introParagraphs.length > 0 ? doc.introParagraphs : (baseFallback?.introParagraphs || []));
+    : (doc.introParagraphs && doc.introParagraphs.length > 0 ? doc.introParagraphs : []);
 
   // Highlights
   const keyHighlights = doc.keyHighlights && doc.keyHighlights.length > 0
-    ? doc.keyHighlights.map((hl: any, idx: number) => ({
-      title: hl.title || baseFallback?.keyHighlights?.[idx]?.title || "",
-      description: hl.description || baseFallback?.keyHighlights?.[idx]?.description || "",
-      icon: baseFallback?.keyHighlights?.[idx]?.icon || "check",
+    ? doc.keyHighlights.map((hl: any) => ({
+      title: hl.title || "",
+      description: hl.description || "",
+      icon: hl.icon || "check",
       iconUrl: resolveSanityUrl(hl.iconImage),
       badge: hl.badge || undefined,
       footerText: hl.footerText || undefined,
     }))
-    : (baseFallback?.keyHighlights || []);
+    : [];
 
   // Services list
   const servicesList = doc.servicesList && doc.servicesList.length > 0
     ? doc.servicesList
       .filter((tier: any) => tier != null)
-      .map((tier: any, idx: number) => ({
-        name: tier?.name || baseFallback?.servicesList?.[idx]?.name || "",
+      .map((tier: any) => ({
+        name: tier?.name || "",
         badge: tier?.badge || undefined,
-        description: tier?.description || baseFallback?.servicesList?.[idx]?.description || "",
+        description: tier?.description || "",
         speed: tier?.speed?.trim() || "",
-        featured: tier?.featured ?? baseFallback?.servicesList?.[idx]?.featured ?? false,
-        price: tier?.price || baseFallback?.servicesList?.[idx]?.price,
-        ctaLabel: tier?.ctaLabel || baseFallback?.servicesList?.[idx]?.ctaLabel,
+        featured: tier?.featured ?? false,
+        price: tier?.price || undefined,
+        ctaLabel: tier?.ctaLabel || undefined,
       }))
-    : (baseFallback?.servicesList || []);
+    : [];
 
   // Shippable categories
   const shippableCategories = doc.shippableCategories && doc.shippableCategories.length > 0
     ? doc.shippableCategories
       .filter((cat: any) => cat != null)
-      .map((cat: any, idx: number) => ({
-        categoryName: cat?.categoryName || baseFallback?.shippableCategories?.[idx]?.categoryName || "",
+      .map((cat: any) => ({
+        categoryName: cat?.categoryName || "",
         badge: cat?.badge || undefined,
-        icon: baseFallback?.shippableCategories?.[idx]?.icon || "package",
+        icon: cat?.icon || "package",
         iconUrl: resolveSanityUrl(cat?.iconImage),
-        items: Array.isArray(cat?.items) && cat.items.length > 0
-          ? cat.items
-          : (baseFallback?.shippableCategories?.[idx]?.items || []),
+        items: Array.isArray(cat?.items) && cat.items.length > 0 ? cat.items : [],
       }))
-    : (baseFallback?.shippableCategories || []);
+    : [];
 
   // Destinations list
   const destinationsList = doc.destinationsList && doc.destinationsList.length > 0
     ? doc.destinationsList
       .filter((d: any) => d != null)
-      .map((d: any, idx: number) => ({
-        name: d?.region || d?.name || `Destination ${idx + 1}`,
-        region: d?.region || d?.name,
+      .map((d: any) => ({
+        name: d?.region || d?.name || "",
+        region: d?.region || d?.name || "",
         subtitle: d?.subtitle,
         speed: d?.speed,
         description: d?.description || "",
@@ -1761,7 +1756,7 @@ function mapSanityToShippingMailingService(
         badge: d?.speed || d?.badge || undefined,
         popularDestinations: d?.popularDestinations || [],
       }))
-    : (baseFallback?.destinationsList || undefined);
+    : undefined;
 
   // Cutoff Cards
   const cutoffCards = doc.cutoffCards && doc.cutoffCards.length > 0
@@ -1775,7 +1770,7 @@ function mapSanityToShippingMailingService(
         footerText: c?.footerText,
         iconUrl: resolveSanityUrl(c?.iconImage),
       }))
-    : (baseFallback?.cutoffCards || undefined);
+    : undefined;
 
   // Process steps
   const processSteps = doc.processSteps && doc.processSteps.length > 0
@@ -1788,7 +1783,7 @@ function mapSanityToShippingMailingService(
         badge: step?.badge || undefined,
         iconUrl: resolveSanityUrl(step?.iconImage),
       }))
-    : (baseFallback?.processSteps || undefined);
+    : undefined;
 
   // Requirements items
   const requirementsItems = doc.requirementsItems && doc.requirementsItems.length > 0
@@ -1801,7 +1796,7 @@ function mapSanityToShippingMailingService(
           iconUrl: resolveSanityUrl(item?.iconImage) || item?.iconUrl,
         };
       })
-    : (baseFallback?.requirementsItems || undefined);
+    : undefined;
 
   // Why choose items
   const whyChooseItems = doc.whyChooseItems && doc.whyChooseItems.length > 0
@@ -1811,12 +1806,10 @@ function mapSanityToShippingMailingService(
         title: item?.title || "",
         description: item?.description || "",
       }))
-    : (baseFallback?.whyChooseItems || undefined);
+    : undefined;
 
   // FAQs
-  const faqs = doc.faqs && doc.faqs.length > 0
-    ? doc.faqs
-    : (baseFallback?.faqs || []);
+  const faqs = doc.faqs && doc.faqs.length > 0 ? doc.faqs : [];
 
   const category =
     doc._type === "packingService"
@@ -1825,28 +1818,28 @@ function mapSanityToShippingMailingService(
         ? "Printing & Document Services"
         : doc._type === "businessPersonalService"
           ? "Business & Personal Services"
-          : (baseFallback?.category || "Shipping & Mailing");
+          : "Shipping & Mailing";
 
-  const carrierType = (doc.carrierType || baseFallback?.carrierType || (category === "Shipping & Mailing" ? "dhl" : "office")) as ServiceDetail["carrierType"];
+  const carrierType = (doc.carrierType || (category === "Shipping & Mailing" ? "dhl" : "office")) as ServiceDetail["carrierType"];
 
   return {
     slug: cleanSlug,
     carrierType,
     category,
-    title: doc.title || baseFallback?.title || "Shipping & Mailing Service",
-    shortTitle: doc.title?.split(" in ")[0] || baseFallback?.shortTitle || "Shipping",
-    breadcrumbTitle: doc.title?.split(" in ")[0] || baseFallback?.breadcrumbTitle || "Shipping",
-    headline: doc.headline || baseFallback?.headline || doc.title || "",
-    subheadline: doc.subheadline || baseFallback?.subheadline || "",
-    eyebrow: doc.eyebrow || baseFallback?.eyebrow || "Authorized Shipping Center",
-    heroImage: resolveSanityUrl(doc.heroImage) || baseFallback?.heroImage || "/images/slider3.jpg",
-    heroBadge: doc.heroBadge || doc.eyebrow || baseFallback?.heroBadge || "",
-    quickPerks: doc.quickPerks?.length ? doc.quickPerks : baseFallback?.quickPerks,
-    ctaQuoteLabel: doc.ctaQuoteLabel || baseFallback?.ctaQuoteLabel,
-    showHero: doc.showHero ?? baseFallback?.showHero ?? true,
+    title: doc.title || "",
+    shortTitle: doc.title ? doc.title.split(" in ")[0] : "",
+    breadcrumbTitle: doc.title ? doc.title.split(" in ")[0] : "",
+    headline: doc.headline || doc.title || "",
+    subheadline: doc.subheadline || "",
+    eyebrow: doc.eyebrow || "",
+    heroImage: resolveSanityUrl(doc.heroImage) || "",
+    heroBadge: doc.heroBadge || doc.eyebrow || "",
+    quickPerks: doc.quickPerks?.length ? doc.quickPerks : [],
+    ctaQuoteLabel: doc.ctaQuoteLabel || "",
+    showHero: doc.showHero ?? true,
     showOverview: doc.showOverview ?? true,
-    overviewEyebrow: doc.overviewEyebrow || undefined,
-    overviewHeading: doc.overviewHeading || undefined,
+    overviewEyebrow: doc.overviewEyebrow || "",
+    overviewHeading: doc.overviewHeading || "",
     overviewParagraphs: Array.isArray(doc.overviewParagraph) && doc.overviewParagraph.length > 0
       ? [doc.overviewParagraph]
       : doc.overviewParagraph
@@ -1856,69 +1849,69 @@ function mapSanityToShippingMailingService(
             .filter(Boolean)
         : undefined,
     overviewImage: resolveSanityUrl(doc.overviewImage),
-    overviewImageAlt: doc.overviewImage?.alt || undefined,
-    showAbout: doc.showAbout ?? baseFallback?.showAbout ?? true,
-    aboutLabel: doc.aboutLabel || baseFallback?.aboutLabel,
-    aboutTitle: doc.aboutTitle || baseFallback?.aboutTitle,
-    aboutDescription: doc.aboutDescription,
+    overviewImageAlt: doc.overviewImage?.alt || "",
+    showAbout: doc.showAbout ?? true,
+    aboutLabel: doc.aboutLabel || "",
+    aboutTitle: doc.aboutTitle || "",
+    aboutDescription: doc.aboutDescription || "",
     introParagraphs,
     keyHighlights,
-    showServicesOffered: doc.showServicesOffered ?? baseFallback?.showServicesOffered ?? true,
-    servicesOfferedLabel: doc.servicesOfferedLabel || baseFallback?.servicesOfferedLabel,
-    servicesOfferedTitle: doc.servicesOfferedTitle || baseFallback?.servicesOfferedTitle || "Carrier Services Offered",
-    servicesOfferedSubtitle: doc.servicesOfferedSubtitle || baseFallback?.servicesOfferedSubtitle || "",
+    showServicesOffered: doc.showServicesOffered ?? true,
+    servicesOfferedLabel: doc.servicesOfferedLabel || "",
+    servicesOfferedTitle: doc.servicesOfferedTitle || "",
+    servicesOfferedSubtitle: doc.servicesOfferedSubtitle?.trim() || undefined,
     servicesList,
-    servicesCtaLabel: doc.servicesCtaLabel || baseFallback?.servicesCtaLabel,
-    showShippableItems: doc.showShippableItems ?? baseFallback?.showShippableItems ?? true,
-    shippableItemsLabel: doc.shippableItemsLabel || baseFallback?.shippableItemsLabel,
-    shippableItemsTitle: doc.shippableItemsTitle || baseFallback?.shippableItemsTitle || "What We Ship",
-    shippableItemsSubtitle: doc.shippableItemsSubtitle || baseFallback?.shippableItemsSubtitle || "",
+    servicesCtaLabel: doc.servicesCtaLabel || "",
+    showShippableItems: doc.showShippableItems ?? true,
+    shippableItemsLabel: doc.shippableItemsLabel || "",
+    shippableItemsTitle: doc.shippableItemsTitle || "",
+    shippableItemsSubtitle: doc.shippableItemsSubtitle?.trim() || undefined,
     shippableCategories,
     shippableImportantNotice: doc.shippableImportantNotice?.trim() || undefined,
-    showDestinations: doc.showDestinations ?? (category === "Shipping & Mailing" ? (baseFallback?.showDestinations ?? true) : false),
-    destinationsLabel: doc.destinationsLabel || baseFallback?.destinationsLabel,
-    destinationsTitle: doc.destinationsTitle || baseFallback?.destinationsTitle,
-    destinationsSubtitle: doc.destinationsSubtitle || baseFallback?.destinationsSubtitle,
+    showDestinations: doc.showDestinations ?? (category === "Shipping & Mailing"),
+    destinationsLabel: doc.destinationsLabel || "",
+    destinationsTitle: doc.destinationsTitle || "",
+    destinationsSubtitle: doc.destinationsSubtitle?.trim() || undefined,
     destinationsFooterText: doc.destinationsFooterText?.trim() || undefined,
-    destinationsCtaLabel: doc.destinationsCtaLabel || baseFallback?.destinationsCtaLabel,
+    destinationsCtaLabel: doc.destinationsCtaLabel || "",
     destinationsList,
-    showRequirements: doc.showRequirements ?? baseFallback?.showRequirements ?? true,
-    requirementsLabel: doc.requirementsLabel || baseFallback?.requirementsLabel,
-    requirementsTitle: doc.requirementsTitle || baseFallback?.requirementsTitle,
-    requirementsSubtitle: doc.requirementsSubtitle || baseFallback?.requirementsSubtitle,
+    showRequirements: doc.showRequirements ?? true,
+    requirementsLabel: doc.requirementsLabel || "",
+    requirementsTitle: doc.requirementsTitle || "",
+    requirementsSubtitle: doc.requirementsSubtitle?.trim() || undefined,
     requirementsItems,
     requirementsNotice: doc.requirementsNotice?.trim() || undefined,
-    showProcess: doc.showProcess ?? baseFallback?.showProcess ?? true,
-    processLabel: doc.processLabel || baseFallback?.processLabel,
-    processTitle: doc.processTitle || baseFallback?.processTitle,
-    processSubtitle: doc.processSubtitle || baseFallback?.processSubtitle,
+    showProcess: doc.showProcess ?? true,
+    processLabel: doc.processLabel || "",
+    processTitle: doc.processTitle || "",
+    processSubtitle: doc.processSubtitle?.trim() || undefined,
     processSteps,
-    showCutoffTracking: doc.showCutoffTracking ?? (category === "Shipping & Mailing" ? (baseFallback?.showCutoffTracking ?? true) : false),
-    cutoffTrackingLabel: doc.cutoffTrackingLabel || baseFallback?.cutoffTrackingLabel,
-    cutoffTrackingTitle: doc.cutoffTrackingTitle || baseFallback?.cutoffTrackingTitle,
-    cutoffTrackingSubtitle: doc.cutoffTrackingSubtitle || baseFallback?.cutoffTrackingSubtitle,
-    cutoffTrackingCtaLabel: doc.cutoffTrackingCtaLabel || baseFallback?.cutoffTrackingCtaLabel,
-    cutoffTrackingCtaHref: doc.cutoffTrackingCtaHref || baseFallback?.cutoffTrackingCtaHref,
-    trackingPlaceholder: doc.trackingPlaceholder || baseFallback?.trackingPlaceholder,
+    showCutoffTracking: doc.showCutoffTracking ?? (category === "Shipping & Mailing"),
+    cutoffTrackingLabel: doc.cutoffTrackingLabel || "",
+    cutoffTrackingTitle: doc.cutoffTrackingTitle || "",
+    cutoffTrackingSubtitle: doc.cutoffTrackingSubtitle?.trim() || undefined,
+    cutoffTrackingCtaLabel: doc.cutoffTrackingCtaLabel || "",
+    cutoffTrackingCtaHref: doc.cutoffTrackingCtaHref || "",
+    trackingPlaceholder: doc.trackingPlaceholder || "",
     cutoffCards,
-    showWhyChoose: doc.showWhyChoose ?? baseFallback?.showWhyChoose ?? true,
-    whyChooseLabel: doc.whyChooseLabel || baseFallback?.whyChooseLabel,
-    whyChooseTitle: doc.whyChooseTitle || baseFallback?.whyChooseTitle,
-    whyChooseSubtitle: doc.whyChooseSubtitle || baseFallback?.whyChooseSubtitle,
+    showWhyChoose: doc.showWhyChoose ?? true,
+    whyChooseLabel: doc.whyChooseLabel || "",
+    whyChooseTitle: doc.whyChooseTitle || "",
+    whyChooseSubtitle: doc.whyChooseSubtitle?.trim() || undefined,
     whyChooseItems,
-    showFaqs: doc.showFaqs ?? baseFallback?.showFaqs ?? true,
-    faqEyebrow: doc.faqEyebrow || baseFallback?.faqEyebrow,
-    faqHeading: doc.faqHeading || baseFallback?.faqHeading,
-    faqDescription: doc.faqDescription || baseFallback?.faqDescription,
+    showFaqs: doc.showFaqs ?? true,
+    faqEyebrow: doc.faqEyebrow || "",
+    faqHeading: doc.faqHeading || "",
+    faqDescription: doc.faqDescription?.trim() || undefined,
     faqs,
-    showFinalCta: doc.showFinalCta ?? baseFallback?.showFinalCta ?? true,
-    finalCtaTag: doc.finalCtaTag || baseFallback?.finalCtaTag,
-    finalCtaTitle: doc.finalCtaTitle || baseFallback?.finalCtaTitle,
-    finalCtaDescription: doc.finalCtaDescription || baseFallback?.finalCtaDescription,
-    finalCtaButtonLabel: doc.finalCtaButtonLabel || baseFallback?.finalCtaButtonLabel,
-    finalCtaButtonHref: baseFallback?.finalCtaButtonHref || "/#services",
-    todayCutoff: baseFallback?.todayCutoff,
-    metaTitle: doc.metaTitle || undefined,
-    metaDescription: doc.metaDescription || undefined,
+    showFinalCta: doc.showFinalCta ?? true,
+    finalCtaTag: doc.finalCtaTag || "",
+    finalCtaTitle: doc.finalCtaTitle || "",
+    finalCtaDescription: doc.finalCtaDescription || "",
+    finalCtaButtonLabel: doc.finalCtaButtonLabel || "",
+    finalCtaButtonHref: doc.finalCtaButtonHref || "",
+    todayCutoff: undefined,
+    metaTitle: doc.metaTitle || "",
+    metaDescription: doc.metaDescription || "",
   };
 }

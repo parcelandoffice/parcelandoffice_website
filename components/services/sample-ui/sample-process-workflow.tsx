@@ -7,11 +7,9 @@ export default function SampleProcessWorkflow({
 }: {
   service: ServiceDetail;
 }) {
-  const label = service.processLabel || "HOW IT WORKS";
-  const title = service.processTitle || "Our Simple Four-Step In-Store Process";
-  const subtitle =
-    service.processSubtitle ||
-    "Fast, accurate, and completely stress-free service from our certified team in Odenton.";
+  const label = service.processLabel || "";
+  const title = service.processTitle || "";
+  const subtitle = service.processSubtitle;
 
   const defaultSteps = [
     {

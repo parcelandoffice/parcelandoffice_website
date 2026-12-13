@@ -13,27 +13,29 @@ export default function ServiceFaq({ service }: { service: ServiceDetail }) {
 
   if (!service.faqs || service.faqs.length === 0) return null;
 
-  const eyebrow = service.faqEyebrow || "Help & Answers";
-  const heading = service.faqHeading || "Frequently Asked Questions";
-  const description =
-    service.faqDescription ||
-    "Got questions about drop-offs, pickup deadlines, or boxes? Here is what you need to know:";
+  const eyebrow = service.faqEyebrow || "";
+  const heading = service.faqHeading || "";
+  const description = service.faqDescription;
 
   return (
     <section id="faqs" aria-labelledby="service-faq-heading" className="mt-10 sm:mt-18 relative">
       {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto">
-        <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1 text-xs font-black uppercase tracking-wider text-accent shadow-2xs">
-          <HelpCircle className="h-3.5 w-3.5 text-accent-dark" aria-hidden="true" />
-          <span>{eyebrow}</span>
-        </div>
+        {eyebrow && (
+          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1 text-xs font-black uppercase tracking-wider text-accent shadow-2xs">
+            <HelpCircle className="h-3.5 w-3.5 text-accent-dark" aria-hidden="true" />
+            <span>{eyebrow}</span>
+          </div>
+        )}
 
-        <h2
-          id="service-faq-heading"
-          className="font-display mt-3 text-3xl font-black tracking-tight text-primary-dark sm:text-4xl"
-        >
-          {heading}
-        </h2>
+        {heading && (
+          <h2
+            id="service-faq-heading"
+            className="font-display mt-3 text-3xl font-black tracking-tight text-primary-dark sm:text-4xl"
+          >
+            {heading}
+          </h2>
+        )}
 
         {description && (
           <p className="mt-3 text-base sm:text-lg text-muted leading-relaxed">

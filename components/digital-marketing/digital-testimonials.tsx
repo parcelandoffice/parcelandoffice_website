@@ -42,9 +42,11 @@ export default function DigitalTestimonials({ service }: DigitalTestimonialsProp
             {testimonials.heading || "What Our Clients Say"}
           </h2>
 
-          <p className="mt-3.5 text-base sm:text-lg text-muted max-w-2xl mx-auto leading-relaxed">
-            {testimonials.description || "Build trust with authentic feedback from businesses we've worked with."}
-          </p>
+          {testimonials.description && (
+            <p className="mt-3.5 text-base sm:text-lg text-muted max-w-2xl mx-auto leading-relaxed">
+              {testimonials.description}
+            </p>
+          )}
         </div>
 
         {/* Testimonials Grid */}

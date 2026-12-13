@@ -21,21 +21,13 @@ export default function ServiceCutoffTracking({
   const [trackingNumber, setTrackingNumber] = useState("");
   const isDHL = service.carrierType === "dhl" || service.slug.includes("dhl");
 
-  const sectionLabel = service.cutoffTrackingLabel || "CUTOFF TIMES & TRACKING";
-  const sectionTitle =
-    service.cutoffTrackingTitle || "Know Your Shipping Cutoff and Track Your Package";
-  const sectionSubtitle =
-    service.cutoffTrackingSubtitle ||
-    "Planning your shipment around the daily pickup schedule can help you prepare for dispatch. Actual pickup times, carrier acceptance, transit estimates, and delivery dates may vary.";
-  const ctaLabel =
-    service.cutoffTrackingCtaLabel || (isDHL ? "Track Your DHL Shipment" : "Track Your Shipment");
-  const defaultTrackingUrl =
-    service.cutoffTrackingCtaHref ||
-    "https://www.dhl.com/us-en/home/tracking/tracking-express.html";
+  const sectionLabel = service.cutoffTrackingLabel || "";
+  const sectionTitle = service.cutoffTrackingTitle || "";
+  const sectionSubtitle = service.cutoffTrackingSubtitle;
+  const ctaLabel = service.cutoffTrackingCtaLabel || "";
+  const defaultTrackingUrl = service.cutoffTrackingCtaHref || "";
 
-  const cutoffTime =
-    service.todayCutoff?.expressTime ||
-    (isDHL ? "5:30 PM (Mon – Fri)" : "Daily Scheduled Pickup");
+  const cutoffTime = service.todayCutoff?.expressTime || "";
 
   const handleTrackSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -62,21 +54,27 @@ export default function ServiceCutoffTracking({
     >
       {/* Header */}
       <div className="mx-auto max-w-3xl text-center">
-        <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1 text-xs font-black uppercase tracking-wider text-accent shadow-2xs">
-          <Clock className="h-3.5 w-3.5 text-accent-dark" aria-hidden="true" />
-          <span>{sectionLabel}</span>
-        </div>
+        {sectionLabel && (
+          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1 text-xs font-black uppercase tracking-wider text-accent shadow-2xs">
+            <Clock className="h-3.5 w-3.5 text-accent-dark" aria-hidden="true" />
+            <span>{sectionLabel}</span>
+          </div>
+        )}
 
-        <h2
-          id="cutoff-tracking-heading"
-          className="font-display mt-3 text-2xl font-black tracking-tight text-primary-dark sm:text-3xl lg:text-4xl"
-        >
-          {sectionTitle}
-        </h2>
+        {sectionTitle && (
+          <h2
+            id="cutoff-tracking-heading"
+            className="font-display mt-3 text-2xl font-black tracking-tight text-primary-dark sm:text-3xl lg:text-4xl"
+          >
+            {sectionTitle}
+          </h2>
+        )}
 
-        <p className="mt-2 text-sm sm:text-base leading-relaxed text-muted font-medium">
-          {sectionSubtitle}
-        </p>
+        {sectionSubtitle && (
+          <p className="mt-2 text-sm sm:text-base leading-relaxed text-muted font-medium">
+            {sectionSubtitle}
+          </p>
+        )}
       </div>
 
       {/* 3 Information Cards Grid */}
@@ -257,7 +255,7 @@ export default function ServiceCutoffTracking({
               htmlFor="tracking-input-field"
               className="block text-xs font-bold uppercase tracking-wider text-primary-dark mb-1.5"
             >
-              Have a {service.shortTitle || "package"} tracking number?
+              Have a {service.shortTitle || ""} tracking number?
             </label>
             <div className="relative">
               <input
@@ -265,21 +263,23 @@ export default function ServiceCutoffTracking({
                 type="text"
                 value={trackingNumber}
                 onChange={(e) => setTrackingNumber(e.target.value)}
-                placeholder={service.trackingPlaceholder || "Enter your tracking number..."}
+                placeholder={service.trackingPlaceholder || ""}
                 className="w-full rounded-xl border border-border bg-surface px-4 py-2.5 text-xs sm:text-sm text-foreground placeholder:text-muted focus:border-accent focus:outline-hidden focus:ring-2 focus:ring-accent/20 shadow-2xs"
               />
             </div>
           </div>
 
-          <div className="flex items-center gap-2 self-stretch sm:self-end">
-            <button
-              type="submit"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-white shadow-xs transition-all duration-200 hover:bg-primary-dark hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
-            >
-              <span>{ctaLabel}</span>
-              <ExternalLink className="h-3.5 w-3.5" />
-            </button>
-          </div>
+          {ctaLabel && (
+            <div className="flex items-center gap-2 self-stretch sm:self-end">
+              <button
+                type="submit"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-white shadow-xs transition-all duration-200 hover:bg-primary-dark hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+              >
+                <span>{ctaLabel}</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          )}
         </form>
       </div>
     </section>

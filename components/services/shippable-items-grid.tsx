@@ -26,15 +26,7 @@ const ICON_MAP: Record<string, LucideIcon> = {
 };
 
 export default function ShippableItemsGrid({ service }: { service: ServiceDetail }) {
-  const sectionLabel =
-    service.shippableItemsLabel ||
-    (service.category === "Packing"
-      ? "WHAT WE PACK"
-      : service.category === "Printing & Document Services"
-        ? "WHAT WE PRINT"
-        : service.category === "Business & Personal Services"
-          ? "COMMON USES"
-          : "WHAT WE SHIP");
+  const sectionLabel = service.shippableItemsLabel || "";
   const importantNotice = service.shippableImportantNotice?.trim() || undefined;
 
   const gridColsClass =
@@ -49,10 +41,12 @@ export default function ShippableItemsGrid({ service }: { service: ServiceDetail
     >
       {/* Header */}
       <div className="mx-auto max-w-3xl text-center">
-        <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1 text-xs font-black uppercase tracking-wider text-accent shadow-2xs">
-          <Package className="h-3.5 w-3.5 text-accent-dark" aria-hidden="true" />
-          <span>{sectionLabel}</span>
-        </div>
+        {sectionLabel && (
+          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1 text-xs font-black uppercase tracking-wider text-accent shadow-2xs">
+            <Package className="h-3.5 w-3.5 text-accent-dark" aria-hidden="true" />
+            <span>{sectionLabel}</span>
+          </div>
+        )}
 
         <h2
           id="shippable-items-heading"
@@ -61,9 +55,11 @@ export default function ShippableItemsGrid({ service }: { service: ServiceDetail
           {service.shippableItemsTitle}
         </h2>
 
-        <p className="mt-2 text-sm sm:text-base leading-relaxed text-muted font-medium">
-          {service.shippableItemsSubtitle}
-        </p>
+        {service.shippableItemsSubtitle && (
+          <p className="mt-2 text-sm sm:text-base leading-relaxed text-muted font-medium">
+            {service.shippableItemsSubtitle}
+          </p>
+        )}
       </div>
 
       {/* Categorized Shippable Items Cards */}
