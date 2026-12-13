@@ -1693,6 +1693,12 @@ export async function getShippingMailingServiceBySlug(
 }
 export const getServiceBySlug = getShippingMailingServiceBySlug;
 
+function normalizeRichOrString(val: unknown): any {
+  if (Array.isArray(val)) return val.length > 0 ? val : undefined;
+  if (typeof val === "string") return val.trim() || undefined;
+  return undefined;
+}
+
 function mapSanityToShippingMailingService(doc: any): ServiceDetail {
   const cleanSlug = doc.slug?.current || "";
 
@@ -1859,37 +1865,37 @@ function mapSanityToShippingMailingService(doc: any): ServiceDetail {
     showServicesOffered: doc.showServicesOffered ?? true,
     servicesOfferedLabel: doc.servicesOfferedLabel || "",
     servicesOfferedTitle: doc.servicesOfferedTitle || "",
-    servicesOfferedSubtitle: doc.servicesOfferedSubtitle?.trim() || undefined,
+    servicesOfferedSubtitle: normalizeRichOrString(doc.servicesOfferedSubtitle),
     servicesList,
     servicesCtaLabel: doc.servicesCtaLabel || "",
     showShippableItems: doc.showShippableItems ?? true,
     shippableItemsLabel: doc.shippableItemsLabel || "",
     shippableItemsTitle: doc.shippableItemsTitle || "",
-    shippableItemsSubtitle: doc.shippableItemsSubtitle?.trim() || undefined,
+    shippableItemsSubtitle: normalizeRichOrString(doc.shippableItemsSubtitle),
     shippableCategories,
     shippableImportantNotice: doc.shippableImportantNotice?.trim() || undefined,
     showDestinations: doc.showDestinations ?? (category === "Shipping & Mailing"),
     destinationsLabel: doc.destinationsLabel || "",
     destinationsTitle: doc.destinationsTitle || "",
-    destinationsSubtitle: doc.destinationsSubtitle?.trim() || undefined,
+    destinationsSubtitle: normalizeRichOrString(doc.destinationsSubtitle),
     destinationsFooterText: doc.destinationsFooterText?.trim() || undefined,
     destinationsCtaLabel: doc.destinationsCtaLabel || "",
     destinationsList,
     showRequirements: doc.showRequirements ?? true,
     requirementsLabel: doc.requirementsLabel || "",
     requirementsTitle: doc.requirementsTitle || "",
-    requirementsSubtitle: doc.requirementsSubtitle?.trim() || undefined,
+    requirementsSubtitle: normalizeRichOrString(doc.requirementsSubtitle),
     requirementsItems,
     requirementsNotice: doc.requirementsNotice?.trim() || undefined,
     showProcess: doc.showProcess ?? true,
     processLabel: doc.processLabel || "",
     processTitle: doc.processTitle || "",
-    processSubtitle: doc.processSubtitle?.trim() || undefined,
+    processSubtitle: normalizeRichOrString(doc.processSubtitle),
     processSteps,
     showCutoffTracking: doc.showCutoffTracking ?? (category === "Shipping & Mailing"),
     cutoffTrackingLabel: doc.cutoffTrackingLabel || "",
     cutoffTrackingTitle: doc.cutoffTrackingTitle || "",
-    cutoffTrackingSubtitle: doc.cutoffTrackingSubtitle?.trim() || undefined,
+    cutoffTrackingSubtitle: normalizeRichOrString(doc.cutoffTrackingSubtitle),
     cutoffTrackingCtaLabel: doc.cutoffTrackingCtaLabel || "",
     cutoffTrackingCtaHref: doc.cutoffTrackingCtaHref || "",
     trackingPlaceholder: doc.trackingPlaceholder || "",
@@ -1897,7 +1903,7 @@ function mapSanityToShippingMailingService(doc: any): ServiceDetail {
     showWhyChoose: doc.showWhyChoose ?? true,
     whyChooseLabel: doc.whyChooseLabel || "",
     whyChooseTitle: doc.whyChooseTitle || "",
-    whyChooseSubtitle: doc.whyChooseSubtitle?.trim() || undefined,
+    whyChooseSubtitle: normalizeRichOrString(doc.whyChooseSubtitle),
     whyChooseItems,
     showFaqs: doc.showFaqs ?? true,
     faqEyebrow: doc.faqEyebrow || "",

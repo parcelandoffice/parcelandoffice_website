@@ -1,4 +1,5 @@
 import type { ServiceDetail } from "@/lib/service-details";
+import ServiceSubtitle from "./service-subtitle";
 import {
   Barcode,
   FileText,
@@ -151,11 +152,7 @@ export default async function ServiceProcessSteps({
           </h2>
         )}
 
-        {sectionSubtitle && (
-          <p className="mt-2 text-sm sm:text-base leading-relaxed text-muted font-medium">
-            {sectionSubtitle}
-          </p>
-        )}
+        <ServiceSubtitle value={sectionSubtitle} />
       </div>
 
       {/* Linked 4-Step Interactive Stepper */}
