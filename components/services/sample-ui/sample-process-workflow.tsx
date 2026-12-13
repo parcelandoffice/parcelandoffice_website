@@ -1,6 +1,7 @@
 import React from "react";
 import { Sparkles, ArrowRight, CheckCircle2 } from "lucide-react";
 import type { ServiceDetail } from "@/lib/service-details";
+import ServiceSubtitle from "../service-subtitle";
 
 export default function SampleProcessWorkflow({
   service,
@@ -53,11 +54,7 @@ export default function SampleProcessWorkflow({
             {title}
           </h2>
 
-          {subtitle && (
-            <p className="mt-2 text-sm sm:text-base leading-relaxed text-muted font-medium">
-              {subtitle}
-            </p>
-          )}
+          <ServiceSubtitle value={subtitle} />
         </div>
 
         {/* 4 Steps Grid */}

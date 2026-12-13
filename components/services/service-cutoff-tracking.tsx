@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import type { ServiceDetail } from "@/lib/service-details";
 import { TRACKING_CARRIERS } from "@/lib/site-data";
+import ServiceSubtitle from "./service-subtitle";
 
 export default function ServiceCutoffTracking({
   service,
@@ -70,11 +71,7 @@ export default function ServiceCutoffTracking({
           </h2>
         )}
 
-        {sectionSubtitle && (
-          <p className="mt-2 text-sm sm:text-base leading-relaxed text-muted font-medium">
-            {sectionSubtitle}
-          </p>
-        )}
+        <ServiceSubtitle value={sectionSubtitle} />
       </div>
 
       {/* 3 Information Cards Grid */}

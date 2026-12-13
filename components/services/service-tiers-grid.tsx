@@ -2,6 +2,7 @@ import React from "react";
 import { Zap, CheckCircle2, ArrowRight, Printer, Layers, FileText } from "lucide-react";
 import type { ServiceDetail } from "@/lib/service-details";
 import { BUSINESS } from "@/lib/site-data";
+import ServiceSubtitle from "./service-subtitle";
 
 export default function ServiceTiersGrid({ service }: { service: ServiceDetail }) {
   const isDHL = service.carrierType === "dhl" || service.slug.includes("dhl");
@@ -30,11 +31,7 @@ export default function ServiceTiersGrid({ service }: { service: ServiceDetail }
           {service.servicesOfferedTitle}
         </h2>
 
-        {service.servicesOfferedSubtitle && (
-          <p className="mt-2 text-sm sm:text-base leading-relaxed text-muted font-medium">
-            {service.servicesOfferedSubtitle}
-          </p>
-        )}
+        <ServiceSubtitle value={service.servicesOfferedSubtitle} />
       </div>
 
       {/* Grid of Service Tiers */}

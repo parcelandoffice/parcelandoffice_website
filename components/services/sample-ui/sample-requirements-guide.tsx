@@ -1,6 +1,7 @@
 import React from "react";
 import { ClipboardCheck, CheckCircle2, AlertTriangle, FileText, ShieldAlert } from "lucide-react";
 import type { ServiceDetail } from "@/lib/service-details";
+import ServiceSubtitle from "../service-subtitle";
 
 export default function SampleRequirementsGuide({
   service,
@@ -43,11 +44,10 @@ export default function SampleRequirementsGuide({
             {title}
           </h2>
 
-          {subtitle && (
-            <p className="mt-2 text-xs sm:text-sm leading-relaxed text-white/80 max-w-2xl mx-auto">
-              {subtitle}
-            </p>
-          )}
+          <ServiceSubtitle
+            value={subtitle}
+            className="mt-2 text-xs sm:text-sm leading-relaxed text-white/80 max-w-2xl mx-auto"
+          />
         </div>
 
         {/* Requirements Checklist Cards */}

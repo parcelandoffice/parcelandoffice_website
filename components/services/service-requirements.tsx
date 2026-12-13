@@ -10,6 +10,7 @@ import {
   Info,
 } from "lucide-react";
 import type { ServiceDetail } from "@/lib/service-details";
+import ServiceSubtitle from "./service-subtitle";
 
 const REQUIREMENTS_POINTS = [
   {
@@ -111,11 +112,7 @@ export default function ServiceRequirementsSection({
           </h2>
         )}
 
-        {sectionSubtitle && (
-          <p className="mt-2 text-sm sm:text-base leading-relaxed text-muted font-medium">
-            {sectionSubtitle}
-          </p>
-        )}
+        <ServiceSubtitle value={sectionSubtitle} />
       </div>
 
       {/* Attractive Bullet Points List (No Cards) */}

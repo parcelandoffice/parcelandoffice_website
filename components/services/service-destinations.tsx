@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import type { ServiceDetail } from "@/lib/service-details";
 import { BUSINESS } from "@/lib/site-data";
+import ServiceSubtitle from "./service-subtitle";
 
 interface DestinationRegion {
   name: string;
@@ -100,11 +101,7 @@ export default function ServiceDestinationsSection({
           </h2>
         )}
 
-        {sectionSubtitle && (
-          <p className="mt-2 text-sm sm:text-base leading-relaxed text-muted font-medium">
-            {sectionSubtitle}
-          </p>
-        )}
+        <ServiceSubtitle value={sectionSubtitle} />
       </div>
 
       {/* 4 Continent / Region Cards */}

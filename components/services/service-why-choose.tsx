@@ -19,6 +19,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import type { ServiceDetail } from "@/lib/service-details";
+import ServiceSubtitle from "./service-subtitle";
 
 const ICON_MAP: Record<string, LucideIcon> = {
   users: Users,
@@ -101,11 +102,7 @@ export default function ServiceWhyChoose({ service }: { service: ServiceDetail }
           </h2>
         )}
 
-        {subtitle && (
-          <p className="mt-2 text-sm sm:text-base leading-relaxed text-muted font-medium">
-            {subtitle}
-          </p>
-        )}
+        <ServiceSubtitle value={subtitle} />
       </div>
 
       {/* Full-Length Badge Type Listing with Highlight Label */}

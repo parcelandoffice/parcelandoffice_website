@@ -101,7 +101,6 @@ export async function POST(request: Request) {
       subject: buildContactInquirySubject(parsed.data),
       html: buildContactInquiryEmail(parsed.data),
     });
-    console.log("emailResponse", emailResponse);
 
 
     if (emailResponse?.id) {

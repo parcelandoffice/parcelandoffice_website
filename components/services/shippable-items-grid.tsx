@@ -13,6 +13,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import type { ServiceDetail } from "@/lib/service-details";
+import ServiceSubtitle from "./service-subtitle";
 
 const ICON_MAP: Record<string, LucideIcon> = {
   laptop: Laptop,
@@ -55,11 +56,7 @@ export default function ShippableItemsGrid({ service }: { service: ServiceDetail
           {service.shippableItemsTitle}
         </h2>
 
-        {service.shippableItemsSubtitle && (
-          <p className="mt-2 text-sm sm:text-base leading-relaxed text-muted font-medium">
-            {service.shippableItemsSubtitle}
-          </p>
-        )}
+        <ServiceSubtitle value={service.shippableItemsSubtitle} />
       </div>
 
       {/* Categorized Shippable Items Cards */}

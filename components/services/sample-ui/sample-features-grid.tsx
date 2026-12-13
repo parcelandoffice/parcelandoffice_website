@@ -16,6 +16,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import type { ServiceDetail } from "@/lib/service-details";
+import ServiceSubtitle from "../service-subtitle";
 
 const ICON_MAP: Record<string, LucideIcon> = {
   heart: Heart,
@@ -62,11 +63,7 @@ export default function SampleFeaturesGrid({
             {title}
           </h2>
 
-          {subtitle && (
-            <p className="mt-2 text-sm sm:text-base leading-relaxed text-muted font-medium">
-              {subtitle}
-            </p>
-          )}
+          <ServiceSubtitle value={subtitle} />
 
           {notice && (
             <div className="mt-4 inline-flex items-center gap-2 rounded-xl border border-accent/30 bg-accent/10 px-4 py-2 text-xs font-semibold text-primary-dark shadow-2xs">

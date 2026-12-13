@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { Sparkles, Clock, Check, ArrowRight, ShieldCheck, Tag } from "lucide-react";
 import type { ServiceDetail } from "@/lib/service-details";
+import ServiceSubtitle from "../service-subtitle";
 import { BUSINESS } from "@/lib/site-data";
 
 export default function SampleServiceTiers({
@@ -40,11 +41,7 @@ export default function SampleServiceTiers({
             {title}
           </h2>
 
-          {subtitle && (
-            <p className="mt-2 text-sm sm:text-base leading-relaxed text-muted font-medium">
-              {subtitle}
-            </p>
-          )}
+          <ServiceSubtitle value={subtitle} />
         </div>
 
         {/* Tiers Grid */}

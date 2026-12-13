@@ -44,7 +44,7 @@ export type ServiceDetail = {
   showServicesOffered?: boolean;
   servicesOfferedLabel?: string;
   servicesOfferedTitle: string;
-  servicesOfferedSubtitle?: string;
+  servicesOfferedSubtitle?: string | PortableTextBlock[];
   servicesCtaText?: string;
   servicesCtaLabel?: string;
   servicesCtaHref?: string;
@@ -60,7 +60,7 @@ export type ServiceDetail = {
   showShippableItems?: boolean;
   shippableItemsLabel?: string;
   shippableItemsTitle: string;
-  shippableItemsSubtitle?: string;
+  shippableItemsSubtitle?: string | PortableTextBlock[];
   shippableImportantNotice?: string;
   shippableCategories: {
     categoryName: string;
@@ -72,7 +72,7 @@ export type ServiceDetail = {
   showDestinations?: boolean;
   destinationsLabel?: string;
   destinationsTitle?: string;
-  destinationsSubtitle?: string;
+  destinationsSubtitle?: string | PortableTextBlock[];
   destinationsFooterText?: string;
   destinationsCtaLabel?: string;
   destinationsCtaHref?: string;
@@ -90,7 +90,7 @@ export type ServiceDetail = {
   showRequirements?: boolean;
   requirementsLabel?: string;
   requirementsTitle?: string;
-  requirementsSubtitle?: string;
+  requirementsSubtitle?: string | PortableTextBlock[];
   requirementsNotice?: string;
   requirementsItems?: (
     | string
@@ -104,7 +104,7 @@ export type ServiceDetail = {
   showProcess?: boolean;
   processLabel?: string;
   processTitle?: string;
-  processSubtitle?: string;
+  processSubtitle?: string | PortableTextBlock[];
   processSteps?: {
     step: string;
     title: string;
@@ -123,7 +123,7 @@ export type ServiceDetail = {
   showCutoffTracking?: boolean;
   cutoffTrackingLabel?: string;
   cutoffTrackingTitle?: string;
-  cutoffTrackingSubtitle?: string;
+  cutoffTrackingSubtitle?: string | PortableTextBlock[];
   cutoffTrackingCtaLabel?: string;
   cutoffTrackingCtaHref?: string;
   trackingPlaceholder?: string;
@@ -139,7 +139,7 @@ export type ServiceDetail = {
   showWhyChoose?: boolean;
   whyChooseLabel?: string;
   whyChooseTitle?: string;
-  whyChooseSubtitle?: string;
+  whyChooseSubtitle?: string | PortableTextBlock[];
   whyChooseNotice?: string;
   whyChooseItems?: {
     title: string;

@@ -79,15 +79,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: metaDescription,
       ...(service.heroImage
         ? {
-            images: [
-              {
-                url: service.heroImage,
-                width: 1200,
-                height: 630,
-                alt: service.headline || service.title,
-              },
-            ],
-          }
+          images: [
+            {
+              url: service.heroImage,
+              width: 1200,
+              height: 630,
+              alt: service.headline || service.title,
+            },
+          ],
+        }
         : {}),
     },
   };
@@ -100,9 +100,6 @@ export default async function ServiceDetailPage({ params }: Props) {
     getPageSchemas().catch(() => null),
   ]);
   const service = serviceFromSanity || getServiceDetail(slug);
-
-
-  console.log(service, "service-1111");
 
   if (!service) {
     const itService = await getDigitalMarketingServiceBySlug(slug);
