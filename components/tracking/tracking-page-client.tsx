@@ -258,7 +258,7 @@ export default function TrackingPageClient() {
               </div>
             )}
 
-            <div className="pt-1 flex justify-center">
+            <div className="pt-1 flex flex-col items-center gap-2.5">
               <button
                 type="submit"
                 disabled={loading}
@@ -273,6 +273,11 @@ export default function TrackingPageClient() {
                   <span>TRACK</span>
                 )}
               </button>
+              {loading && (
+                <p className="text-xs font-medium text-muted text-center">
+                  Fetching live carrier tracking details... This may take a few seconds.
+                </p>
+              )}
             </div>
           </form>
 
@@ -290,10 +295,23 @@ export default function TrackingPageClient() {
                       <span className="text-xs font-extrabold uppercase tracking-wider text-muted">
                         {result.carrierLabel}
                       </span>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-success/10 px-2.5 py-0.5 text-[11px] font-bold text-success border border-success/20">
+                      <span
+                        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold border ${
+                          /delivered/i.test(result.status)
+                            ? "bg-success/10 text-success border-success/20"
+                            : /exception|fail|return|delay/i.test(result.status)
+                              ? "bg-accent/10 text-accent-dark border-accent/30"
+                              : "bg-primary/10 text-primary border-primary/20"
+                        }`}
+                      >
                         <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
                         {result.status}
                       </span>
+                      {result.isDemoMode && (
+                        <span className="inline-flex items-center rounded-full bg-surface-muted px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-muted border border-border">
+                          Demo Data
+                        </span>
+                      )}
                     </div>
                     <p className="mt-0.5 font-mono text-base sm:text-lg font-extrabold text-primary-dark break-all">
                       {result.trackingNumber}
@@ -325,13 +343,39 @@ export default function TrackingPageClient() {
                   <PackageCheck className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
                   <div>
                     <span className="block text-muted font-medium">
-                      {result.estimatedDelivery ? "Estimated Delivery" : "Tracking Source"}
+                      {result.actualDeliveryDate
+                        ? "Delivered On"
+                        : result.estimatedDelivery
+                          ? "Estimated Delivery"
+                          : "Tracking Source"}
                     </span>
                     <span className="font-bold text-primary-dark">
-                      {result.estimatedDelivery || `${result.carrierLabel} Official Tracking`}
+                      {result.actualDeliveryDate ||
+                        result.estimatedDelivery ||
+                        (result.isLiveApi
+                          ? `${result.carrierLabel} Live Tracking`
+                          : `${result.carrierLabel} Official Tracking`)}
                     </span>
                   </div>
                 </div>
+                {result.origin && (
+                  <div className="flex items-center gap-2.5 rounded-xl bg-surface-muted/60 px-4 py-3">
+                    <MapPin className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
+                    <div>
+                      <span className="block text-muted font-medium">Origin</span>
+                      <span className="font-bold text-primary-dark">{result.origin}</span>
+                    </div>
+                  </div>
+                )}
+                {result.destination && (
+                  <div className="flex items-center gap-2.5 rounded-xl bg-surface-muted/60 px-4 py-3">
+                    <MapPin className="h-4 w-4 text-accent shrink-0" aria-hidden="true" />
+                    <div>
+                      <span className="block text-muted font-medium">Destination</span>
+                      <span className="font-bold text-primary-dark">{result.destination}</span>
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Tracking History Timeline */}
@@ -339,37 +383,45 @@ export default function TrackingPageClient() {
                 <h2 className="font-display text-base font-extrabold text-primary-dark mb-4">
                   Tracking History
                 </h2>
-                <ol className="relative space-y-5 border-l-2 border-primary/20 pl-6 ml-2">
-                  {result.history.map((event, idx) => (
-                    <li key={idx} className="relative">
-                      <span
-                        className={`absolute -left-[31px] top-1 flex h-4 w-4 items-center justify-center rounded-full ring-4 ring-surface ${
-                          idx === 0 ? "bg-accent" : "bg-primary/40"
-                        }`}
-                        aria-hidden="true"
-                      />
-                      <div className="rounded-xl border border-border/80 bg-surface-muted/30 p-4">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="text-sm font-extrabold text-primary-dark">
-                            {event.status}
-                          </span>
-                          <span className="text-xs font-semibold text-muted">
-                            {event.timestamp}
-                          </span>
-                        </div>
-                        <p className="mt-1 text-xs sm:text-sm text-foreground/80 leading-relaxed">
-                          {event.description}
-                        </p>
-                        {event.location && (
-                          <p className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-muted">
-                            <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-                            <span>{event.location}</span>
+                {result.history.length > 0 ? (
+                  <ol className="relative space-y-5 border-l-2 border-primary/20 pl-6 ml-2">
+                    {result.history.map((event, idx) => (
+                      <li key={idx} className="relative">
+                        <span
+                          className={`absolute -left-[31px] top-1 flex h-4 w-4 items-center justify-center rounded-full ring-4 ring-surface ${
+                            idx === 0 ? "bg-accent" : "bg-primary/40"
+                          }`}
+                          aria-hidden="true"
+                        />
+                        <div className="rounded-xl border border-border/80 bg-surface-muted/30 p-4">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="text-sm font-extrabold text-primary-dark">
+                              {event.status}
+                            </span>
+                            {event.timestamp && (
+                              <span className="text-xs font-semibold text-muted">
+                                {event.timestamp}
+                              </span>
+                            )}
+                          </div>
+                          <p className="mt-1 text-xs sm:text-sm text-foreground/80 leading-relaxed">
+                            {event.description}
                           </p>
-                        )}
-                      </div>
-                    </li>
-                  ))}
-                </ol>
+                          {event.location && (
+                            <p className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-muted">
+                              <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                              <span>{event.location}</span>
+                            </p>
+                          )}
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                ) : (
+                  <p className="rounded-xl border border-border/80 bg-surface-muted/30 p-4 text-sm text-muted">
+                    No scan events have been posted by the carrier yet.
+                  </p>
+                )}
               </div>
             </div>
           )}
