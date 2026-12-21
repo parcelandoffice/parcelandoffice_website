@@ -532,7 +532,6 @@ export async function getAboutPageData(): Promise<AboutPageData | null> {
       heroCardTitle,
       heroCardDescription,
       heroCardPrimaryCtaLabel,
-      heroCardPrimaryCtaUrl,
 
       storyImage,
       "storyImageUrl": storyImage.asset->url,

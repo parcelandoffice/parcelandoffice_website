@@ -83,7 +83,6 @@ export default function Header({ itServices = [], logo, navLabels }: HeaderProps
   const blogsLabel = navLabels?.blogs || "Blogs";
   const contactLabel = navLabels?.contact || "Contact Us";
   const trackingLabel = navLabels?.tracking || "Tracking";
-  const trackParcelLabel = navLabels?.trackParcel || "Track Your Parcel";
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [queryModalOpen, setQueryModalOpen] = useState(false);
@@ -469,18 +468,6 @@ export default function Header({ itServices = [], logo, navLabels }: HeaderProps
                 </Link>
               </nav>
 
-              {/* Sole Right CTA: Track Your Parcel */}
-              <Link
-                href="/tracking"
-                onClick={closeAll}
-                aria-label={trackParcelLabel}
-                className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-accent/25 bg-accent px-2.5 py-1.5 sm:px-4 sm:py-2 text-xs font-bold text-on-dark transition-all duration-200 hover:bg-accent-dark shadow-xs shrink-0"
-              >
-                <Search className="h-3.5 w-3.5 text-white" aria-hidden="true" />
-                <span className="hidden sm:inline">{trackParcelLabel}</span>
-                <span className="hidden min-[360px]:inline sm:hidden text-[11px]">Track</span>
-              </Link>
-
               {/* Mobile hamburger toggle */}
               <button
                 type="button"
@@ -526,18 +513,6 @@ export default function Header({ itServices = [], logo, navLabels }: HeaderProps
                 View Hours
               </span>
             </button>
-
-            {/* Mobile CTAs */}
-            <div className="pb-3 border-b border-white/10 mb-2">
-              <Link
-                href="/tracking"
-                onClick={closeAll}
-                className="flex items-center justify-center gap-2 rounded-full border border-accent/25 bg-accent px-4 py-2.5 text-xs font-bold text-white shadow-xs w-full"
-              >
-                <Search className="h-3.5 w-3.5 text-white" aria-hidden="true" />
-                <span>{trackParcelLabel}</span>
-              </Link>
-            </div>
 
             {/* 1. Home */}
             <Link
